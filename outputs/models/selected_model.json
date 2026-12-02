@@ -1,0 +1,42 @@
+{
+  "selected_model": "LightGBM",
+  "selected_features": [
+    "pres_prev",
+    "log_pres_votes",
+    "state_pres_prev",
+    "log_pop",
+    "median_age",
+    "log_income",
+    "pct_ba_plus",
+    "pct_nh_white",
+    "pct_nh_black",
+    "pct_hispanic",
+    "pct_owner_occ",
+    "pct_poverty",
+    "pct_foreign_born"
+  ],
+  "selection_reason": "LightGBM beats Ridge by 8.9% (>= 5% rule)",
+  "feature_groups_dropped": [
+    "no_history"
+  ],
+  "backtest_2022": {
+    "B1_mae": 5.9212363139630035,
+    "B2_mae": 7.038549935745136,
+    "best_linear": "Ridge",
+    "best_linear_mae": 5.913328007421606,
+    "best_nonlinear": "LightGBM",
+    "best_nonlinear_mae": 5.384175970421593,
+    "selected_rel_gain_vs_B2": 0.23504471523627868,
+    "ablation_mae": {
+      "no_acs": 5.809280584336992,
+      "no_history": 5.031871173267182,
+      "pres_only": 5.607510855387394
+    }
+  },
+  "train_years_final": [
+    2014,
+    2018,
+    2022
+  ],
+  "frozen_before_2026": true
+}

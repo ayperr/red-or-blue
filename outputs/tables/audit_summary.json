@@ -1,0 +1,9 @@
+{
+  "dropped_no_pres_history": 1,
+  "dropped_no_acs_match": 0,
+  "dropped_acs_missing": 0,
+  "medsl_crosscheck_counties": 1999,
+  "medsl_crosscheck_mean_abs_diff_pp": 0.075,
+  "medsl_crosscheck_share_exact": 0.864,
+  "match_2026_rate": 1.0
+}

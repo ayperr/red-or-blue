@@ -1,0 +1,191 @@
+[
+  {
+    "path": "data/raw/heideman/us_county_results_summary.csv",
+    "url": "https://github.com/pmheideman/us-county-election-results/releases/download/v1.0.0/us_county_results_summary.csv",
+    "source": "Heideman (2026) U.S. county-level election results v1.0.0, doi:10.5281/zenodo.22976553",
+    "license": "CC BY 4.0 (compilation); underlying state records keep their own terms",
+    "sha256": "6b57de978c6cdda6446adce3812557b8a63d1577693c535ebb10d85ebbde8bf6",
+    "bytes": 12062129,
+    "note": ""
+  },
+  {
+    "path": "data/raw/heideman/us_county_results_gaps.csv",
+    "url": "https://github.com/pmheideman/us-county-election-results/releases/download/v1.0.0/us_county_results_gaps.csv",
+    "source": "Heideman (2026) U.S. county-level election results v1.0.0, doi:10.5281/zenodo.22976553",
+    "license": "CC BY 4.0 (compilation); underlying state records keep their own terms",
+    "sha256": "fbe37f4705ce7fcdee8a6519ae821302f54b61d31ec0ccf00258229af14a037e",
+    "bytes": 5444,
+    "note": ""
+  },
+  {
+    "path": "data/raw/heideman/SOURCES.csv",
+    "url": "https://github.com/pmheideman/us-county-election-results/releases/download/v1.0.0/SOURCES.csv",
+    "source": "Heideman (2026) U.S. county-level election results v1.0.0, doi:10.5281/zenodo.22976553",
+    "license": "CC BY 4.0 (compilation); underlying state records keep their own terms",
+    "sha256": "0870e3ac621c205d20246a2873943aa49478b62be590c4b5ee34563c313c4c45",
+    "bytes": 1748315,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/ar.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/ar.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "89a8f5f5215208ad5636360a3e1cf7b6781775f26fa5ea83f44a402d48ee75a8",
+    "bytes": 1528137,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/co.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/co.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "40d04c683ab2db1650d65e28aab8bfdad3152ada01b2d9462fe963abec7e7116",
+    "bytes": 1255771,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/fl.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/fl.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "f2ec3a3415a3106b795a5d3d87715e67275e18c0d21b6aca9201b566097e2510",
+    "bytes": 858677,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/ga.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/ga.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "8c346276cc7366554f7507537484d37b0f8788f65cd1ce160ce248608e76f61f",
+    "bytes": 1719985,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/ia.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/ia.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "f2a60ab1486fba92ba05faf6b982356604f0c065517c1113137d51e1974423c4",
+    "bytes": 1071983,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/id.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/id.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "0345cc3053e845a97c20a952a2d6ae572ff734ddfd058a5aad0ae03808da0457",
+    "bytes": 637607,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/la.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/la.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "e83a5bc5417cb1be6907a9f295e448bca71986797887dde8216b1a734c09b491",
+    "bytes": 1117744,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/mn.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/mn.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "170f02eebfc6d49afc60d27bbb206cf48371129483a77154e8a0a4d1dcbd27f3",
+    "bytes": 1857133,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/nc.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/nc.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "7a9d873685f794629a0c9901ef604ce33b15a17d92be2949d04f5554967d87e5",
+    "bytes": 1309725,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/oh.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/oh.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "8a886bfb7fbd63892b674849f2955099623325e636327976e8e600bc5e4f1dc0",
+    "bytes": 682710,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/sc.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/sc.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "e81dc6a5771b555111ab038029dd8f5bb8c305713ca27ee8c5cdc8c7c1a1df3d",
+    "bytes": 582626,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/tx.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/tx.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "4b5b1071ea251aeaa6ad1433021a9f797c27e9cc5bd5a30a5ecf43418ccb1101",
+    "bytes": 3642509,
+    "note": ""
+  },
+  {
+    "path": "data/raw/pushbuild/va.csv",
+    "url": "https://raw.githubusercontent.com/pushbuild/us-2026-election-results/6bc4020986834665b90ababf889bd2cb5ce17bcd/data/va.csv",
+    "source": "Pushbuild, US 2026 general election results by state and county (unofficial, as of 2026-11-06 11:32 PM ET), commit 6bc4020986834665b90ababf889bd2cb5ce17bcd",
+    "license": "CC0 1.0",
+    "sha256": "5e8ad0bb0f560aab010bfdb0c3aa80f73db2404189e955f3b9b45760c69a4899",
+    "bytes": 551731,
+    "note": ""
+  },
+  {
+    "path": "data/raw/geo/geojson-counties-fips.json",
+    "url": "https://raw.githubusercontent.com/plotly/datasets/master/geojson-counties-fips.json",
+    "source": "Plotly datasets (Census cartographic boundary counties)",
+    "license": "MIT (plotly/datasets); boundaries are U.S. Census public domain",
+    "sha256": "e540149b7525e71ee6b6cab6dea2a95205f11e0c3e7374d27a7c9c47ea96e8c0",
+    "bytes": 3216816,
+    "note": ""
+  },
+  {
+    "path": "data/raw/medsl/senate_2022.csv",
+    "url": "https://dataverse.harvard.edu/dataverse/medsl_election_returns (manual download)",
+    "source": "MIT Election Data and Science Lab, U.S. Senate county-level returns 2022",
+    "license": "CC0 1.0",
+    "sha256": "f5689b6ae5b3d95f1e749f501a1d26b021617bcf81e1e2d1ecd3a8b736a36dd8",
+    "bytes": 3298632,
+    "note": "Used only as an independent cross-check of the Heideman figures"
+  },
+  {
+    "path": "data/raw/medsl/countypres_2000-2024.csv",
+    "url": "https://dataverse.harvard.edu/dataverse/medsl_election_returns (manual download)",
+    "source": "MIT Election Data and Science Lab, County Presidential Election Returns 2000-2024",
+    "license": "CC0 1.0",
+    "sha256": "9299583148f5f8264baf50b5d929c260699c46d915909b13ea3c3850918946f8",
+    "bytes": 10222208,
+    "note": "Used only as an independent cross-check of the Heideman figures"
+  },
+  {
+    "path": "data/raw/acs/acs_features.csv",
+    "url": "generated by scripts/00_pull_acs.py from https://api.census.gov/data/<year>/acs/acs5 (free API key)",
+    "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2009, 2012, 2016, 2020, 2024), retrieved 2026-12-02",
+    "license": "Public domain (U.S. federal government work); Census API terms of service",
+    "sha256": "6ef6cb3d6058289ef94707652c60f43312db43525e7f37801617cc81a581b92a",
+    "bytes": 3495844,
+    "note": "Re-pulling may change the hash if the Census Bureau revises a release; the raw per-year hashes are in MANIFEST.json"
+  },
+  {
+    "path": "data/raw/acs/MANIFEST.json",
+    "url": "generated by scripts/00_pull_acs.py from https://api.census.gov/data/<year>/acs/acs5 (free API key)",
+    "source": "U.S. Census Bureau, American Community Survey 5-year estimates (2009, 2012, 2016, 2020, 2024), retrieved 2026-12-02",
+    "license": "Public domain (U.S. federal government work); Census API terms of service",
+    "sha256": "c13657ec9e5c7d33b71367a4e285259a9b697efe0b821ca1ddb85651bcd5957d",
+    "bytes": 3430,
+    "note": "Re-pulling may change the hash if the Census Bureau revises a release; the raw per-year hashes are in MANIFEST.json"
+  }
+]

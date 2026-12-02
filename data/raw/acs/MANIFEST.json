@@ -1,0 +1,57 @@
+[
+  {
+    "file": "data\\raw\\acs\\acs5_2009.csv",
+    "source": "U.S. Census Bureau, American Community Survey 5-year estimates",
+    "url": "https://api.census.gov/data/2009/acs/acs5?get=NAME,B01003_001E,B01002_001E,B19013_001E,B03002_001E,B03002_003E,B03002_004E,B03002_012E,B25003_001E,B25003_002E,B17001_001E,B17001_002E,B05002_001E,B05002_013E,B15002_001E,B15002_015E,B15002_016E,B15002_017E,B15002_018E,B15002_032E,B15002_033E,B15002_034E,B15002_035E&for=county:*&in=state:*",
+    "acs_year": 2009,
+    "used_for_election": 2010,
+    "leak_flag": true,
+    "retrieved_utc": "2026-12-02T17:47:08+00:00",
+    "rows": 3221,
+    "sha256": "0a973b64b0209c53810eb33035361690786dbda4442df1bb3f8e33bb1fbfca26"
+  },
+  {
+    "file": "data\\raw\\acs\\acs5_2012.csv",
+    "source": "U.S. Census Bureau, American Community Survey 5-year estimates",
+    "url": "https://api.census.gov/data/2012/acs/acs5?get=NAME,B01003_001E,B01002_001E,B19013_001E,B03002_001E,B03002_003E,B03002_004E,B03002_012E,B25003_001E,B25003_002E,B17001_001E,B17001_002E,B05002_001E,B05002_013E,B15003_001E,B15003_022E,B15003_023E,B15003_024E,B15003_025E&for=county:*&in=state:*",
+    "acs_year": 2012,
+    "used_for_election": 2014,
+    "leak_flag": false,
+    "retrieved_utc": "2026-12-02T17:47:09+00:00",
+    "rows": 3221,
+    "sha256": "b8f1f4eeeed01c69df9f8dc40e4f43f233586f52a29218039495f7cc34bf5ba6"
+  },
+  {
+    "file": "data\\raw\\acs\\acs5_2016.csv",
+    "source": "U.S. Census Bureau, American Community Survey 5-year estimates",
+    "url": "https://api.census.gov/data/2016/acs/acs5?get=NAME,B01003_001E,B01002_001E,B19013_001E,B03002_001E,B03002_003E,B03002_004E,B03002_012E,B25003_001E,B25003_002E,B17001_001E,B17001_002E,B05002_001E,B05002_013E,B15003_001E,B15003_022E,B15003_023E,B15003_024E,B15003_025E&for=county:*&in=state:*",
+    "acs_year": 2016,
+    "used_for_election": 2018,
+    "leak_flag": false,
+    "retrieved_utc": "2026-12-02T17:47:11+00:00",
+    "rows": 3220,
+    "sha256": "43db4aa6fe014cbed71dddf2b17f1252c1a215063b6db458238b01ad958d5bd6"
+  },
+  {
+    "file": "data\\raw\\acs\\acs5_2020.csv",
+    "source": "U.S. Census Bureau, American Community Survey 5-year estimates",
+    "url": "https://api.census.gov/data/2020/acs/acs5?get=NAME,B01003_001E,B01002_001E,B19013_001E,B03002_001E,B03002_003E,B03002_004E,B03002_012E,B25003_001E,B25003_002E,B17001_001E,B17001_002E,B05002_001E,B05002_013E,B15003_001E,B15003_022E,B15003_023E,B15003_024E,B15003_025E&for=county:*&in=state:*",
+    "acs_year": 2020,
+    "used_for_election": 2022,
+    "leak_flag": false,
+    "retrieved_utc": "2026-12-02T17:47:13+00:00",
+    "rows": 3221,
+    "sha256": "97c5d2bc5fb1664b31e0dcc18c258e1e815573fe5c4a75d78d2597a42e3b434b"
+  },
+  {
+    "file": "data\\raw\\acs\\acs5_2024.csv",
+    "source": "U.S. Census Bureau, American Community Survey 5-year estimates",
+    "url": "https://api.census.gov/data/2024/acs/acs5?get=NAME,B01003_001E,B01002_001E,B19013_001E,B03002_001E,B03002_003E,B03002_004E,B03002_012E,B25003_001E,B25003_002E,B17001_001E,B17001_002E,B05002_001E,B05002_013E,B15003_001E,B15003_022E,B15003_023E,B15003_024E,B15003_025E&for=county:*&in=state:*",
+    "acs_year": 2024,
+    "used_for_election": 2026,
+    "leak_flag": false,
+    "retrieved_utc": "2026-12-02T17:47:14+00:00",
+    "rows": 3222,
+    "sha256": "7fcc146ddec85d530ac03a75f07d3ab3e1f8a17c557c898dde058ce53246d5f3"
+  }
+]
