@@ -39,7 +39,8 @@ leak flag and is used only in a sensitivity check. The target (the E Senate resu
   runoff. See `outputs/tables/audit_corrected_rerun.json`.
 * Missingness after joins: 1 county dropped for missing presidential history; 0 for ACS.
 * Out-of-range features in 2026: 229 of 1,236 counties have a feature outside the training 1st-99th
-  percentile (mostly nominal income); they are flagged in every output.
+  percentile (most often income: 86 counties); they are flagged in the evaluation predictions file and, for
+  `--method model`, in the demo.
 
 ## Use restrictions
 * County aggregates only; the system must not be used to profile, target or persuade individual voters or

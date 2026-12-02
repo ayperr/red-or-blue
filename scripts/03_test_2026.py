@@ -115,6 +115,37 @@ for col in ["state_po", "size_quintile", "education_tercile", "partisanship_2024
     sl.append(g)
 pd.concat(sl).round(3).to_csv(C.TABLES / "test_2026_slices.csv", index=False)
 
+# ------------------------------------------------------------- extra evidence tables
+bias = pd.DataFrame({k: pd.Series(200 * (r["yhat"] - test.share.to_numpy())).groupby(test.state_po.to_numpy()).mean()
+                     for k, r in runs.items()}).round(2)
+bias.loc["SD across states"] = bias.std().round(2)
+bias.loc["states under-forecasting D"] = (bias.iloc[:-1] < 0).sum()
+bias.to_csv(C.TABLES / "test_2026_state_bias_by_system.csv")
+flip = (test.share > 0.5) != (test.pres_prev > 0.5)
+ev_all = M.event(test)
+extra = {
+    "event_base_rate": float(ev_all.mean()),
+    "flips_R_to_D": int((flip & (test.share > 0.5)).sum()), "flips_D_to_R": int((flip & (test.share <= 0.5)).sum()),
+    "precision_at_50_wilson95_by_system": {k: list(M.wilson(r["summary"]["precision_at_50"], C.WATCHLIST_SIZE))
+                                           for k, r in runs.items()},
+    "selected_watchlist_counties_still_counting": int(test.incomplete_count.to_numpy()[S["watchlist_idx"]].sum()),
+    "B2_watchlist_counties_still_counting": int(test.incomplete_count.to_numpy()[B2["watchlist_idx"]].sum()),
+    "interval_method": "forecast +/- 80th percentile of |leave-one-year-out residuals| (same width for every county)",
+    "event_probability_method": "share of simulated outcomes (forecast + each LOYO residual) that flip vs 2024 winner "
+                                "or swing more than the training-years 90th percentile |swing|",
+    "tau_training_margin_pts": float(200 * np.quantile(np.abs(train.swing), C.LARGE_SWING_QUANTILE)),
+    "large_swing_threshold_2026_margin_pts": float(200 * np.quantile(np.abs(test.swing), C.LARGE_SWING_QUANTILE)),
+}
+(C.TABLES / "test_2026_extra.json").write_text(json.dumps(extra, indent=2))
+if hasattr(S["fitted"].model_, "feature_importances_"):
+    bst = S["fitted"].model_.booster_
+    names = sel["selected_features"] + ["sign"]
+    fi = pd.DataFrame({"feature": names, "split_count": bst.feature_importance("split"),
+                       "gain": bst.feature_importance("gain")})
+    fi["split_share"] = (fi.split_count / fi.split_count.sum()).round(4)
+    fi["gain_share"] = (fi.gain / fi.gain.sum()).round(4)
+    fi.sort_values("split_count", ascending=False).to_csv(C.TABLES / "selected_feature_importance.csv", index=False)
+
 # ------------------------------------------------------------- persist final model for the demo
 model_bundle = {"model": S["fitted"], "features": sel["selected_features"], "q80": q,
                 "resid": S["resid"], "tau": float(np.quantile(np.abs(train.swing), C.LARGE_SWING_QUANTILE)),

@@ -16,8 +16,11 @@
 * Counties under 2,000 presidential votes or with features outside the training range (the demo prints a
   `use_caution` flag), and results still being counted (flagged in the evaluation predictions file): treat
   forecasts there as unreliable.
-* Elections other than regular U.S. Senate midterms (House, governor, presidential years, primaries,
-  specials) without a new validation.
+* Elections other than U.S. Senate midterms (House, governor, presidential years, primaries) without a new
+  validation. The 2026 test included two special Senate elections (FL, OH); excluding them makes the model's
+  result worse (−13%), not better.
+* Publication: output is for internal coverage planning; do not publish county forecasts, which could
+  influence turnout.
 
 ## Evidence summary
 | | 2022 backtest | 2026 sealed test |
@@ -33,18 +36,25 @@ Rejected on 2026 by all three pre-registered rules. Repeating selection and test
 small counties and counties still counting.
 
 ## Known failure modes
-1. **Wave size.** All systems under-forecast the 2026 Democratic swing (actual mean +15.7 pts of margin vs
-   training mean absolute swing 9.5). 76% of the selected model's squared error is a statewide shock.
-2. **State-level overfitting.** The model's most-used feature is the statewide presidential share; with
-   only ~90 training state-elections it learned state-level swing quirks that reversed in 2026 (TX −21.6,
-   SC −21.1, LA −17.4 pts bias; MN +8.5).
-3. **Wrong county pattern.** It expected larger swings in college-educated counties; the 2026 swing was
-   largest in the least-educated third (+17.0 vs +14.9). Within-state rank correlation of predicted vs
+1. **Wave size.** The 2026 average county swing (+15.7 margin points toward Democrats) exceeded every
+   training-year average (largest: +12.1 in 2018). The state-level part accounts for 76% of the selected
+   model's squared error (B2 77%, B1 88%).
+2. **State-level overfitting.** The model's most-used feature is the statewide presidential share (42% of tree
+   splits). Its state-level misses varied far more than B2's (SD across states 8.7 vs 5.0 pts: TX −21.6,
+   SC −21.1, LA −17.4; MN +8.5), consistent with state patterns from ~90 training state-elections not carrying over.
+3. **Wrong county pattern.** It predicted larger swings in college-educated counties (+7.1 vs +3.6); the 2026
+   swing was slightly larger in the least-educated third (+17.0 vs +14.9), as in 2018. The ~10-pt level miss
+   dwarfs this gradient. Within-state rank correlation of predicted vs
    actual swing: median 0.04. Even with the true statewide result supplied (each state shifted so its vote-weighted forecast is exact), its
-   county error (6.0) is worse than a uniform shift (4.8).
+   county error (6.0) is worse than a uniform shift (4.8). With a realistic statewide estimate (simulated
+   polling error SD 4 margin pts, counties weighted by 2024 votes), B2 anchored scores MAE 6.3 and precision@50
+   0.97; the model anchored 7.3 and 0.74 (post-hoc P3).
 4. **Interval calibration varies by year.** 80% intervals covered 97-100% in 2022 (too wide) and 74% in 2026.
 
 ## Limitations
+**Coverage equity:** ranking by flip probability steers reporters away from safe, small and
+minority-majority counties; desks should reserve coverage for them on other grounds.
+
 Twelve 2026 test states (those with machine-readable county feeds); unofficial counts; four training
 midterms; nominal income; no polling, candidate or campaign-finance inputs; Alaska and Hawaii excluded;
 the 2026 statewide outcomes were public before the model was frozen (the team saw headlines), although no

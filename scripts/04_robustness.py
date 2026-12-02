@@ -73,6 +73,14 @@ for sd in (1, 2, 3, 4, 5):
     seed_mae.append(M.margin_mae(test.share, a))
     add("random seed", f"LightGBM seed {sd}", test, a, b)
 
+# 4b. watchlist precision@50 across seeds, scored exactly as in the evaluation contract
+from redorblue import evaluate  # noqa: E402
+seed_p50 = []
+for sd in (C.SEED, 1, 2, 3, 4, 5):
+    r = evaluate.run(models.lgbm(F, seed=sd), train, test)
+    seed_p50.append({"seed": sd, "margin_mae": r["summary"]["margin_mae_pp"], "precision_at_50": r["summary"]["precision_at_50"]})
+pd.DataFrame(seed_p50).round(4).to_csv(C.TABLES / "robustness_seed_precision.csv", index=False)
+
 # 5. vote-weighted error (populous counties matter more to a newsroom audience)
 w = np.exp(test.log_pres_votes.to_numpy())
 rows.append({"test": "weighting", "variant": "vote-weighted MAE", "n": len(test),
@@ -104,6 +112,15 @@ for st, g in t.groupby("state_po"):
     r_sel = spearmanr(g.pred_swing, g.swing).statistic
     rho.append({"state": st, "spearman_selected": round(float(r_sel), 3)})
 pd.DataFrame(rho).to_csv(C.TABLES / "diagnostic_within_state_rank.csv", index=False)
+
+# yearly average swing (signed, margin points) in the panel
+yr = panel.groupby("year").swing.agg(lambda s: 200 * s.mean()).round(2).rename("mean_signed_swing_margin_pts")
+yr.to_csv(C.TABLES / "diagnostic_mean_swing_by_year.csv")
+# out-of-range features in 2026, by feature
+lo_q, hi_q = train[F].quantile(0.01), train[F].quantile(0.99)
+oor = ((test[F] < lo_q) | (test[F] > hi_q))
+pd.DataFrame({"counties_out_of_range": oor.sum(), "any_feature": oor.any(axis=1).sum()}).to_csv(
+    C.TABLES / "diagnostic_out_of_range_by_feature.csv")
 
 # 7. feature drift 2026 vs training (standardized mean difference)
 drift = pd.DataFrame({

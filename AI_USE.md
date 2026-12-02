@@ -10,14 +10,19 @@ problem, stakeholder, decision and evaluation contract, supplied data and the Ce
 decisions below, and is responsible for every submitted claim.
 
 ## Material prompts and what was used
-| # | Prompt (team's words, abridged) | AI output | Used? |
-|---|---|---|---|
-| 1 | "Help me make this" (Step 5 proposal from our team answers) | Two-page proposal + team contract | Yes, after team edits (names, roles) |
-| 2 | "The 2026 midterms will have their results by next week… far more interesting" | Re-framed evaluation: 2026 as the primary sealed test, 2022 for selection only | Yes |
-| 3 | "Use the slides" (Weeks 1-8 lecture PDFs) | Aligned the proposal to the course's seven proposal blocks and red flags | Yes |
-| 4 | "Where can I download them? give me link" | Links to MEDSL, Census, BLS, GDELT, state offices | Partly (MEDSL, Census used) |
-| 5 | "I got a census API key" | `scripts/00_pull_acs.py` with the release-timing (leakage) rule | Yes; run by Ayper locally |
-| 6 | "Make everything… full points… and the presentation" | Full pipeline, experiments, tests, docs, PDF, slides | Yes, after verification below |
+Prompts are quoted as typed (typos kept), with the AI output that was used.
+
+| # | Date | Prompt (team's words) | AI output | Used? |
+|---|---|---|---|---|
+| 1 | Nov 11 | "Help me make this for" + the Step 5 instructions and our six interest-card answers (title, data, feasibility risk, skills, working style, team) | Two-page proposal + team contract | Yes, after team edits |
+| 2 | Nov 11 | "i mean the 2026 midterms will have their results by next week too and far more interesting and recent to check. cuz the results are unexpected too so lots of errors then" (written 8 days after Election Day, while counting continued) | Evaluation re-framed: 2026 as the primary sealed test, 2022 for selection only | Yes |
+| 3 | Nov 11 | "tres is randall brown and emile is emile moyson"; "but make it a simple looking pdf document"; the Week 1-8 lecture PDFs with "these are slides until now" | Names filled in; plain PDF; proposal aligned to the course's seven proposal blocks and red flags | Yes |
+| 4 | Dec 2 | Final-submission instructions, the rubric screenshots and "Let's make the final submission for this project. make it super good and good for the rubric" | Plan; asked what already existed | Yes |
+| 5 | Dec 2 | "where can i download them? give me link"; "i got a census api key" | Data links; `scripts/00_pull_acs.py` with the release-timing rule | Yes; script run by Ayper locally |
+| 6 | Dec 2 | "i downloaded the 3 files and made a github repo … what else do you need?" | Found open GitHub sources (Heideman, Pushbuild); built the pipeline | Yes |
+| 7 | Dec 2 | "Randall has done the front end of the project, thinking about how to visualize, write and present it. Emile and I have done the back end together: the analysis, which models, etc." | Contribution statements | Yes, pending member confirmation |
+| 8 | Dec 2 | "now make everything … make sure we get full points from the rubric and everything is done. also make the presentation for after" | Experiments, 2026 test, robustness, figures, demo, tests, docs, PDF, slides | Yes, after verification below |
+| 9 | Dec 2 | "run an independent code checker and then an independent reviewer and then the independent grader" | Three separate Claude agents, each told to work only from the repository, PDF and slides, not to edit files, and to verify every finding by running code; their findings and our responses are in `docs/DECISIONS.md` and below | Yes |
 
 ## Verification performed
 | Claim or component | How it was verified | Result |
@@ -32,7 +37,8 @@ decisions below, and is responsible for every submitted claim.
 | Reported numbers reproduce | `test_reported_numbers_reproduce` recomputes the headline MAE from the predictions file; full `run_all.py` from a fresh clone | Pass (see PDF, reproduction check) |
 | Statistical claims | State-clustered bootstrap (2,000 resamples) instead of county-level resampling, because errors within a state are correlated | Reported with CIs |
 | Figures | Each figure rendered and inspected; labels checked against tables | Two overlap fixes |
-| Independent code audit | A separate AI agent with no access to our reasoning re-read all code, re-ran the pipeline in a copy and recomputed key numbers (findings in `docs/DECISIONS.md`) | No leakage; all outputs reproduced; 5 major issues fixed or tested (verdict unchanged) |
+| Independent AI code audit | A separate Claude agent with no access to our reasoning re-read all code, re-ran the pipeline in a copy and recomputed key numbers (findings in `docs/DECISIONS.md`) | No leakage; all outputs reproduced; 5 major findings fixed or tested (verdict unchanged) |
+| Independent AI content review | Another separate Claude agent checked 45+ numbers in the PDF and slides against `outputs/`, cross-document consistency and requirement coverage | 6 high, 15 medium findings; fixes in items 12-16 below |
 | Library methods | LightGBM, scikit-learn, pyGAM parameters checked against their documentation (L1 objective, GroupKFold, LinearGAM terms) | Pass |
 
 ## Failures and corrections
@@ -56,6 +62,16 @@ decisions below, and is responsible for every submitted claim.
 10. **Optimistic diagnostic:** the first 'statewide result known' analysis removed unweighted county means;
    replaced by a vote-weighted statewide shift (4.8 vs 6.0 instead of 4.1 vs 5.1).
 11. **Windows reproducibility:** line-ending conversion would have broken the checksums; fixed with `.gitattributes`.
+12. **Dating of the rules:** our first write-up called the Nov 11 rules "pre-registered before any 2026 numbers";
+   they were written after Election Day, and the ablation rule and B2 definition were added on Dec 2 (before the freeze).
+   Corrected everywhere.
+13. **Recommendation not implemented:** "swing rule + statewide estimate" is now a demo option
+   (`--state-estimates`) and was tested with simulated polling error (post-hoc P3).
+14. **A factual slip:** a slide said B2 had the lowest 2026 error; Ridge did (10.41 vs 10.60). Corrected.
+15. **Overstated interpretations:** "statewide shock no county model could see", the education-pattern claim and
+   "survives every robustness check" were narrowed to what the evidence shows.
+16. **Responsible use:** added "not for publication", a coverage-equity limitation, and a neutral (non-party)
+   colour scale for the error map.
 
 ## Consequential human decisions
 * Topic, stakeholder (election desk), decision (50-county watchlist, 7 days out) and the rejection rules
@@ -65,9 +81,12 @@ decisions below, and is responsible for every submitted claim.
 * Accepting the rejection rather than tuning on 2026 results, and recommending B2 to the stakeholder (team).
 * What to claim in the report and presentation (team).
 
-## Team verification sign-off (complete before submission)
-- [ ] Ayper: fresh clone at `v1.0-final`, `python run_all.py` passes, headline numbers match the PDF
-- [ ] Emile: fresh clone reproduction on a second machine; reviewed `models.py`, `metrics.py`, `evaluate.py`
-- [ ] Randall: reviewed figures, demo map and slides against `outputs/tables/`
-- [ ] All: each member can explain the data timing rule, the evaluation contract, why the model was rejected
-  and the main failure case
+## Team verification sign-off (each member completes before submission)
+| Member | Date | Machine / OS / Python | What I personally checked or changed | Result | Initials |
+|---|---|---|---|---|---|
+| Ayper Seyyedbaily | | | Fresh clone at `v1.0-final`, `python run_all.py`; headline numbers vs PDF | | |
+| Emile Moyson | | | Fresh clone on a second machine; read `models.py`, `metrics.py`, `evaluate.py` | | |
+| Randall (Tres) Brown | | | Figures, demo map and slides vs `outputs/tables/` | | |
+
+Each member also confirms they can explain: the data-timing rule, the evaluation contract, why the model was
+rejected, and the main failure case.

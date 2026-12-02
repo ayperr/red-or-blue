@@ -3,11 +3,12 @@
 ## Timeline
 | Date (2026) | Decision | Evidence / reason |
 |---|---|---|
-| Nov 11 | Proposal: county two-party Senate share; desk watchlist; B1/B2 baselines; 10% rejection rule; 2026 as primary test | Signed proposal and team contract |
+| Nov 11 | Proposal: county two-party Senate share; desk watchlist; B1/B2 baselines; rejection rules (a)-(c) and the 5% nonlinear rule; 2026 as primary test | `docs/proposal_2026-11-11_as_submitted_unsigned.pdf` (signed copy on Blackboard). Written 8 days after Election Day (Nov 3), when unofficial results were public; no model had been scored on any 2026 county |
 | Dec 2 | **Data:** Senate history from Heideman v1.0.0 (MEDSL's county Senate file covers 2022 only) | Coverage 2010-2022, checksum verified against the publisher |
 | Dec 2 | **Data:** 2026 test = Pushbuild CC0 snapshot; 12 states with a D-vs-R Senate race and full county coverage | ID dropped (no Democratic nominee); IL, KS, MI, NJ had a 2026 Senate race but incomplete county data in the snapshot |
 | Dec 2 | **Deviation:** news sentiment (GDELT) dropped; Experiment 3 became a feature-group ablation | GDELT not reachable in our build environment and county geocoding too sparse to trust in the time left |
 | Dec 2 | **Deviation:** BLS unemployment and generic-ballot polls dropped; B2 uses the historical midterm swing against the president's party | Keeps every input public before the decision moment with no third-party poll licensing; documented as a limitation |
+| Dec 2 | **Rules added before the freeze:** feature-group ablation rule (drop a group if removing it does not raise 2022 MAE) and the B2 definition (historical midterm swing, no polls) | Fixed before `02_backtest_2022.py` ran; not part of the Nov 11 proposal |
 | Dec 2 | **Leakage rule:** ACS release E−2 for election E; 2010 flagged and used only for sensitivity | ACS 5-year year Y is published in December of Y+1 |
 | Dec 2 | **Backtest + selection** (script 02): LightGBM beats Ridge by 8.9% on 2022 (≥5% rule) → selected | `outputs/tables/experiments_backtest_2022.csv` |
 | Dec 2 | **Ablation:** Senate-history group dropped (2022 MAE 5.03 without vs 5.38 with); ACS kept (5.81 without) | same table |
@@ -15,7 +16,8 @@
 | Dec 2 | **2026 test:** rejected on all three rules | `outputs/tables/test_2026_results.json` |
 | Dec 2 | **Post-hoc:** inflation-safe income tested and rejected as the cause (11.82 vs 11.70) | `outputs/tables/posthoc_2026.json` |
 | Dec 2 | **Recommendation:** B2 ranking + statewide estimate; model advisory | Evidence above |
-| Dec 2 | **Independent code audit** (separate AI agent, no access to our reasoning): no leakage, every output reproduced; 5 major issues (below) | Audit report summarized in `AI_USE.md` |
+| Dec 2 | **Independent AI code audit** (a separate Claude agent, no access to our reasoning): no leakage, every output reproduced; 5 major and 14 minor findings (below) | Audit report summarized in `AI_USE.md` |
+| Dec 2 | **Independent AI content review** (another separate Claude agent): checked claims against outputs and requirements; fixes listed in `AI_USE.md` |
 | Dec 2 | **Fixes:** `.gitattributes` for Windows checksums; Python 3.12+; vote-weighted 'statewide known' analysis; corrected-data rerun (step 7) | `audit_corrected_rerun.json`, `posthoc_2026.json` |
 
 ## What would have changed our approach (stated in advance)

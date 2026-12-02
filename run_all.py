@@ -1,6 +1,6 @@
 """Reproduce every reported number, table and figure in order (about 5 minutes).
 
-    python run_all.py            # steps 1-6 + demo + tests
+    python run_all.py            # steps 1-7 + demo + tests
     python run_all.py --skip-tests
 """
 import os

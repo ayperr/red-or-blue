@@ -103,3 +103,18 @@ def statewide_known(df, yhat):
         k = st == s_
         out[k] = yh[k] + (np.average(y[k], weights=w[k]) - np.average(yh[k], weights=w[k]))
     return np.clip(out, 0.001, 0.999)
+
+
+def anchor_to_states(df, yhat, state_share: dict, weights=None):
+    """Shift each state's county forecasts so their weighted average equals a statewide
+    two-party estimate (e.g. a polling average). Weights default to the county's last
+    presidential vote, which is known at the decision moment. States without an estimate
+    are left unchanged."""
+    w = np.exp(df["log_pres_votes"].to_numpy()) if weights is None else np.asarray(weights, dtype=float)
+    yh = np.asarray(yhat, dtype=float).copy()
+    st = df["state_po"].to_numpy()
+    for s_, target in state_share.items():
+        k = st == s_
+        if k.any():
+            yh[k] = yh[k] + (target - np.average(yh[k], weights=w[k]))
+    return np.clip(yh, 0.001, 0.999)

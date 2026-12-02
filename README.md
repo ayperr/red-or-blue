@@ -12,8 +12,9 @@ and ranks counties into the watchlist.
 **Result in one line.** The LightGBM model we selected on the 2022 backtest (error 5.03 vs 7.04 for the
 swing baseline there, 29% lower) was **rejected by our pre-registered rules on the sealed 2026 test**:
 county-margin error 11.7 pts vs 10.6 for the uniform midterm-swing rule (B2), precision@50 0.84 vs 0.96.
-76% of its squared error was a statewide shock no county model could see. **Recommendation:** the
-desk should use the B2 watchlist plus a statewide polling estimate; the county model stays advisory
+The state-level part of the error (the size of the wave in each state) accounts for 76% of its squared
+error. **Recommendation:** the desk should use the uniform swing anchored to its own statewide polling
+estimate (`--state-estimates`); the county model stays advisory
 until it beats B2 in a second cycle. Full write-up: `RedOrBlue_Capstone_Final_Package.pdf` (submitted on Blackboard).
 
 ---
@@ -30,7 +31,7 @@ pip install -r requirements.txt
 python run_all.py                  # steps 1-6, the demo and the tests
 ```
 
-`run_all.py` regenerates every table in `outputs/tables/`, every figure in `outputs/figures/`, the
+`run_all.py` (steps 1-7) regenerates every table in `outputs/tables/`, every figure in `outputs/figures/`, the
 predictions in `outputs/predictions/` and the demo files in `outputs/demo/`, then runs `pytest`.
 The headline numbers to check are in `outputs/tables/test_2026_results.json`. No API key and no
 internet connection are needed: all raw data are in the repository and verified by SHA-256.
@@ -56,7 +57,14 @@ internet for the Plotly script). If the input file also contains the actual resu
 scores itself (e.g. `--input data/processed/features_2026.csv`).
 
 `--method b2` (default) is the evidence-backed system after the 2026 test; `--method model` runs the
-frozen LightGBM for comparison.
+frozen LightGBM for comparison. `--state-estimates FILE` (CSV: `state_po,dem_share`) anchors each state's
+forecasts to the desk's statewide two-party estimate, the recommended configuration:
+```bash
+PYTHONPATH=src python -m redorblue.predict --input data/demo/new_election_input_no_results.csv --states GA NC --state-estimates data/demo/ILLUSTRATIVE_state_estimates_GA_NC.csv
+```
+(the values in that file are made up for the demo, not real polls). The demo input is the 2026 county data with
+results removed, i.e. what the desk had on Oct 27, 2026. Output is for internal coverage planning only, not for
+publication as a forecast.
 
 ### Demo input schema
 One row per county: `county_fips` (5-digit), `county_name`, `state_po`, `year`, `sign`
@@ -110,7 +118,7 @@ numbers reproduce from the predictions file, demo runs).
 **rejected**. Vs B1: +25.7% (CI +5.8% to +47.9%). See `docs/DECISIONS.md` and the PDF for the full
 evidence, robustness checks and failure analysis.
 
-**Independent audit (Dec 2).** An independent code review found no leakage and reproduced every output, but
+**Independent AI code audit (Dec 2).** A separate Claude agent, without access to our reasoning, re-read the code and found no leakage and reproduced every output, but
 flagged that two training targets are December runoffs (GA 2022, LA 2014) and two contests were not D-vs-R
 (ME 2018, FL 2010). Repeating the whole procedure on corrected data (`scripts/07_audit_corrected_rerun.py`)
 selects the same model and rejects it again: 2026 MAE 11.75 vs 10.32 for B2 (gain −13.8%), precision@50 0.80 vs 0.96.
@@ -123,7 +131,7 @@ data/checksums.json   SHA-256, URL, source and licence for every raw file
 data/DATA.md     provenance, permissions and use restrictions
 data/demo/       demo input without results
 src/redorblue/   package
-scripts/         pipeline steps 00-06
+scripts/         pipeline steps 00-07
 outputs/         tables, figures, predictions, frozen model, demo outputs
 docs/DECISIONS.md   decision and deviation log, experiment record
 MODEL_CARD.md    intended use, non-use, limitations

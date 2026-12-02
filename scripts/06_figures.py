@@ -93,8 +93,8 @@ ax.axvline(0, color=INK2, lw=1)
 ax.set_yticks(y, states)
 ax.set_xlabel("Average error in county margin (pts); negative = Democrats under-forecast")
 ax.legend(loc="lower right", fontsize=8.5)
-title(ax, "Every forecast missed the size of the 2026 wave, state by state",
-      f"Statewide shocks explain {res['decomposition_selected']['mse_share_state']:.0%} "
+title(ax, "Both systems under-forecast Democrats in 11 of 12 states; the model's misses varied more",
+      f"The state-level part accounts for {res['decomposition_selected']['mse_share_state']:.0%} "
       "of the selected model's squared error.")
 fig.tight_layout()
 fig.savefig(C.FIGURES / "f2_state_shock.png", bbox_inches="tight")
@@ -111,13 +111,13 @@ ax.axvline(0, color=INK2, lw=1)
 ax.scatter(lo.rel_gain_vs_B2, range(len(lo)), s=40, color=BLUE, zorder=3, edgecolor="white", linewidth=1.5)
 main = rob[rob.test == "main result"].rel_gain_vs_B2.iloc[0]
 ax.axvline(main, color=BLUE, lw=1, ls="--")
-ax.text(main - 0.004, len(lo) - 0.6, f"all 12 states: {main:+.0%}", color=BLUE, fontsize=8, ha="right", va="top")
+ax.text(main - 0.004, len(lo) - 0.6, f"all 12 states: {main:+.1%}", color=BLUE, fontsize=8, ha="right", va="top")
 ax.set_yticks(range(len(lo)), ["drop " + s for s in lo.state])
 ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
 ax.set_xlabel("MAE gain of the selected model over B2 (positive = model better)")
 ax.set_xlim(-0.2, 0.2)
 title(ax, "The rejection holds when any single state is removed",
-      "Only dropping Texas flips the sign, and even then the gain (+6%) misses the 10% bar.")
+      "Only dropping Texas flips the sign, and even then the gain (+6.0%) misses the 10% bar.")
 fig.tight_layout()
 fig.savefig(C.FIGURES / "f3_leave_one_state_out.png", bbox_inches="tight")
 plt.close(fig)
@@ -138,7 +138,7 @@ ax.set_xticks(x, ["Lowest third\n% bachelor's+", "Middle third", "Highest third\
 ax.set_ylabel("Swing toward Democrats vs 2024\n(margin pts, county average)")
 ax.set_ylim(0, 20)
 ax.legend(loc="upper center", ncol=2, fontsize=8.5, bbox_to_anchor=(0.5, -0.2))
-title(ax, "The model expected the swing in college counties; it came in the least-educated",
+title(ax, "The model missed both the size and the education gradient of the swing",
       "Within-state rank correlation of predicted vs actual swing: median "
       f"{json.loads((C.TABLES / 'robustness_summary.json').read_text())['median_within_state_spearman']:.2f}")
 fig.tight_layout()
@@ -181,7 +181,7 @@ for f in geo["features"]:
         polys.append(np.array(r))
         vals.append(err[fid])
         watch.append(bool(pred.set_index("county_fips").on_watchlist.get(fid, False)))
-cmap = LinearSegmentedColormap.from_list("div", ["#ec4647", "#f2f2f2", BLUE])
+cmap = LinearSegmentedColormap.from_list("div", ["#6a4ce2", "#f2f2f2", "#f47230"])  # neutral: not party colors
 lim = 30
 norm = TwoSlopeNorm(vmin=-lim, vcenter=0, vmax=lim)
 fig, ax = plt.subplots(figsize=(10, 5.4))
@@ -194,7 +194,7 @@ ax.autoscale_view()
 ax.set_aspect(1.25)
 ax.axis("off")
 cb = fig.colorbar(pc, ax=ax, shrink=0.6, pad=0.01)
-cb.set_label("Forecast minus actual margin (pts)\nred = Democrats under-forecast", fontsize=8.5)
+cb.set_label("Forecast minus actual Democratic margin (pts)\npurple = forecast too low, orange = too high", fontsize=8.5)
 ax.set_title("Where the frozen model missed in 2026 (black outline = its 50-county watchlist)",
              loc="left", fontsize=12, fontweight="bold")
 fig.tight_layout()

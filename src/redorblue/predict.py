@@ -10,6 +10,11 @@ forecast is scored against it.
 
 Method (default "b2"): the evidence-backed system after the 2026 test is the
 uniform midterm-swing rule; "model" runs the frozen LightGBM for comparison.
+
+--state-estimates FILE anchors each state's forecasts to the desk's statewide estimate
+(a CSV with columns state_po, dem_share: the statewide Democratic two-party share, e.g. a
+polling average). This is the recommended configuration: uniform swing anchored to a
+statewide estimate. Counties are weighted by their last presidential vote.
 """
 
 import argparse
@@ -32,17 +37,21 @@ def load_bundle():
         return pickle.load(f)
 
 
-def forecast(df: pd.DataFrame, method: str, b: dict) -> pd.DataFrame:
+def forecast(df: pd.DataFrame, method: str, b: dict, state_est: dict | None = None) -> pd.DataFrame:
     if method == "model":
         yhat = predict_share(b["model"], df)
         resid, q = b["resid"], b["q80"]
     else:
         yhat = np.clip(df.pres_prev + df.sign * b["b2_mean_outparty_swing"], 0.001, 0.999).to_numpy()
         resid, q = b["b2_resid"], b["b2_q80"]
+    if state_est:
+        yhat = M.anchor_to_states(df, yhat, state_est)
     p_ev = M.event_probability(df, yhat, resid, b["tau"])
     feats = b["features"]
     lo, hi = pd.Series(b["feature_p01"]), pd.Series(b["feature_p99"])
-    ood = ((df[feats] < lo[feats]) | (df[feats] > hi[feats])).any(axis=1)
+    # the feature-range caution only matters for the model; B2 uses pres_prev alone
+    ood = (((df[feats] < lo[feats]) | (df[feats] > hi[feats])).any(axis=1) if method == "model"
+           else pd.Series(False, index=df.index))
     out = pd.DataFrame({
         "county_fips": df.county_fips, "county": df.county_name, "state": df.state_po,
         "last_pres_dem_share": df.pres_prev.round(4),
@@ -81,7 +90,7 @@ def make_map(out: pd.DataFrame, path: Path, title: str, top: int):
         marker_line_color="#191919", text=hover[out["rank"] <= top], hoverinfo="text", name="watchlist"))
     fig.update_geos(fitbounds="locations", visible=False)
     fig.update_layout(title=title + f" (black outline = top {top} watchlist)", margin=dict(l=0, r=0, t=50, b=0))
-    fig.write_html(path, include_plotlyjs="cdn")
+    fig.write_html(path, include_plotlyjs="cdn", div_id="redorblue-map")
 
 
 def main(argv=None):
@@ -91,6 +100,7 @@ def main(argv=None):
     ap.add_argument("--method", choices=["b2", "model"], default="b2")
     ap.add_argument("--top", type=int, default=C.WATCHLIST_SIZE)
     ap.add_argument("--out", default=str(C.OUT / "demo"))
+    ap.add_argument("--state-estimates", help="CSV with state_po, dem_share (statewide two-party estimate)")
     a = ap.parse_args(argv)
 
     b = load_bundle()
@@ -105,10 +115,15 @@ def main(argv=None):
         raise SystemExit("No counties left after the state filter.")
     df = df.reset_index(drop=True)
 
-    out = forecast(df, a.method, b)
+    est = None
+    if a.state_estimates:
+        e = pd.read_csv(a.state_estimates)
+        est = dict(zip(e.state_po.str.upper(), e.dem_share.astype(float)))
+    out = forecast(df, a.method, b, est)
     od = Path(a.out)
     od.mkdir(parents=True, exist_ok=True)
-    tag = f"{int(df.year.iloc[0])}_{a.method}" + ("_" + "-".join(sorted(df.state_po.unique())) if a.states else "")
+    tag = (f"{int(df.year.iloc[0])}_{a.method}" + ("_anchored" if est else "")
+           + ("_" + "-".join(sorted(df.state_po.unique())) if a.states else ""))
     out.to_csv(od / f"forecast_{tag}.csv", index=False)
     out.head(a.top).to_csv(od / f"watchlist_{tag}.csv", index=False)
     make_map(out, od / f"map_{tag}.html", f"{int(df.year.iloc[0])} Senate forecast, method={a.method}", a.top)
@@ -117,8 +132,9 @@ def main(argv=None):
     print(out.head(10)[["rank", "county", "state", "forecast_margin_pts", "p_flip_or_large_swing",
                         "use_caution"]].to_string(index=False))
     n_c = int((out.use_caution != "").sum())
-    print(f"\nUse caution on {n_c} counties (small or outside the training range). "
-          "Never use for individual voters or targeting groups; see MODEL_CARD.md.")
+    print(f"\nUse caution on {n_c} counties (small, or outside the training range for --method model). "
+          "Internal coverage planning only: not for publication as a forecast, never for individual voters "
+          "or targeting groups; see MODEL_CARD.md.")
     if "share" in df.columns:
         sc = df.merge(out[["county_fips", "forecast_dem_share", "p_flip_or_large_swing"]], on="county_fips")
         ev = M.event(sc)

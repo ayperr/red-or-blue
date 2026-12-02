@@ -19,6 +19,11 @@ Responsible for how the work is shown and told: the visualization approach (figu
 output), the written narrative of the report, and the design and structure of the final presentation and
 live-demo flow.
 
+Each member adds below one concrete thing they personally verified or changed, then initials:
+- Ayper: ______________________ (  )
+- Emile: ______________________ (  )
+- Randall: ____________________ (  )
+
 *Change from the team contract:* the contract assigned data engineering to Randall and news sentiment and the
 map to Emile. Roles were re-divided into back end (Ayper, Emile) and front end (Randall) once news
 sentiment was dropped; the backup-owner rule (each area has a second person) still applied.

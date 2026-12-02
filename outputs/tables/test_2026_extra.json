@@ -1,0 +1,29 @@
+{
+  "event_base_rate": 0.17718446601941748,
+  "flips_R_to_D": 134,
+  "flips_D_to_R": 0,
+  "precision_at_50_wilson95_by_system": {
+    "B1": [
+      0.4618118910275937,
+      0.7239181021375425
+    ],
+    "B2": [
+      0.8653966212204534,
+      0.9889613473391734
+    ],
+    "Ridge (all features)": [
+      0.8378265662912299,
+      0.9793854036353695
+    ],
+    "Selected": [
+      0.7148551903823401,
+      0.9166267863791231
+    ]
+  },
+  "selected_watchlist_counties_still_counting": 9,
+  "B2_watchlist_counties_still_counting": 3,
+  "interval_method": "forecast +/- 80th percentile of |leave-one-year-out residuals| (same width for every county)",
+  "event_probability_method": "share of simulated outcomes (forecast + each LOYO residual) that flip vs 2024 winner or swing more than the training-years 90th percentile |swing|",
+  "tau_training_margin_pts": 20.107080747584614,
+  "large_swing_threshold_2026_margin_pts": 23.518097420941718
+}

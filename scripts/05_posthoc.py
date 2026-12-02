@@ -12,6 +12,10 @@ not change the 2026 verdict.
       (corrected after the independent audit; the first version removed each state's
       unweighted mean county error, which is optimistic, and is kept for reference).
 
+  P3  Realistic statewide estimate: anchor each system to the true statewide result plus a
+      simulated polling error (SD 4 and 6 margin points; 500 draws), weighting counties by
+      their 2024 presidential vote as the desk could. Scored on margin MAE and precision@50.
+
     python scripts/05_posthoc.py
 """
 import json
@@ -58,5 +62,32 @@ for label, tr_years, te_year in [("backtest_2022", C.TRAIN_YEARS_BACKTEST, 2022)
             "mae_B2": M.margin_mae(te.share, state_adjusted(b2)),
             "mae_selected": M.margin_mae(te.share, state_adjusted(base)),
         }
+# ---- P3: realistic statewide estimate (simulated polling error)
+from redorblue import evaluate  # noqa: E402
+tr = panel[panel.year.isin(C.TRAIN_YEARS_FINAL)].reset_index(drop=True)
+te = panel[panel.year == 2026].reset_index(drop=True)
+w2 = (te.dem_votes + te.rep_votes).to_numpy()
+truth = {s: float(np.average(g.share, weights=w2[g.index])) for s, g in te.groupby("state_po")}
+ev = M.event(te)
+rng = np.random.default_rng(C.SEED)
+p3 = {}
+for name, mdl in [("B2", models.UniformMidtermSwing()), ("selected", models.lgbm(F))]:
+    r = evaluate.run(mdl, tr, te)
+    yhat, resid, tau = r["yhat"], r["resid"], float(np.quantile(np.abs(tr.swing), C.LARGE_SWING_QUANTILE))
+    res = {}
+    for sd in (0, 4, 6):
+        maes, precs = [], []
+        for _ in range(1 if sd == 0 else 500):
+            est = {s: v + rng.normal(0, sd / 200) for s, v in truth.items()}
+            ya = M.anchor_to_states(te, yhat, est)
+            # within-state uncertainty only: residuals net of their own year-state mean shift
+            pe = M.event_probability(te, ya, resid - np.mean(resid), tau)
+            maes.append(M.margin_mae(te.share, ya))
+            precs.append(M.precision_at_k(pe, ev)[0])
+        res[f"poll_sd_{sd}"] = {"mae_mean": float(np.mean(maes)), "mae_p10_p90": [float(np.quantile(maes, .1)), float(np.quantile(maes, .9))],
+                                "precision_at_50_mean": float(np.mean(precs)),
+                                "precision_at_50_p10_p90": [float(np.quantile(precs, .1)), float(np.quantile(precs, .9))]}
+    p3[name] = res
+out["P3_statewide_estimate_with_poll_error_2026"] = p3
 (C.TABLES / "posthoc_2026.json").write_text(json.dumps(out, indent=2))
 print(json.dumps(out, indent=2))
