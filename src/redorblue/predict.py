@@ -46,6 +46,9 @@ def forecast(df: pd.DataFrame, method: str, b: dict, state_est: dict | None = No
         resid, q = b["b2_resid"], b["b2_q80"]
     if state_est:
         yhat = M.anchor_to_states(df, yhat, state_est)
+        # once the state level is set by the estimate, only within-state error remains
+        resid, q = ((b["model_resid_within"], b["model_q80_within"]) if method == "model"
+                    else (b["b2_resid_within"], b["b2_q80_within"]))
     p_ev = M.event_probability(df, yhat, resid, b["tau"])
     feats = b["features"]
     lo, hi = pd.Series(b["feature_p01"]), pd.Series(b["feature_p99"])

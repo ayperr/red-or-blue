@@ -73,20 +73,24 @@ rng = np.random.default_rng(C.SEED)
 p3 = {}
 for name, mdl in [("B2", models.UniformMidtermSwing()), ("selected", models.lgbm(F))]:
     r = evaluate.run(mdl, tr, te)
-    yhat, resid, tau = r["yhat"], r["resid"], float(np.quantile(np.abs(tr.swing), C.LARGE_SWING_QUANTILE))
+    yhat, tau = r["yhat"], float(np.quantile(np.abs(tr.swing), C.LARGE_SWING_QUANTILE))
+    resid = evaluate.loyo_residuals_within_state(mdl, tr)
+    qw = float(np.quantile(np.abs(resid), C.INTERVAL_LEVEL))
     res = {}
     for sd in (0, 4, 6):
-        maes, precs = [], []
+        maes, precs, covs = [], [], []
         for _ in range(1 if sd == 0 else 500):
             est = {s: v + rng.normal(0, sd / 200) for s, v in truth.items()}
             ya = M.anchor_to_states(te, yhat, est)
-            # within-state uncertainty only: residuals net of their own year-state mean shift
-            pe = M.event_probability(te, ya, resid - np.mean(resid), tau)
+            pe = M.event_probability(te, ya, resid, tau)   # within-state residuals
             maes.append(M.margin_mae(te.share, ya))
             precs.append(M.precision_at_k(pe, ev)[0])
+            covs.append(M.coverage(te.share, ya, qw))
         res[f"poll_sd_{sd}"] = {"mae_mean": float(np.mean(maes)), "mae_p10_p90": [float(np.quantile(maes, .1)), float(np.quantile(maes, .9))],
                                 "precision_at_50_mean": float(np.mean(precs)),
-                                "precision_at_50_p10_p90": [float(np.quantile(precs, .1)), float(np.quantile(precs, .9))]}
+                                "precision_at_50_p10_p90": [float(np.quantile(precs, .1)), float(np.quantile(precs, .9))],
+                                "anchored_interval_halfwidth_margin_pp": 200 * qw,
+                                "anchored_interval_coverage_80_mean": float(np.mean(covs))}
     p3[name] = res
 out["P3_statewide_estimate_with_poll_error_2026"] = p3
 (C.TABLES / "posthoc_2026.json").write_text(json.dumps(out, indent=2))

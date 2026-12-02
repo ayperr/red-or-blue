@@ -24,7 +24,8 @@ sel = json.loads((C.MODELS / "selected_model.json").read_text())
 ridge = models.SkWrapper("Ridge", models._make_ridge, [{"alpha": a} for a in (100, 1000, 1e4, 1e5, 1e6)], FEATURES)
 lasso = models.SkWrapper("Lasso", models._make_lasso, [{"alpha": a} for a in (1e-3, 3e-3, 1e-2, 3e-2, 1e-1)], FEATURES)
 gam = models.GAM(FEATURES, lams=(60, 600, 6000))
-lgb_grid = [{"n": n, "leaves": l, "mcs": m, "seed": C.SEED} for n in (150, 300) for l in (3, 7) for m in (100, 200, 400)]
+lgb_grid = [{"n": n, "leaves": l, "mcs": m, "seed": C.SEED}
+            for n in (50, 100, 150, 300) for l in (3, 7) for m in (100, 200, 400, 800)]
 lgbm = models.SkWrapper("LightGBM", models._make_lgbm, lgb_grid, FEATURES, interact=False)
 
 rows = {}

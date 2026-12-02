@@ -151,7 +151,12 @@ model_bundle = {"model": S["fitted"], "features": sel["selected_features"], "q80
                 "resid": S["resid"], "tau": float(np.quantile(np.abs(train.swing), C.LARGE_SWING_QUANTILE)),
                 "train_years": C.TRAIN_YEARS_FINAL,
                 "b2_mean_outparty_swing": float(runs["B2"]["fitted"].m_),
-                "b2_q80": runs["B2"]["q"], "b2_resid": runs["B2"]["resid"], "feature_p01": p01.to_dict(), "feature_p99": p99.to_dict()}
+                "b2_q80": runs["B2"]["q"], "b2_resid": runs["B2"]["resid"],
+                "b2_resid_within": (rw_b2 := evaluate.loyo_residuals_within_state(models.UniformMidtermSwing(), train)),
+                "b2_q80_within": float(np.quantile(np.abs(rw_b2), C.INTERVAL_LEVEL)),
+                "model_resid_within": (rw_m := evaluate.loyo_residuals_within_state(
+                    makers[sel["selected_model"]](sel["selected_features"]), train)),
+                "model_q80_within": float(np.quantile(np.abs(rw_m), C.INTERVAL_LEVEL)), "feature_p01": p01.to_dict(), "feature_p99": p99.to_dict()}
 with open(C.MODELS / "final_model.pkl", "wb") as f:
     pickle.dump(model_bundle, f)
 test.to_csv(C.PROCESSED / "features_2026.csv", index=False)

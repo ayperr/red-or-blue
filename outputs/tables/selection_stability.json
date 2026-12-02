@@ -1,0 +1,66 @@
+{
+  "leave_one_midterm_out": {
+    "2014": {
+      "mae": {
+        "B1": 8.987628403490392,
+        "B2": 9.393940894468228,
+        "Ridge": 8.34407332047512,
+        "LightGBM": 8.694013821703631
+      },
+      "lightgbm_gain_vs_ridge": -0.0419388094744817,
+      "rule_selects": "Ridge",
+      "best_overall": "Ridge",
+      "train_years": [
+        2018,
+        2022
+      ],
+      "republican_president_midterms_in_training": 1
+    },
+    "2018": {
+      "mae": {
+        "B1": 14.175227612028221,
+        "B2": 12.35635039394522,
+        "Ridge": 43.00764148224601,
+        "LightGBM": 14.67117303221142
+      },
+      "lightgbm_gain_vs_ridge": 0.6588705512189542,
+      "rule_selects": "LightGBM",
+      "best_overall": "B2",
+      "train_years": [
+        2014,
+        2022
+      ],
+      "republican_president_midterms_in_training": 0
+    },
+    "2022": {
+      "mae": {
+        "B1": 5.9212363139630035,
+        "B2": 7.038549935745136,
+        "Ridge": 5.913328007421606,
+        "LightGBM": 5.384175970421593
+      },
+      "lightgbm_gain_vs_ridge": 0.08948464153111302,
+      "rule_selects": "LightGBM",
+      "best_overall": "LightGBM",
+      "train_years": [
+        2014,
+        2018
+      ],
+      "republican_president_midterms_in_training": 1
+    }
+  },
+  "bootstrap_2022_lightgbm_vs_ridge": {
+    "rel_gain": 0.08948464153111313,
+    "rel_gain_ci": [
+      -0.0308315437675089,
+      0.19956805864498559
+    ],
+    "mae_diff_pp": 0.5291520370000142,
+    "mae_diff_ci": [
+      -0.17227858649871766,
+      1.2547091992809827
+    ],
+    "p_no_gain": 0.073
+  },
+  "note": "sign = +1 (Republican president) only in 2018 among training years 2014-2022"
+}

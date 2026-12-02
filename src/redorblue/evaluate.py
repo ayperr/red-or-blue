@@ -24,6 +24,19 @@ def loyo_residuals(model, train: pd.DataFrame) -> np.ndarray:
     return np.concatenate(res)
 
 
+def loyo_residuals_within_state(model, train: pd.DataFrame) -> np.ndarray:
+    """Leave-one-year-out residuals with each held-out state's mean removed: the error that
+    remains once the statewide level is known. Used for intervals and event probabilities
+    when forecasts are anchored to a statewide estimate."""
+    res = []
+    for y in sorted(train.year.unique()):
+        tr, va = train[train.year != y], train[train.year == y]
+        m = copy.deepcopy(model).fit(tr)
+        r = pd.Series(va["share"].to_numpy() - predict_share(m, va))
+        res.append((r - r.groupby(va["state_po"].to_numpy()).transform("mean")).to_numpy())
+    return np.concatenate(res)
+
+
 def run(model, train: pd.DataFrame, target: pd.DataFrame) -> dict:
     m = copy.deepcopy(model).fit(train)
     yhat = predict_share(m, target)

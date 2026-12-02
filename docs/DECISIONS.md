@@ -56,6 +56,9 @@ ablation step; the frozen specification (without the electoral-history group) ha
 | Rule (c): paired bootstrap, 1,000 county resamples | State-clustered bootstrap, 2,000 resamples | County errors within a state share the candidate effect; a county bootstrap would overstate certainty |
 | Train 2010, 2014, 2018 | Train 2014, 2018 (2010 sensitivity only) | ACS release timing rule: no compliant release before the 2010 election |
 | News sentiment (GDELT), BLS unemployment | Dropped; Experiment 3 = feature-group ablation | Not reachable / not reliable in the time available |
+| Senate and governor races | Senate only | County governor history was not available in the open sources we used |
+| Score on unofficial results, then re-score on certified results | Unofficial snapshot only (Pushbuild, Nov 6) | The pinned open source has not published certified files; counties still counting are flagged and tested (−12% when excluded) |
+| Tag the model in git before any 2026 results enter the repo | The 2026 raw files were in the freeze commit; no selection code reads them | The freeze is evidenced by GitHub push times (freeze 17:53:54 UTC, test script 18:05:55 UTC on Dec 2) |
 
 **Possible bias from fixing B2 after the outcome.** B2's rule (swing against the president's party) was chosen on
 Dec 2, when the national direction of the 2026 wave was known. The rule itself comes from political-science
@@ -67,13 +70,22 @@ against B2 the gap holds in 11 of 12 leave-one-state-out runs.
 (23.5 pts) is unknown on Oct 27; scoring uses the 2026 top-10% definition fixed in the proposal.
 
 ## Grid-edge sensitivity (step 8)
-Every tuned model chose an edge of its grid. Extending the grids past those edges on the 2022 backtest gives Ridge
-alpha 1000 and Lasso 0.003 (now interior), GAM lam 600, LightGBM 150 trees / 7 leaves / 400 per leaf (MAE 5.00).
-LightGBM still beats the best linear model by 15.4%, so selection does not depend on the grid edges.
+Every tuned model chose an edge of its grid. Extending the grids on the 2022 backtest gives Ridge alpha 1000 and
+Lasso 0.003 (now interior), GAM lam 600, LightGBM 150 trees / 7 leaves / 400 per leaf (MAE 5.00; trees and leaf
+size now interior, leaves still at the upper edge). LightGBM still beats the best linear model by 15.4%, so the
+linear-vs-nonlinear choice does not hinge on the grid edges; the exact LightGBM optimum is not pinned down.
+
+## Selection stability (step 9)
+Leave-one-midterm-out selection with the same rules: validating on 2014 selects Ridge (LightGBM 4% worse); on 2018
+LightGBM wins the rule against Ridge but B2 is best overall (12.4 vs 14.7); only on 2022 does LightGBM win outright.
+The 2022 gain over Ridge (8.9%) has a state-clustered 95% CI of −3% to +20%. The selection was therefore fragile,
+consistent with the 2026 rejection. Cause: the president's-party sign is +1 in only one training year (2018), so
+the models never see the "swing against a Republican president" pattern more than once; B2 builds that symmetry in.
 
 ## Watchlist misses (2026)
-The frozen model's 8 misses are all in CO (4, three still counting in the snapshot), MN (3) and AR (1): mostly
-counties near 50% where the model's state level was too Democratic (MN bias +8.5).
+The frozen model's 8 misses are all in CO (4, three still counting in the snapshot), MN (3) and AR (1). Six of the
+eight had a 2024 Democratic share of 41-47%; the county forecasts were too Democratic (MN's state level +8.5; the
+CO and AR misses were county-level).
 
 ## Independent audit findings and responses
 | Finding | Response |
@@ -93,5 +105,6 @@ counties near 50% where the model's state level was too Democratic (MN bias +8.5
   from the news. No 2026 county result was read by any model-selection code: `02_backtest_2022.py` builds
   the panel with `include_2026=False`, and the only post-freeze code change (making model factories picklable)
   reproduces the backtest table byte-for-byte on the compared columns.
-* Git tags cannot be pushed from our AI build environment; the immutable release `v1.0-final` was created
-  in the GitHub web interface by a team member (see README).
+* Git tags cannot be pushed from our AI build environment; the immutable release `v1.0-final` is created by a
+  team member in the GitHub web interface (Releases → Draft a new release) on the final commit, after the member
+  sign-offs are committed.

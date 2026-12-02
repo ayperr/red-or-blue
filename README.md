@@ -29,16 +29,16 @@ git checkout v1.0-final            # the immutable release named in the submissi
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python run_all.py                  # steps 1-8, the demo and the tests
+python run_all.py                  # steps 1-9, the demo and the tests
 ```
 
-`run_all.py` (steps 1-8) regenerates every table in `outputs/tables/`, every figure in `outputs/figures/`, the
+`run_all.py` (steps 1-9) regenerates every table in `outputs/tables/`, every figure in `outputs/figures/`, the
 predictions in `outputs/predictions/` and the demo files in `outputs/demo/`, then runs `pytest`.
 The headline numbers to check are in `outputs/tables/test_2026_results.json`. No API key and no
 internet connection are needed: all raw data are in the repository and verified by SHA-256.
 
 Tested with Python 3.13 on Linux; requires Python 3.12+ (numpy 2.5 needs 3.12). Package versions are pinned in
-`requirements.txt`. A fresh clone into a clean virtual environment reproduces every CSV, JSON and the saved
+`requirements.txt`; `requirements-lock.txt` pins every transitive package of the tested environment. A fresh clone into a clean virtual environment reproduces every CSV, JSON and the saved
 model byte-for-byte (checked Dec 2, 2026); PNG figures can differ slightly in rendering (a few pixels); their content is identical.
 
 ## Live demo
@@ -90,6 +90,7 @@ in the last presidential election), and the model features `log_pres_votes`, `st
 | 6 | `scripts/06_figures.py` | Report figures | `outputs/figures/*.png` |
 | 7 | `scripts/07_audit_corrected_rerun.py` | Repeats selection + 2026 test on data corrected after the independent audit | `audit_corrected_rerun.json` |
 | 8 | `scripts/08_grid_sensitivity.py` | Repeats the 2022 selection with hyper-parameter grids extended past their edges | `grid_sensitivity_2022.json` |
+| 9 | `scripts/09_selection_stability.py` | Leave-one-midterm-out selection and a bootstrap CI for the 2022 selection gain | `selection_stability.json` |
 
 Code lives in `src/redorblue/` (`config.py` holds every contract parameter; `ingest.py`,
 `features.py`, `models.py`, `metrics.py`, `evaluate.py`, `predict.py`). Tests: `tests/test_pipeline.py`
@@ -135,7 +136,7 @@ data/checksums.json   SHA-256, URL, source and licence for every raw file
 data/DATA.md     provenance, permissions and use restrictions
 data/demo/       demo input without results
 src/redorblue/   package
-scripts/         pipeline steps 00-07
+scripts/         pipeline steps 00-09
 outputs/         tables, figures, predictions, frozen model, demo outputs
 docs/DECISIONS.md   decision and deviation log, experiment record
 MODEL_CARD.md    intended use, non-use, limitations

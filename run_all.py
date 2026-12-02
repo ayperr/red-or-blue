@@ -1,6 +1,6 @@
 """Reproduce every reported number, table and figure in order (about 10 minutes).
 
-    python run_all.py            # steps 1-8 + demo + tests
+    python run_all.py            # steps 1-9 + demo + tests
     python run_all.py --skip-tests
 """
 import os
@@ -19,6 +19,7 @@ steps = [
     ["scripts/06_figures.py"],
     ["scripts/07_audit_corrected_rerun.py"],
     ["scripts/08_grid_sensitivity.py"],
+    ["scripts/09_selection_stability.py"],
     ["-m", "redorblue.predict", "--input", "data/demo/new_election_input_no_results.csv"],
 ]
 for s in steps:

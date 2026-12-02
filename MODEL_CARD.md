@@ -49,10 +49,14 @@ small counties and counties still counting.
    actual swing: median 0.04. Even with the true statewide result supplied (each state shifted so its vote-weighted forecast is exact), its
    county error (6.0) is worse than a uniform shift (4.8). With a realistic statewide estimate (simulated
    polling error SD 4 margin pts, counties weighted by 2024 votes), B2 anchored scores MAE 6.3 and precision@50
-   0.97; the model anchored 7.3 and 0.74 (post-hoc P3).
+   0.96; the model anchored 7.3 and 0.74 (post-hoc P3).
 4. **Interval calibration varies by year.** 80% intervals covered 97-100% in 2022 (too wide) and 74% in 2026.
 
 ## Limitations
+**Anchored mode:** when forecasts are anchored to a statewide estimate, the 80% interval and event probability use
+within-state leave-one-year-out errors (statewide level removed), so they assume the estimate is right; polling error
+is not included and must be judged by the desk.
+
 **Coverage equity:** ranking by flip probability steers reporters away from safe, small and
 minority-majority counties; desks should reserve coverage for them on other grounds.
 

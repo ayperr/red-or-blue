@@ -55,7 +55,7 @@ Prompts are quoted as typed (typos kept), with the AI output that was used.
 5. **Scope.** GDELT, BLS and generic-ballot inputs were dropped (reasons in `docs/DECISIONS.md`).
 6. **Hypothesis rejected.** The AI suggested nominal-income drift as the cause of the 2026 failure; the
    post-hoc test (income percentile rank) did not improve error, so the claim was not made.
-7. **Tag push blocked.** The AI environment cannot push git tags; the team created `v1.0-final` in GitHub.
+7. **Tag push blocked.** The AI environment cannot push git tags; a team member creates `v1.0-final` in GitHub on the final commit.
 8. **Figure label overlaps** in two charts fixed after visual inspection.
 9. **Missed by our own cross-check, caught by the audit:** our MEDSL check showed a 0.75-pt gap in Georgia that we
    did not follow up; it was the December runoff. With ME 2018 and LA 2014 it is corrected in step 7.

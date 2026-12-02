@@ -31,7 +31,9 @@
         "precision_at_50_p10_p90": [
           0.98,
           0.98
-        ]
+        ],
+        "anchored_interval_halfwidth_margin_pp": 6.359601161784576,
+        "anchored_interval_coverage_80_mean": 0.6901294498381877
       },
       "poll_sd_4": {
         "mae_mean": 6.289013935209779,
@@ -39,11 +41,13 @@
           5.440934165354949,
           7.274682871016426
         ],
-        "precision_at_50_mean": 0.9663600000000001,
+        "precision_at_50_mean": 0.9626000000000001,
         "precision_at_50_p10_p90": [
           0.94,
           1.0
-        ]
+        ],
+        "anchored_interval_halfwidth_margin_pp": 6.359601161784576,
+        "anchored_interval_coverage_80_mean": 0.5979385113268608
       },
       "poll_sd_6": {
         "mae_mean": 7.29998255367574,
@@ -51,11 +55,13 @@
           5.9485286935168205,
           8.78879508246743
         ],
-        "precision_at_50_mean": 0.92144,
+        "precision_at_50_mean": 0.9080799999999999,
         "precision_at_50_p10_p90": [
-          0.76,
-          1.0
-        ]
+          0.74,
+          0.98
+        ],
+        "anchored_interval_halfwidth_margin_pp": 6.359601161784576,
+        "anchored_interval_coverage_80_mean": 0.5235873786407768
       }
     },
     "selected": {
@@ -69,7 +75,9 @@
         "precision_at_50_p10_p90": [
           0.86,
           0.86
-        ]
+        ],
+        "anchored_interval_halfwidth_margin_pp": 6.056584162617197,
+        "anchored_interval_coverage_80_mean": 0.5461165048543689
       },
       "poll_sd_4": {
         "mae_mean": 7.338263944581776,
@@ -77,11 +85,13 @@
           6.435906530218778,
           8.215138736191593
         ],
-        "precision_at_50_mean": 0.7409600000000001,
+        "precision_at_50_mean": 0.7369199999999999,
         "precision_at_50_p10_p90": [
           0.58,
-          0.88
-        ]
+          0.86
+        ],
+        "anchored_interval_halfwidth_margin_pp": 6.056584162617197,
+        "anchored_interval_coverage_80_mean": 0.49997734627831714
       },
       "poll_sd_6": {
         "mae_mean": 8.229601248970058,
@@ -89,11 +99,13 @@
           6.911818336484933,
           9.62743070218431
         ],
-        "precision_at_50_mean": 0.6585599999999999,
+        "precision_at_50_mean": 0.6508800000000001,
         "precision_at_50_p10_p90": [
           0.44,
-          0.84
-        ]
+          0.82
+        ],
+        "anchored_interval_halfwidth_margin_pp": 6.056584162617197,
+        "anchored_interval_coverage_80_mean": 0.4486731391585761
       }
     }
   }
