@@ -36,7 +36,8 @@ The headline numbers to check are in `outputs/tables/test_2026_results.json`. No
 internet connection are needed: all raw data are in the repository and verified by SHA-256.
 
 Tested with Python 3.13 on Linux; requires Python 3.11+. Package versions are pinned in
-`requirements.txt`.
+`requirements.txt`. A fresh clone into a clean virtual environment reproduces every CSV, JSON and the saved
+model byte-for-byte (checked Dec 2, 2026); PNG figures differ only in embedded rendering metadata.
 
 ## Live demo
 
