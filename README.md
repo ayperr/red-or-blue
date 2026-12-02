@@ -14,7 +14,7 @@ swing baseline there) was **rejected by our pre-registered rules on the sealed 2
 county-margin error 11.7 pts vs 10.6 for the uniform midterm-swing rule (B2), precision@50 0.84 vs 0.96.
 76% of its squared error was a statewide shock no county model could see. **Recommendation:** the
 desk should use the B2 watchlist plus a statewide polling estimate; the county model stays advisory
-until it beats B2 in a second cycle. Full write-up: `RedOrBlue_Capstone_Final_Package.pdf`.
+until it beats B2 in a second cycle. Full write-up: `RedOrBlue_Capstone_Final_Package.pdf` (submitted on Blackboard).
 
 ---
 
