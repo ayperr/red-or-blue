@@ -1,0 +1,3 @@
+# Keep raw data byte-identical on every OS so SHA-256 checks pass (Windows autocrlf would rewrite CSVs)
+data/** -text
+outputs/** -text

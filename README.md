@@ -35,7 +35,7 @@ predictions in `outputs/predictions/` and the demo files in `outputs/demo/`, the
 The headline numbers to check are in `outputs/tables/test_2026_results.json`. No API key and no
 internet connection are needed: all raw data are in the repository and verified by SHA-256.
 
-Tested with Python 3.13 on Linux; requires Python 3.11+. Package versions are pinned in
+Tested with Python 3.13 on Linux; requires Python 3.12+ (numpy 2.5 needs 3.12). Package versions are pinned in
 `requirements.txt`. A fresh clone into a clean virtual environment reproduces every CSV, JSON and the saved
 model byte-for-byte (checked Dec 2, 2026); PNG figures differ only in embedded rendering metadata.
 
@@ -77,6 +77,7 @@ in the last presidential election), and the model features `log_pres_votes`, `st
 | 4 | `scripts/04_robustness.py` | Leave-one-state-out, data subsets, training window, seeds, weighting, drift, source check | `robustness_2026.csv`, `diagnostic_*` |
 | 5 | `scripts/05_posthoc.py` | Post-hoc diagnoses (not eligible for selection) | `posthoc_2026.json` |
 | 6 | `scripts/06_figures.py` | Report figures | `outputs/figures/*.png` |
+| 7 | `scripts/07_audit_corrected_rerun.py` | Repeats selection + 2026 test on data corrected after the independent audit | `audit_corrected_rerun.json` |
 
 Code lives in `src/redorblue/` (`config.py` holds every contract parameter; `ingest.py`,
 `features.py`, `models.py`, `metrics.py`, `evaluate.py`, `predict.py`). Tests: `tests/test_pipeline.py`
@@ -108,6 +109,11 @@ numbers reproduce from the predictions file, demo runs).
 2026 gain of the selected model vs B2: **−10.4%** (state-clustered bootstrap 95% CI −37% to +20%) →
 **rejected**. Vs B1: +25.7% (CI +5.8% to +47.9%). See `docs/DECISIONS.md` and the PDF for the full
 evidence, robustness checks and failure analysis.
+
+**Independent audit (Dec 2).** An independent code review found no leakage and reproduced every output, but
+flagged that two training targets are December runoffs (GA 2022, LA 2014) and two contests were not D-vs-R
+(ME 2018, FL 2010). Repeating the whole procedure on corrected data (`scripts/07_audit_corrected_rerun.py`)
+selects the same model and rejects it again: 2026 MAE 11.75 vs 10.32 for B2 (gain −13.8%), precision@50 0.80 vs 0.96.
 
 ## Repository map
 

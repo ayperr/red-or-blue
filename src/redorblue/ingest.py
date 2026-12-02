@@ -32,10 +32,18 @@ def president_shares(h: pd.DataFrame) -> pd.DataFrame:
               "dem_votes", "rep_votes", "total_votes"]]
 
 
-def senate_shares(h: pd.DataFrame) -> pd.DataFrame:
+def senate_shares(h: pd.DataFrame, corrected: bool = False) -> pd.DataFrame:
     """Regular Senate general elections (Heideman excludes specials).
-    State-years without both a D and an R nominee are dropped (e.g. UT 2022)."""
+    State-years without both a D and an R nominee are dropped (e.g. UT 2022).
+
+    corrected=True applies the data corrections found by the independent audit (Dec 2):
+    GA 2022 in Heideman is the December runoff -> replaced by the November general (MEDSL);
+    LA 2014 is the December runoff -> dropped (November was an all-party primary);
+    state-years where third-party/independent candidates took > 30% statewide are not
+    D-vs-R contests -> dropped (ME 2018, FL 2010). The frozen pipeline uses corrected=False."""
     s = h[h.office == "senate"].copy()
+    if corrected:
+        s = _apply_corrections(s)
     st = s.groupby(["year", "state_po"])[["dem_votes", "rep_votes"]].sum()
     contested = st[(st.dem_votes > 0) & (st.rep_votes > 0)].index
     s = s.set_index(["year", "state_po"]).loc[lambda d: d.index.isin(contested)].reset_index()
@@ -44,6 +52,30 @@ def senate_shares(h: pd.DataFrame) -> pd.DataFrame:
     s["source"] = "heideman_v1.0.0"
     return s[["year", "state_po", "county_fips", "county_name", "share",
               "dem_votes", "rep_votes", "total_votes", "source"]]
+
+
+def _apply_corrections(s: pd.DataFrame) -> pd.DataFrame:
+    s = s.copy()
+    st = s.groupby(["year", "state_po"])[["other_votes", "total_votes"]].sum()
+    third = st[st.other_votes / st.total_votes > C.MAX_THIRD_PARTY_SHARE].index
+    drop = set(third) | {(2014, "LA"), (2022, "GA")}
+    s = s[~s.set_index(["year", "state_po"]).index.isin(drop)]
+    ga = _medsl_general("GA", 2022)
+    return pd.concat([s, ga], ignore_index=True)
+
+
+def _medsl_general(state: str, year: int) -> pd.DataFrame:
+    m = pd.read_csv(C.RAW / "medsl" / "senate_2022.csv", dtype=str)
+    m = m[(m.state_po == state) & (m["stage"] == "GEN") & (m["special"] == "False")]
+    m["votes"] = pd.to_numeric(m.candidatevotes, errors="coerce").fillna(0)
+    det = m.party_detailed.fillna("").str.upper()
+    m["grp"] = np.where(det.str.contains("DEMOCRAT"), "dem", np.where(det.str.contains("REPUBLICAN"), "rep", "other"))
+    m["county_fips"] = pd.to_numeric(m.county_fips, errors="coerce").astype("Int64").astype(str).str.zfill(5)
+    g = m.pivot_table(index=["county_fips", "county_name"], columns="grp", values="votes", aggfunc="sum",
+                      fill_value=0).reset_index()
+    return pd.DataFrame({"year": year, "office": "senate", "state_po": state, "county_fips": g.county_fips,
+                         "county_name": g.county_name.str.title(), "dem_votes": g.dem, "rep_votes": g.rep,
+                         "other_votes": g.other, "total_votes": g.dem + g.rep + g.other})
 
 
 # ---------------------------------------------------------------- 2026

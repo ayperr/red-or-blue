@@ -11,7 +11,7 @@
   "summary": [
     {
       "model": "B1 persistence",
-      "cv_mae_swing_pp": NaN,
+      "cv_mae_swing_pp": null,
       "margin_mae_pp": 15.748198353968244,
       "bias_margin_pp": -15.703693541610026,
       "precision_at_50": 0.6,
@@ -23,11 +23,11 @@
       "coverage_80": 0.44336569579288027,
       "system": "B1",
       "state_shock_share_of_mse": 0.8797904648725802,
-      "oracle_state_margin_mae_pp": 4.129215408211754
+      "statewide_known_margin_mae_pp": 4.768091726790313
     },
     {
       "model": "B2 uniform midterm swing",
-      "cv_mae_swing_pp": NaN,
+      "cv_mae_swing_pp": null,
       "margin_mae_pp": 10.596291666516372,
       "bias_margin_pp": -10.134789056257794,
       "precision_at_50": 0.96,
@@ -39,7 +39,7 @@
       "coverage_80": 0.7661812297734628,
       "system": "B2",
       "state_shock_share_of_mse": 0.7710459973965323,
-      "oracle_state_margin_mae_pp": 4.129215408211754
+      "statewide_known_margin_mae_pp": 4.76809172679031
     },
     {
       "model": "Ridge",
@@ -55,7 +55,7 @@
       "coverage_80": 0.9927184466019418,
       "system": "Ridge (all features)",
       "state_shock_share_of_mse": 0.7357404385890506,
-      "oracle_state_margin_mae_pp": 4.5306874297263775
+      "statewide_known_margin_mae_pp": 4.893383887341158
     },
     {
       "model": "LightGBM",
@@ -71,7 +71,7 @@
       "coverage_80": 0.7435275080906149,
       "system": "Selected",
       "state_shock_share_of_mse": 0.7609234815223688,
-      "oracle_state_margin_mae_pp": 5.113360018082002
+      "statewide_known_margin_mae_pp": 5.990771885228059
     }
   ],
   "bootstrap_vs_B2": {
@@ -128,7 +128,7 @@
       "TX": -21.589126755895734,
       "VA": -7.0734643099314685
     },
-    "oracle_state_margin_mae": 5.113360018082002
+    "oracle_county_mean_shift_mae": 5.113360018082002
   },
   "decomposition_B1": {
     "mse_share_state": 0.8797904648725802,
@@ -147,7 +147,7 @@
       "TX": -19.548951144358508,
       "VA": -15.442902088883152
     },
-    "oracle_state_margin_mae": 4.129215408211754
+    "oracle_county_mean_shift_mae": 4.129215408211754
   },
   "actual_mean_swing_pp_margin": 15.703693541610026,
   "training_mean_abs_swing_pp_margin": 9.516688403900305

@@ -7,7 +7,10 @@ not change the 2026 verdict.
       year, standardized drift 1.2 in 2026) with its within-year percentile rank.
       Checked on the 2022 backtest first, then on 2026.
   P2  Statewide result known: how good would each system be if the desk also had the
-      true statewide two-party result (an upper bound for adding state polls).
+      true statewide two-party result (an upper bound for adding state polls). Each
+      state's forecasts are shifted so the vote-weighted statewide share is exact
+      (corrected after the independent audit; the first version removed each state's
+      unweighted mean county error, which is optimistic, and is kept for reference).
 
     python scripts/05_posthoc.py
 """
@@ -46,10 +49,14 @@ for label, tr_years, te_year in [("backtest_2022", C.TRAIN_YEARS_BACKTEST, 2022)
             e = yhat - te.share.to_numpy()
             return yhat - pd.Series(e).groupby(te.state_po.to_numpy()).transform("mean").to_numpy()
         out["P2_statewide_known_2026"] = {
-            "mae_B1_plus_state": M.margin_mae(te.share, state_adjusted(te.pres_prev.to_numpy())),
-            "mae_B2_plus_state": M.margin_mae(te.share, state_adjusted(b2)),
-            "mae_selected_plus_state": M.margin_mae(te.share, state_adjusted(base)),
-            "mae_P1_plus_state": M.margin_mae(te.share, state_adjusted(fix)),
+            "mae_B1_plus_state": M.margin_mae(te.share, M.statewide_known(te, te.pres_prev.to_numpy())),
+            "mae_B2_plus_state": M.margin_mae(te.share, M.statewide_known(te, b2)),
+            "mae_selected_plus_state": M.margin_mae(te.share, M.statewide_known(te, base)),
+            "mae_P1_plus_state": M.margin_mae(te.share, M.statewide_known(te, fix)),
+        }
+        out["P2_reference_county_mean_shift_2026"] = {
+            "mae_B2": M.margin_mae(te.share, state_adjusted(b2)),
+            "mae_selected": M.margin_mae(te.share, state_adjusted(base)),
         }
 (C.TABLES / "posthoc_2026.json").write_text(json.dumps(out, indent=2))
 print(json.dumps(out, indent=2))

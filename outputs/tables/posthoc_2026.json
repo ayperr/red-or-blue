@@ -10,9 +10,13 @@
     "mae_P1_income_rank": 11.82164470835505
   },
   "P2_statewide_known_2026": {
-    "mae_B1_plus_state": 4.129215408211754,
-    "mae_B2_plus_state": 4.129215408211754,
-    "mae_selected_plus_state": 5.113360018082001,
-    "mae_P1_plus_state": 5.173435679732337
+    "mae_B1_plus_state": 4.768091726790313,
+    "mae_B2_plus_state": 4.76809172679031,
+    "mae_selected_plus_state": 5.990771885228059,
+    "mae_P1_plus_state": 6.0677528912533125
+  },
+  "P2_reference_county_mean_shift_2026": {
+    "mae_B2": 4.129215408211754,
+    "mae_selected": 5.113360018082001
   }
 }

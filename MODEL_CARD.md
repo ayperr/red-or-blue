@@ -13,8 +13,9 @@
 * Predicting or profiling individual voters; targeting persuasion, turnout or suppression at any
   demographic group. Demographic features are used only as county aggregates to forecast county totals.
 * Calling races, predicting who wins a state, or any statement about who should win.
-* Counties under 2,000 presidential votes, counties with features outside the training range, or
-  results still being counted: these carry a `use_caution` flag; treat forecasts there as unreliable.
+* Counties under 2,000 presidential votes or with features outside the training range (the demo prints a
+  `use_caution` flag), and results still being counted (flagged in the evaluation predictions file): treat
+  forecasts there as unreliable.
 * Elections other than regular U.S. Senate midterms (House, governor, presidential years, primaries,
   specials) without a new validation.
 
@@ -26,7 +27,8 @@
 | Precision@50 (selected / B2) | 0.48 / 0.34 | 0.84 / 0.96 |
 | 80% interval coverage (selected) | 1.00 (too wide) | 0.74 |
 
-Rejected on 2026 by all three pre-registered rules. Robust to removing any one state except Texas
+Rejected on 2026 by all three pre-registered rules. Repeating selection and test on audit-corrected data
+(runoffs and non-D-vs-R contests fixed) gives the same model and the same verdict: 11.75 vs 10.32, P@50 0.80 vs 0.96. Robust to removing any one state except Texas
 (+6%, still below the 10% bar), to seeds, training windows, vote weighting, excluding special elections,
 small counties and counties still counting.
 
@@ -38,8 +40,8 @@ small counties and counties still counting.
    SC −21.1, LA −17.4 pts bias; MN +8.5).
 3. **Wrong county pattern.** It expected larger swings in college-educated counties; the 2026 swing was
    largest in the least-educated third (+17.0 vs +14.9). Within-state rank correlation of predicted vs
-   actual swing: median 0.04. Even with the true statewide result supplied, its county error (5.1) is worse
-   than a uniform shift (4.1).
+   actual swing: median 0.04. Even with the true statewide result supplied (each state shifted so its vote-weighted forecast is exact), its
+   county error (6.0) is worse than a uniform shift (4.8).
 4. **Interval calibration varies by year.** 80% intervals covered 97-100% in 2022 (too wide) and 74% in 2026.
 
 ## Limitations

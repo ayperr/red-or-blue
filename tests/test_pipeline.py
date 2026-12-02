@@ -82,3 +82,25 @@ def test_demo_runs(tmp_path):
     assert (tmp_path / "watchlist_2026_b2_GA.csv").exists()
     w = pd.read_csv(tmp_path / "watchlist_2026_b2_GA.csv")
     assert len(w) == C.WATCHLIST_SIZE
+
+
+def test_statewide_known_matches_state_totals(panel):
+    """The 'statewide result known' adjustment makes every state's vote-weighted forecast exact."""
+    from redorblue import metrics as M
+    p, _ = panel
+    t = p[p.year == 2026].reset_index(drop=True)
+    adj = M.statewide_known(t, t.pres_prev.to_numpy())
+    w = t.dem_votes + t.rep_votes
+    for st, g in t.assign(adj=adj, w=w).groupby("state_po"):
+        assert abs(np.average(g.adj, weights=g.w) - np.average(g.share, weights=g.w)) < 1e-3
+
+
+def test_audit_corrections_only_touch_flagged_races():
+    p0, _ = features.build_panel(include_2026=False)
+    p1, _ = features.build_panel(include_2026=False, corrected=True)
+    k0 = set(zip(p0.year, p0.state_po))
+    k1 = set(zip(p1.year, p1.state_po))
+    assert k0 - k1 == {(2014, "LA"), (2018, "ME"), (2010, "FL")}
+    g0 = p0[(p0.year == 2022) & (p0.state_po == "GA")].set_index("county_fips").share
+    g1 = p1[(p1.year == 2022) & (p1.state_po == "GA")].set_index("county_fips").share
+    assert len(g1) == 159 and (g0 - g1.loc[g0.index]).abs().max() > 0.01

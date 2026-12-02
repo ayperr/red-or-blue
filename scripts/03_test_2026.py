@@ -37,10 +37,10 @@ summ = pd.DataFrame([dict(r["summary"], system=k) for k, r in runs.items()])
 for k, r in runs.items():
     d = M.decompose(test, r["yhat"])
     summ.loc[summ.system == k, "state_shock_share_of_mse"] = d["mse_share_state"]
-    summ.loc[summ.system == k, "oracle_state_margin_mae_pp"] = d["oracle_state_margin_mae"]
+    summ.loc[summ.system == k, "statewide_known_margin_mae_pp"] = M.margin_mae(test.share, M.statewide_known(test, r["yhat"]))
 summ.to_csv(C.TABLES / "test_2026_summary.csv", index=False)
 print(summ[["system", "margin_mae_pp", "bias_margin_pp", "precision_at_50", "coverage_80",
-            "state_shock_share_of_mse", "oracle_state_margin_mae_pp"]].round(3).to_string(index=False))
+            "state_shock_share_of_mse", "statewide_known_margin_mae_pp"]].round(3).to_string(index=False))
 
 S, B1, B2 = runs["Selected"], runs["B1"], runs["B2"]
 boot_b2 = M.cluster_bootstrap_gain(test, S["yhat"], B2["yhat"])
@@ -59,7 +59,7 @@ dec_b1 = M.decompose(test, B1["yhat"])
 results = {
     "n_test_counties": int(len(test)), "n_test_states": int(test.state_po.nunique()),
     "selected_model": sel["selected_model"], "selected_params": S["summary"]["params"],
-    "summary": summ.drop(columns=["params"]).to_dict(orient="records"),
+    "summary": summ.drop(columns=["params"]).astype(object).where(summ.drop(columns=["params"]).notna(), None).to_dict(orient="records"),
     "bootstrap_vs_B2": boot_b2, "bootstrap_vs_B1": boot_b1,
     "precision_at_50_wilson95": [p_lo, p_hi],
     "rejection_checks": checks,

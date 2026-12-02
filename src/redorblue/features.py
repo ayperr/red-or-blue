@@ -40,10 +40,10 @@ def _senate_dev_rel(sen_hist: pd.DataFrame, pres: pd.DataFrame) -> pd.DataFrame:
     return pd.concat(out, ignore_index=True)
 
 
-def build_panel(include_2026: bool = True) -> tuple[pd.DataFrame, dict]:
+def build_panel(include_2026: bool = True, corrected: bool = False) -> tuple[pd.DataFrame, dict]:
     h = ingest.load_heideman()
     pres = ingest.president_shares(h)
-    sen = ingest.senate_shares(h)
+    sen = ingest.senate_shares(h, corrected=corrected)
     log = {}
 
     targets = [sen[sen.year.isin([y for y in C.MIDTERMS if y != C.TEST_YEAR])]]

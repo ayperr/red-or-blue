@@ -28,6 +28,7 @@ PRESIDENT_SIGN = {2010: -1, 2014: -1, 2018: +1, 2022: -1, 2026: +1}
 # 2026 test states: a 2026 Senate race with D and R nominees and full county coverage
 # in the pinned Pushbuild snapshot. ID is excluded (no Democratic nominee: R vs independent).
 TEST_STATES_2026 = ["AR", "CO", "FL", "GA", "IA", "LA", "MN", "NC", "OH", "SC", "TX", "VA"]
+MAX_THIRD_PARTY_SHARE = 0.30   # audit correction: not a D-vs-R contest above this
 SPECIAL_2026 = ["FL", "OH"]     # special elections in 2026; excluded in a sensitivity check
 
 # Decision setting

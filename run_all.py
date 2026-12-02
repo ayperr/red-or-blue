@@ -17,6 +17,7 @@ steps = [
     ["scripts/04_robustness.py"],
     ["scripts/05_posthoc.py"],
     ["scripts/06_figures.py"],
+    ["scripts/07_audit_corrected_rerun.py"],
     ["-m", "redorblue.predict", "--input", "data/demo/new_election_input_no_results.csv"],
 ]
 for s in steps:

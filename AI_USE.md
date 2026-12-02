@@ -23,7 +23,7 @@ decisions below, and is responsible for every submitted claim.
 | Claim or component | How it was verified | Result |
 |---|---|---|
 | Raw data integrity | SHA-256 of every raw file stored in `data/checksums.json`; checked in step 1 and in `pytest`. Heideman hash matches the publisher's own `SHA256SUMS.txt` | Pass |
-| Heideman Senate shares are correct | Independent comparison with MEDSL 2022 county file (`audit_medsl_crosscheck_2022.csv`) | Mean abs diff 0.075 pts after fixing a MEDSL coding issue (below) |
+| Heideman Senate shares are correct | Independent comparison with MEDSL 2022 county file (`audit_medsl_crosscheck_2022.csv`) | Mean abs diff 0.075 pts after fixing a MEDSL coding issue; the remaining GA gap was a runoff (item 9) |
 | 2026 county matching | Name→FIPS match report per state (`audit_2026_county_match.csv`); test asserts 100% | 1,236/1,236 |
 | No target leakage | `test_no_target_leakage`: `pres_prev` equals the E−2 presidential share; ACS year ≤ E−2; target columns absent from features | Pass |
 | ACS script | Run against a mocked API before Ayper ran it; output sanity check (3,220-3,222 counties per release, 0.01% missing income) | Pass |
@@ -32,6 +32,7 @@ decisions below, and is responsible for every submitted claim.
 | Reported numbers reproduce | `test_reported_numbers_reproduce` recomputes the headline MAE from the predictions file; full `run_all.py` from a fresh clone | Pass (see PDF, reproduction check) |
 | Statistical claims | State-clustered bootstrap (2,000 resamples) instead of county-level resampling, because errors within a state are correlated | Reported with CIs |
 | Figures | Each figure rendered and inspected; labels checked against tables | Two overlap fixes |
+| Independent code audit | A separate AI agent with no access to our reasoning re-read all code, re-ran the pipeline in a copy and recomputed key numbers (findings in `docs/DECISIONS.md`) | No leakage; all outputs reproduced; 5 major issues fixed or tested (verdict unchanged) |
 | Library methods | LightGBM, scikit-learn, pyGAM parameters checked against their documentation (L1 objective, GroupKFold, LinearGAM terms) | Pass |
 
 ## Failures and corrections
@@ -50,6 +51,11 @@ decisions below, and is responsible for every submitted claim.
    post-hoc test (income percentile rank) did not improve error, so the claim was not made.
 7. **Tag push blocked.** The AI environment cannot push git tags; the team created `v1.0-final` in GitHub.
 8. **Figure label overlaps** in two charts fixed after visual inspection.
+9. **Missed by our own cross-check, caught by the audit:** our MEDSL check showed a 0.75-pt gap in Georgia that we
+   did not follow up; it was the December runoff. With ME 2018 and LA 2014 it is corrected in step 7.
+10. **Optimistic diagnostic:** the first 'statewide result known' analysis removed unweighted county means;
+   replaced by a vote-weighted statewide shift (4.8 vs 6.0 instead of 4.1 vs 5.1).
+11. **Windows reproducibility:** line-ending conversion would have broken the checksums; fixed with `.gitattributes`.
 
 ## Consequential human decisions
 * Topic, stakeholder (election desk), decision (50-county watchlist, 7 days out) and the rejection rules

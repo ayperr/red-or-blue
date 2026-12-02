@@ -85,5 +85,21 @@ def decompose(df, yhat):
         "mse_share_county": float(np.mean(within**2) / mse),
         "state_bias_by_state_pp": {s: float(200 * v) for s, v in
                                    pd.Series(e).groupby(df["state_po"].to_numpy()).mean().items()},
-        "oracle_state_margin_mae": float(200 * np.mean(np.abs(within))),
+        # county-average shift: removes each state's mean county error (an oracle on county errors)
+        "oracle_county_mean_shift_mae": float(200 * np.mean(np.abs(within))),
     }
+
+
+def statewide_known(df, yhat):
+    """Shift each state's forecasts so the vote-weighted statewide two-party share equals the
+    actual statewide result (what a perfect statewide poll would give). Weights are the
+    actual two-party votes; the county pattern of the forecast is kept."""
+    w = (df["dem_votes"] + df["rep_votes"]).to_numpy(dtype=float)
+    y = df["share"].to_numpy()
+    yh = np.asarray(yhat, dtype=float)
+    st = df["state_po"].to_numpy()
+    out = yh.copy()
+    for s_ in np.unique(st):
+        k = st == s_
+        out[k] = yh[k] + (np.average(y[k], weights=w[k]) - np.average(yh[k], weights=w[k]))
+    return np.clip(out, 0.001, 0.999)

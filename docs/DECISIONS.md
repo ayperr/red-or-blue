@@ -5,7 +5,7 @@
 |---|---|---|
 | Nov 11 | Proposal: county two-party Senate share; desk watchlist; B1/B2 baselines; 10% rejection rule; 2026 as primary test | Signed proposal and team contract |
 | Dec 2 | **Data:** Senate history from Heideman v1.0.0 (MEDSL's county Senate file covers 2022 only) | Coverage 2010-2022, checksum verified against the publisher |
-| Dec 2 | **Data:** 2026 test = Pushbuild CC0 snapshot; 12 states with a D-vs-R Senate race and full county coverage | ID dropped (no Democratic nominee); IL, KS, MI, NJ, NV, NY, WI incomplete in the snapshot |
+| Dec 2 | **Data:** 2026 test = Pushbuild CC0 snapshot; 12 states with a D-vs-R Senate race and full county coverage | ID dropped (no Democratic nominee); IL, KS, MI, NJ had a 2026 Senate race but incomplete county data in the snapshot |
 | Dec 2 | **Deviation:** news sentiment (GDELT) dropped; Experiment 3 became a feature-group ablation | GDELT not reachable in our build environment and county geocoding too sparse to trust in the time left |
 | Dec 2 | **Deviation:** BLS unemployment and generic-ballot polls dropped; B2 uses the historical midterm swing against the president's party | Keeps every input public before the decision moment with no third-party poll licensing; documented as a limitation |
 | Dec 2 | **Leakage rule:** ACS release E−2 for election E; 2010 flagged and used only for sensitivity | ACS 5-year year Y is published in December of Y+1 |
@@ -15,6 +15,8 @@
 | Dec 2 | **2026 test:** rejected on all three rules | `outputs/tables/test_2026_results.json` |
 | Dec 2 | **Post-hoc:** inflation-safe income tested and rejected as the cause (11.82 vs 11.70) | `outputs/tables/posthoc_2026.json` |
 | Dec 2 | **Recommendation:** B2 ranking + statewide estimate; model advisory | Evidence above |
+| Dec 2 | **Independent code audit** (separate AI agent, no access to our reasoning): no leakage, every output reproduced; 5 major issues (below) | Audit report summarized in `AI_USE.md` |
+| Dec 2 | **Fixes:** `.gitattributes` for Windows checksums; Python 3.12+; vote-weighted 'statewide known' analysis; corrected-data rerun (step 7) | `audit_corrected_rerun.json`, `posthoc_2026.json` |
 
 ## What would have changed our approach (stated in advance)
 * If the model had beaten B2 by ≥10% with a CI excluding zero and higher precision@50, it would have been
@@ -42,6 +44,19 @@ Hyper-parameters were chosen by 5-fold cross-validation grouped by state inside 
 `backtest_2022.selected_rel_gain_vs_B2` (0.235) is computed for LightGBM with all features, before the
 ablation step; the frozen specification (without Senate history) has 2022 MAE 5.03, a 28.5% gain over B2
 (`ablation_mae.no_history`).
+
+## Independent audit findings and responses
+| Finding | Response |
+|---|---|
+| GA 2022 and LA 2014 targets are December runoffs | Kept in the frozen result (pre-registered); step 7 repeats everything with GA 2022 November general (MEDSL) and LA 2014 dropped |
+| ME 2018 (independent won) and FL 2010 treated as D-vs-R | Step 7 drops state-years with > 30% third-party vote. Verdict unchanged: REJECT (−13.8%, P@50 0.80 vs 0.96) |
+| 'Statewide result known' used unweighted county means (optimistic) | Replaced by a vote-weighted statewide shift: B2 4.77, model 5.99 (was 4.13 / 5.11); conclusion unchanged |
+| Windows `autocrlf` breaks raw-file checksums | `.gitattributes` marks data and outputs as binary |
+| numpy 2.5.3 needs Python 3.12 | Docs now say 3.12+ |
+| Watchlist scoring uses the training swing threshold (20.1 pts) while the 2026 event uses the 2026 top-10% threshold (23.5) | By design: the test-year threshold is unknown at the decision moment |
+| Ablation code uses `elif` (would drop only one group if both qualified) | Not triggered in the frozen run; step 7 applies the rule to both groups |
+| `cv_mae_swing_pp` is in share points (×100), not margin points | Noted; only used for hyper-parameter choice |
+| Selected precision@50 varies 0.76-0.84 across seeds (0.80 on corrected data) | Always below B2's 0.96; reported as fragile |
 
 ## Integrity notes
 * The 2026 raw file was in the repository before the freeze, and the team knew the national headline result

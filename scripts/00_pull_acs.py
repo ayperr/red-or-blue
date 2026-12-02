@@ -10,14 +10,18 @@ so it is pulled with a leak flag and should be dropped or used only in a
 sensitivity check.
 
 Usage (key is read from the environment, never hard-coded or committed):
-    export CENSUS_API_KEY=your_key        # Windows: set CENSUS_API_KEY=your_key
+    export CENSUS_API_KEY=your_key        # PowerShell: $env:CENSUS_API_KEY="your_key"   cmd: set CENSUS_API_KEY=your_key
     pip install requests pandas
-    python pull_acs.py
+    python scripts/00_pull_acs.py
 
-Outputs:
-    data/raw/acs/acs5_<year>.csv          raw API response, one row per county
-    data/processed/acs_features.csv       derived features keyed by fips + election_year
-    data/raw/acs/MANIFEST.json            URL, retrieval time, row count, SHA-256 per file
+Outputs (all in data/raw/acs/):
+    acs5_<year>.csv          raw API response, one row per county (not committed; hashes in MANIFEST.json)
+    acs_features.csv         derived features keyed by fips + election_year (committed)
+    MANIFEST.json            URL, retrieval time, row count, SHA-256 per raw file
+
+The committed acs_features.csv and MANIFEST.json were produced on Dec 2, 2026 by an earlier copy
+of this script run from a team member's Downloads folder (hence relative Windows paths in the
+manifest); the variables, years and derivations are identical.
 """
 
 import hashlib

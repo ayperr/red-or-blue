@@ -1,0 +1,69 @@
+{
+  "corrections": [
+    "GA 2022: December runoff replaced by November general (MEDSL)",
+    "LA 2014: December runoff dropped",
+    "ME 2018 and FL 2010: third-party share > 30%, dropped"
+  ],
+  "rows_by_year": {
+    "2010": 1921,
+    "2014": 2051,
+    "2018": 1784,
+    "2022": 2021,
+    "2026": 1236
+  },
+  "backtest_2022_mae": {
+    "B1": 5.932780923528426,
+    "B2": 7.19565518837944,
+    "Ridge": 5.861419694085562,
+    "Lasso": 6.037961821008906,
+    "GAM": 7.463608841389652,
+    "LightGBM": 5.2924350685476265
+  },
+  "selected_model": "LightGBM",
+  "selected_features": [
+    "pres_prev",
+    "log_pres_votes",
+    "state_pres_prev",
+    "log_pop",
+    "median_age",
+    "log_income",
+    "pct_ba_plus",
+    "pct_nh_white",
+    "pct_nh_black",
+    "pct_hispanic",
+    "pct_owner_occ",
+    "pct_poverty",
+    "pct_foreign_born"
+  ],
+  "ablation_mae": {
+    "no_acs": 6.383594706887165,
+    "no_history": 4.884182671977875
+  },
+  "test_2026": {
+    "B1_mae": 15.748198353968244,
+    "B2_mae": 10.324752074709815,
+    "selected_mae": 11.753214235751786,
+    "B2_precision_at_50": 0.96,
+    "selected_precision_at_50": 0.8,
+    "selected_coverage_80": 0.732200647249191,
+    "bootstrap_vs_B2": {
+      "rel_gain": -0.13835316826066424,
+      "rel_gain_ci": [
+        -0.41171203928785305,
+        0.17135767759713738
+      ],
+      "mae_diff_pp": -1.4284621610419699,
+      "mae_diff_ci": [
+        -4.472968231555455,
+        1.7237106115566145
+      ],
+      "p_no_gain": 0.7665
+    },
+    "rejection_checks": {
+      "mae_gain_vs_B2_at_least_10pct": false,
+      "precision_at_50_lift_vs_B2": false,
+      "bootstrap_ci_excludes_zero_vs_B2": false
+    },
+    "verdict": "REJECT"
+  }
+}
