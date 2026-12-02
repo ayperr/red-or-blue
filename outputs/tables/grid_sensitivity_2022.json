@@ -1,0 +1,36 @@
+{
+  "extended_grid_results_2022": {
+    "Ridge": {
+      "params": {
+        "alpha": 1000
+      },
+      "mae_2022": 5.913328007421606
+    },
+    "Lasso": {
+      "params": {
+        "alpha": 0.003
+      },
+      "mae_2022": 6.0738315656432365
+    },
+    "GAM": {
+      "params": {
+        "lam": 600
+      },
+      "mae_2022": 7.550182108829001
+    },
+    "LightGBM": {
+      "params": {
+        "n": 150,
+        "leaves": 7,
+        "mcs": 400,
+        "seed": 2026
+      },
+      "mae_2022": 5.002662558241396
+    }
+  },
+  "best_linear": "Ridge",
+  "best_nonlinear": "LightGBM",
+  "nonlinear_gain_vs_linear": 0.1540021876069223,
+  "selection_with_extended_grids": "LightGBM",
+  "selection_frozen": "LightGBM"
+}

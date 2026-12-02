@@ -1,0 +1,9 @@
+county,state,pres_2024_dem_share,forecast_margin,actual_margin,swing_vs_2024,flag_incomplete_count,special_election
+Clay,AR,0.1861,-41.7,-48.6,14.2,False,False
+Custer,CO,0.315,-17.1,-32.0,5.0,True,False
+Hinsdale,CO,0.4363,4.3,-5.0,7.7,True,False
+Mineral,CO,0.4319,5.0,-2.0,11.7,False,False
+Park,CO,0.4149,-0.5,-6.7,10.3,True,False
+Beltrami,MN,0.4712,3.8,-1.1,4.7,False,False
+Carver,MN,0.4724,7.0,-7.2,-1.7,False,False
+Scott,MN,0.4567,0.9,-5.9,2.7,False,False

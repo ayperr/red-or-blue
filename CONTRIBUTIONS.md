@@ -14,7 +14,7 @@ Worked with Ayper on the analysis and model choice: the candidate models (regula
 LightGBM), the feature groups and ablation design, and interpreting the 2022 backtest and the 2026
 rejection, including the state-shock and education-pattern failure analysis.
 
-**Randall (Tres) Brown — front end (visualization, writing, presentation).**
+**Randall Brown — front end (visualization, writing, presentation).**
 Responsible for how the work is shown and told: the visualization approach (figures, county map, demo
 output), the written narrative of the report, and the design and structure of the final presentation and
 live-demo flow.

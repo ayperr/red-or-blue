@@ -1,6 +1,6 @@
 # Red or Blue? Forecasting County-Level Midterm Senate Results
 
-**Team RedOrBlue** · Ayper Seyyedbaily · Randall (Tres) Brown · Emile Moyson
+**Team RedOrBlue** · Ayper Seyyedbaily · Randall Brown · Emile Moyson
 MBAAI Capstone, IE New York College · Fall 2026
 
 **Stakeholder and decision.** A newsroom election-desk editor picks, **7 days before Election Day**, a
@@ -13,13 +13,14 @@ and ranks counties into the watchlist.
 swing baseline there, 29% lower) was **rejected by our pre-registered rules on the sealed 2026 test**:
 county-margin error 11.7 pts vs 10.6 for the uniform midterm-swing rule (B2), precision@50 0.84 vs 0.96.
 The state-level part of the error (the size of the wave in each state) accounts for 76% of its squared
-error. **Recommendation:** the desk should use the uniform swing anchored to its own statewide polling
-estimate (`--state-estimates`); the county model stays advisory
+error. **Recommendation:** the desk should shift each county's last presidential result so that every state
+matches its own statewide polling estimate (`--state-estimates`; once anchored, the swing rule and persistence
+give identical forecasts, so the poll does all the work at state level); the county model stays advisory
 until it beats B2 in a second cycle. Full write-up: `RedOrBlue_Capstone_Final_Package.pdf` (submitted on Blackboard).
 
 ---
 
-## Quick start (fresh clone, about 5 minutes)
+## Quick start (fresh clone, about 10 minutes)
 
 ```bash
 git clone https://github.com/ayperr/red-or-blue.git
@@ -28,17 +29,17 @@ git checkout v1.0-final            # the immutable release named in the submissi
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python run_all.py                  # steps 1-6, the demo and the tests
+python run_all.py                  # steps 1-8, the demo and the tests
 ```
 
-`run_all.py` (steps 1-7) regenerates every table in `outputs/tables/`, every figure in `outputs/figures/`, the
+`run_all.py` (steps 1-8) regenerates every table in `outputs/tables/`, every figure in `outputs/figures/`, the
 predictions in `outputs/predictions/` and the demo files in `outputs/demo/`, then runs `pytest`.
 The headline numbers to check are in `outputs/tables/test_2026_results.json`. No API key and no
 internet connection are needed: all raw data are in the repository and verified by SHA-256.
 
 Tested with Python 3.13 on Linux; requires Python 3.12+ (numpy 2.5 needs 3.12). Package versions are pinned in
 `requirements.txt`. A fresh clone into a clean virtual environment reproduces every CSV, JSON and the saved
-model byte-for-byte (checked Dec 2, 2026); PNG figures differ only in embedded rendering metadata.
+model byte-for-byte (checked Dec 2, 2026); PNG figures can differ slightly in rendering (a few pixels); their content is identical.
 
 ## Live demo
 
@@ -58,11 +59,13 @@ scores itself (e.g. `--input data/processed/features_2026.csv`).
 
 `--method b2` (default) is the evidence-backed system after the 2026 test; `--method model` runs the
 frozen LightGBM for comparison. `--state-estimates FILE` (CSV: `state_po,dem_share`) anchors each state's
-forecasts to the desk's statewide two-party estimate, the recommended configuration:
+forecasts to the desk's statewide two-party estimate, the recommended configuration (anchored, B2 and
+persistence give the same forecast, because a uniform shift cancels within each state):
 ```bash
 PYTHONPATH=src python -m redorblue.predict --input data/demo/new_election_input_no_results.csv --states GA NC --state-estimates data/demo/ILLUSTRATIVE_state_estimates_GA_NC.csv
 ```
-(the values in that file are made up for the demo, not real polls). The demo input is the 2026 county data with
+(the values in that file are made up for the demo, not real polls). The map loads Plotly and its base map from the
+internet; pre-generate maps and keep screenshots for an offline presentation. The demo input is the 2026 county data with
 results removed, i.e. what the desk had on Oct 27, 2026. Output is for internal coverage planning only, not for
 publication as a forecast.
 
@@ -86,6 +89,7 @@ in the last presidential election), and the model features `log_pres_votes`, `st
 | 5 | `scripts/05_posthoc.py` | Post-hoc diagnoses (not eligible for selection) | `posthoc_2026.json` |
 | 6 | `scripts/06_figures.py` | Report figures | `outputs/figures/*.png` |
 | 7 | `scripts/07_audit_corrected_rerun.py` | Repeats selection + 2026 test on data corrected after the independent audit | `audit_corrected_rerun.json` |
+| 8 | `scripts/08_grid_sensitivity.py` | Repeats the 2022 selection with hyper-parameter grids extended past their edges | `grid_sensitivity_2022.json` |
 
 Code lives in `src/redorblue/` (`config.py` holds every contract parameter; `ingest.py`,
 `features.py`, `models.py`, `metrics.py`, `evaluate.py`, `predict.py`). Tests: `tests/test_pipeline.py`

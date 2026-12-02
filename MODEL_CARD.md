@@ -6,8 +6,9 @@
   chosen 7 days before a midterm Election Day.
 * **Output:** per county, forecast Democratic two-party share in the Senate race, 80% interval,
   probability of a flip or top-10% swing, watchlist rank and caution flags.
-* **Recommended configuration (after the 2026 test):** `--method b2` ranking, combined with the desk's own
-  statewide polling estimate for the level. The LightGBM forecast is advisory only.
+* **Recommended configuration (after the 2026 test):** each county's last presidential result shifted so every
+  state matches the desk's statewide polling estimate (`--state-estimates`; anchored, B2 and persistence are
+  identical). Supported only by a post-hoc simulation so far. The LightGBM forecast is advisory only.
 
 ## Not for
 * Predicting or profiling individual voters; targeting persuasion, turnout or suppression at any

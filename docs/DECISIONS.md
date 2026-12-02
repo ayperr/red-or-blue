@@ -11,7 +11,7 @@
 | Dec 2 | **Rules added before the freeze:** feature-group ablation rule (drop a group if removing it does not raise 2022 MAE) and the B2 definition (historical midterm swing, no polls) | Fixed before `02_backtest_2022.py` ran; not part of the Nov 11 proposal |
 | Dec 2 | **Leakage rule:** ACS release E−2 for election E; 2010 flagged and used only for sensitivity | ACS 5-year year Y is published in December of Y+1 |
 | Dec 2 | **Backtest + selection** (script 02): LightGBM beats Ridge by 8.9% on 2022 (≥5% rule) → selected | `outputs/tables/experiments_backtest_2022.csv` |
-| Dec 2 | **Ablation:** Senate-history group dropped (2022 MAE 5.03 without vs 5.38 with); ACS kept (5.81 without) | same table |
+| Dec 2 | **Ablation:** electoral-history group (Senate split-ticket + presidential trend) dropped (2022 MAE 5.03 without vs 5.38 with); ACS kept (5.81 without) | same table |
 | Dec 2 | **Freeze:** commit `5bee92b` pushed to `main` and branch `model-freeze-v1` before any 2026 scoring | git history |
 | Dec 2 | **2026 test:** rejected on all three rules | `outputs/tables/test_2026_results.json` |
 | Dec 2 | **Post-hoc:** inflation-safe income tested and rejected as the cause (11.82 vs 11.70) | `outputs/tables/posthoc_2026.json` |
@@ -36,7 +36,7 @@
 | E2a | GAM (splines) | nonlinear education/density effects | 6.97, 0.36 | not kept |
 | E2b | LightGBM | interactions with region/partisanship | 5.38, 0.48 | selected (8.9% > Ridge) |
 | E3a | LightGBM − ACS | demographics add value | 5.81 (worse) | ACS kept |
-| E3b | LightGBM − Senate history | split-ticket history adds value | 5.03 (better) | history dropped |
+| E3b | LightGBM − electoral history (Senate split-ticket + presidential trend) | history adds value | 5.03 (better) | history dropped |
 | E3c | LightGBM, presidential only | minimal model | 5.61 | reference |
 
 Hyper-parameters were chosen by 5-fold cross-validation grouped by state inside the training years
@@ -44,8 +44,36 @@ Hyper-parameters were chosen by 5-fold cross-validation grouped by state inside 
 
 ## Note on `selected_model.json`
 `backtest_2022.selected_rel_gain_vs_B2` (0.235) is computed for LightGBM with all features, before the
-ablation step; the frozen specification (without Senate history) has 2022 MAE 5.03, a 28.5% gain over B2
+ablation step; the frozen specification (without the electoral-history group) has 2022 MAE 5.03, a 28.5% gain over B2
 (`ablation_mae.no_history`).
+
+## Deviations from the Nov 11 proposal (all made Dec 2, before the freeze)
+| Proposal | Final | Why |
+|---|---|---|
+| B1 = each county repeats its 2022 midterm share | B1 = last presidential share (E−2) | Comparable across every midterm in the panel; the prior midterm share is missing where no Senate race was held |
+| B2 = 2022 share + national generic-ballot change | B2 = last presidential share + historical midterm swing against the president's party | No licensed generic-ballot history reachable; keeps inputs public at the decision moment |
+| Baseline watchlist = 50 closest predicted margins | Every system ranked by its own P(flip or large swing) | One ranking rule for all systems, so precision@50 compares like with like |
+| Rule (c): paired bootstrap, 1,000 county resamples | State-clustered bootstrap, 2,000 resamples | County errors within a state share the candidate effect; a county bootstrap would overstate certainty |
+| Train 2010, 2014, 2018 | Train 2014, 2018 (2010 sensitivity only) | ACS release timing rule: no compliant release before the 2010 election |
+| News sentiment (GDELT), BLS unemployment | Dropped; Experiment 3 = feature-group ablation | Not reachable / not reliable in the time available |
+
+**Possible bias from fixing B2 after the outcome.** B2's rule (swing against the president's party) was chosen on
+Dec 2, when the national direction of the 2026 wave was known. The rule itself comes from political-science
+convention and its size (5.6 margin points) was estimated only from training years, but a reader should know the
+comparator was not fully blind. It does not change the verdict: the model also fails against Ridge-level error, and
+against B2 the gap holds in 11 of 12 leave-one-state-out runs.
+
+**Event threshold.** Watchlist ranking uses the training years' top-10% swing (20.1 pts) because the 2026 threshold
+(23.5 pts) is unknown on Oct 27; scoring uses the 2026 top-10% definition fixed in the proposal.
+
+## Grid-edge sensitivity (step 8)
+Every tuned model chose an edge of its grid. Extending the grids past those edges on the 2022 backtest gives Ridge
+alpha 1000 and Lasso 0.003 (now interior), GAM lam 600, LightGBM 150 trees / 7 leaves / 400 per leaf (MAE 5.00).
+LightGBM still beats the best linear model by 15.4%, so selection does not depend on the grid edges.
+
+## Watchlist misses (2026)
+The frozen model's 8 misses are all in CO (4, three still counting in the snapshot), MN (3) and AR (1): mostly
+counties near 50% where the model's state level was too Democratic (MN bias +8.5).
 
 ## Independent audit findings and responses
 | Finding | Response |

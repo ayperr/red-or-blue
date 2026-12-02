@@ -122,6 +122,16 @@ oor = ((test[F] < lo_q) | (test[F] > hi_q))
 pd.DataFrame({"counties_out_of_range": oor.sum(), "any_feature": oor.any(axis=1).sum()}).to_csv(
     C.TABLES / "diagnostic_out_of_range_by_feature.csv")
 
+# watchlist misses: which listed counties did not have the event, for the model and B2
+pred = pd.read_csv(C.PREDICTIONS / "forecast_2026_senate_counties.csv", dtype={"county_fips": str})
+ws = pred[pred.on_watchlist]
+miss = ws[~ws.event_flip_or_large_swing].assign(
+    actual_margin=lambda d: (200 * d.actual_dem_share - 100).round(1),
+    forecast_margin=lambda d: (200 * d.forecast_dem_share - 100).round(1),
+    swing_vs_2024=lambda d: (200 * (d.actual_dem_share - d.pres_2024_dem_share)).round(1))
+miss[["county", "state", "pres_2024_dem_share", "forecast_margin", "actual_margin", "swing_vs_2024",
+      "flag_incomplete_count", "special_election"]].to_csv(C.TABLES / "diagnostic_watchlist_misses_selected.csv", index=False)
+
 # 7. feature drift 2026 vs training (standardized mean difference)
 drift = pd.DataFrame({
     "feature": F,

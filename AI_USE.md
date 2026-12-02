@@ -72,6 +72,9 @@ Prompts are quoted as typed (typos kept), with the AI output that was used.
    "survives every robustness check" were narrowed to what the evidence shows.
 16. **Responsible use:** added "not for publication", a coverage-equity limitation, and a neutral (non-party)
    colour scale for the error map.
+17. **Process deviation:** the team contract planned pull-request review with no direct commits to `main`;
+   all commits were made directly to `main` on Dec 2 by the AI-assisted workflow. Review happened after the
+   fact (the three independent AI checks and the member sign-off below), not through pull requests.
 
 ## Consequential human decisions
 * Topic, stakeholder (election desk), decision (50-county watchlist, 7 days out) and the rejection rules
@@ -86,7 +89,7 @@ Prompts are quoted as typed (typos kept), with the AI output that was used.
 |---|---|---|---|---|---|
 | Ayper Seyyedbaily | | | Fresh clone at `v1.0-final`, `python run_all.py`; headline numbers vs PDF | | |
 | Emile Moyson | | | Fresh clone on a second machine; read `models.py`, `metrics.py`, `evaluate.py` | | |
-| Randall (Tres) Brown | | | Figures, demo map and slides vs `outputs/tables/` | | |
+| Randall Brown | | | Figures, demo map and slides vs `outputs/tables/` | | |
 
 Each member also confirms they can explain: the data-timing rule, the evaluation contract, why the model was
 rejected, and the main failure case.

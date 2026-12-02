@@ -126,7 +126,8 @@ def main(argv=None):
            + ("_" + "-".join(sorted(df.state_po.unique())) if a.states else ""))
     out.to_csv(od / f"forecast_{tag}.csv", index=False)
     out.head(a.top).to_csv(od / f"watchlist_{tag}.csv", index=False)
-    make_map(out, od / f"map_{tag}.html", f"{int(df.year.iloc[0])} Senate forecast, method={a.method}", a.top)
+    make_map(out, od / f"map_{tag}.html", f"{int(df.year.iloc[0])} Senate forecast, method={a.method}"
+             + (", anchored to statewide estimates" if est else ""), a.top)
 
     print(f"\n{len(out)} counties, method={a.method}. Top 10 of the {a.top}-county watchlist:")
     print(out.head(10)[["rank", "county", "state", "forecast_margin_pts", "p_flip_or_large_swing",
