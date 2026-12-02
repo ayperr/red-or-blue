@@ -1,0 +1,24 @@
+# Individual contribution statements
+
+Each member reviews and confirms their own statement before submission. AI assistance is recorded in
+`AI_USE.md`; every member is responsible for understanding and defending the whole system.
+
+**Ayper Seyyedbaily — back end (analysis and modeling), project lead.**
+Led modeling and statistical validation with Emile: defined the evaluation contract and rejection rules,
+chose 2026 as the primary sealed test, selected and obtained the data (MEDSL downloads, Census API pull with
+the release-timing rule), directed and reviewed the AI-assisted pipeline (features, baselines, experiments,
+bootstrap, robustness), and owns the repository and submission.
+
+**Emile Moyson — back end (analysis and modeling).**
+Worked with Ayper on the analysis and model choice: the candidate models (regularized linear, GAM,
+LightGBM), the feature groups and ablation design, and interpreting the 2022 backtest and the 2026
+rejection, including the state-shock and education-pattern failure analysis.
+
+**Randall (Tres) Brown — front end (visualization, writing, presentation).**
+Responsible for how the work is shown and told: the visualization approach (figures, county map, demo
+output), the written narrative of the report, and the design and structure of the final presentation and
+live-demo flow.
+
+*Change from the team contract:* the contract assigned data engineering to Randall and news sentiment and the
+map to Emile. Roles were re-divided into back end (Ayper, Emile) and front end (Randall) once news
+sentiment was dropped; the backup-owner rule (each area has a second person) still applied.

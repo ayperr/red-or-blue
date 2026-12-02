@@ -1,0 +1,18 @@
+{
+  "backtest_2022": {
+    "mae_B2": 7.038549935745139,
+    "mae_selected_nominal_income": 5.031871173267181,
+    "mae_P1_income_rank": 5.0336531520289896
+  },
+  "test_2026": {
+    "mae_B2": 10.596291666516372,
+    "mae_selected_nominal_income": 11.700977303747488,
+    "mae_P1_income_rank": 11.82164470835505
+  },
+  "P2_statewide_known_2026": {
+    "mae_B1_plus_state": 4.129215408211754,
+    "mae_B2_plus_state": 4.129215408211754,
+    "mae_selected_plus_state": 5.113360018082001,
+    "mae_P1_plus_state": 5.173435679732337
+  }
+}

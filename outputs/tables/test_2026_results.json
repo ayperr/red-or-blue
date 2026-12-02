@@ -1,0 +1,154 @@
+{
+  "n_test_counties": 1236,
+  "n_test_states": 12,
+  "selected_model": "LightGBM",
+  "selected_params": {
+    "n": 300,
+    "leaves": 7,
+    "mcs": 100,
+    "seed": 2026
+  },
+  "summary": [
+    {
+      "model": "B1 persistence",
+      "cv_mae_swing_pp": NaN,
+      "margin_mae_pp": 15.748198353968244,
+      "bias_margin_pp": -15.703693541610026,
+      "precision_at_50": 0.6,
+      "watchlist_hits": 30,
+      "events_total": 219,
+      "flip_recall": 0.0,
+      "flips_total": 134,
+      "interval_halfwidth_margin_pp": 14.827545950582499,
+      "coverage_80": 0.44336569579288027,
+      "system": "B1",
+      "state_shock_share_of_mse": 0.8797904648725802,
+      "oracle_state_margin_mae_pp": 4.129215408211754
+    },
+    {
+      "model": "B2 uniform midterm swing",
+      "cv_mae_swing_pp": NaN,
+      "margin_mae_pp": 10.596291666516372,
+      "bias_margin_pp": -10.134789056257794,
+      "precision_at_50": 0.96,
+      "watchlist_hits": 48,
+      "events_total": 219,
+      "flip_recall": 0.2462686567164179,
+      "flips_total": 134,
+      "interval_halfwidth_margin_pp": 14.295413038290949,
+      "coverage_80": 0.7661812297734628,
+      "system": "B2",
+      "state_shock_share_of_mse": 0.7710459973965323,
+      "oracle_state_margin_mae_pp": 4.129215408211754
+    },
+    {
+      "model": "Ridge",
+      "cv_mae_swing_pp": 3.7559366019300287,
+      "margin_mae_pp": 10.409744425587416,
+      "bias_margin_pp": -9.218718374025205,
+      "precision_at_50": 0.94,
+      "watchlist_hits": 47,
+      "events_total": 219,
+      "flip_recall": 0.2835820895522388,
+      "flips_total": 134,
+      "interval_halfwidth_margin_pp": 37.724959518181514,
+      "coverage_80": 0.9927184466019418,
+      "system": "Ridge (all features)",
+      "state_shock_share_of_mse": 0.7357404385890506,
+      "oracle_state_margin_mae_pp": 4.5306874297263775
+    },
+    {
+      "model": "LightGBM",
+      "cv_mae_swing_pp": 3.7834308741133604,
+      "margin_mae_pp": 11.700977303747488,
+      "bias_margin_pp": -9.921917402706663,
+      "precision_at_50": 0.84,
+      "watchlist_hits": 42,
+      "events_total": 219,
+      "flip_recall": 0.27611940298507465,
+      "flips_total": 134,
+      "interval_halfwidth_margin_pp": 15.70593687738594,
+      "coverage_80": 0.7435275080906149,
+      "system": "Selected",
+      "state_shock_share_of_mse": 0.7609234815223688,
+      "oracle_state_margin_mae_pp": 5.113360018082002
+    }
+  ],
+  "bootstrap_vs_B2": {
+    "rel_gain": -0.10425209799781698,
+    "rel_gain_ci": [
+      -0.3707959559468019,
+      0.19682194606979433
+    ],
+    "mae_diff_pp": -1.1046856372311162,
+    "mae_diff_ci": [
+      -4.178806960840057,
+      2.023816040295323
+    ],
+    "p_no_gain": 0.7135
+  },
+  "bootstrap_vs_B1": {
+    "rel_gain": 0.25699581369578905,
+    "rel_gain_ci": [
+      0.05772227225250841,
+      0.4789425085516308
+    ],
+    "mae_diff_pp": 4.047221050220755,
+    "mae_diff_ci": [
+      0.9152423060081742,
+      7.420865140510838
+    ],
+    "p_no_gain": 0.006
+  },
+  "precision_at_50_wilson95": [
+    0.7148551903823401,
+    0.9166267863791231
+  ],
+  "rejection_checks": {
+    "mae_gain_vs_B2_at_least_10pct": false,
+    "precision_at_50_lift_vs_B2": false,
+    "bootstrap_ci_excludes_zero_vs_B2": false,
+    "coverage_within_70_90": true
+  },
+  "verdict_against_preregistered_rules": "REJECT",
+  "decomposition_selected": {
+    "mse_share_state": 0.7609234815223688,
+    "mse_share_county": 0.23907651847763134,
+    "state_bias_by_state_pp": {
+      "AR": -4.066889119734466,
+      "CO": -0.4999519840661351,
+      "FL": -7.102096903543899,
+      "GA": -9.694520415654992,
+      "IA": -6.015649081861699,
+      "LA": -17.393963097047408,
+      "MN": 8.496962923095683,
+      "NC": -12.644831673152614,
+      "OH": -3.195808764885681,
+      "SC": -21.077318463237248,
+      "TX": -21.589126755895734,
+      "VA": -7.0734643099314685
+    },
+    "oracle_state_margin_mae": 5.113360018082002
+  },
+  "decomposition_B1": {
+    "mse_share_state": 0.8797904648725802,
+    "mse_share_county": 0.12020953512741964,
+    "state_bias_by_state_pp": {
+      "AR": -15.376764133675527,
+      "CO": -12.686193971757428,
+      "FL": -7.855387273363778,
+      "GA": -15.274828852439276,
+      "IA": -16.413399860330617,
+      "LA": -18.987165696092276,
+      "MN": -3.7565106925698193,
+      "NC": -20.083739866810497,
+      "OH": -15.387459279780622,
+      "SC": -20.453286208525256,
+      "TX": -19.548951144358508,
+      "VA": -15.442902088883152
+    },
+    "oracle_state_margin_mae": 4.129215408211754
+  },
+  "actual_mean_swing_pp_margin": 15.703693541610026,
+  "training_mean_abs_swing_pp_margin": 9.516688403900305
+}

@@ -1,0 +1,25 @@
+{
+  "leave_one_state_out_rel_gain_range": [
+    -0.1540172536099711,
+    0.059633691082366935
+  ],
+  "states_where_selected_beats_B2": [
+    "AR",
+    "CO",
+    "IA",
+    "NC",
+    "OH",
+    "VA"
+  ],
+  "seed_mae_range": [
+    11.662728539634545,
+    11.885639064093045
+  ],
+  "median_within_state_spearman": 0.041,
+  "data_source_sensitivity_2022": {
+    "n": 1998,
+    "mae_selected_vs_heideman": 5.0258900524077665,
+    "mae_selected_vs_medsl": 5.005448805848726,
+    "mae_B2_vs_medsl": 6.929996862305815
+  }
+}

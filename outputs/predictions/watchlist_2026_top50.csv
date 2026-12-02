@@ -1,0 +1,51 @@
+county_fips,county,state,pres_2024_dem_share,forecast_dem_share,interval80_low,interval80_high,p_watch_event,on_watchlist,actual_dem_share,error_margin_pp,b1_forecast,b2_forecast,event_flip_or_large_swing,flag_small_county,flag_incomplete_count,flag_out_of_range_features,special_election
+27103,Nicollet,MN,0.4974,0.5699,0.4914,0.6484,0.952,True,0.5129,11.4,0.4974,0.5252,True,False,False,False,False
+08049,Grand,CO,0.4959,0.5625,0.484,0.641,0.943,True,0.5496,2.58,0.4959,0.5237,True,False,True,False,False
+27013,Blue Earth,MN,0.4938,0.5601,0.4816,0.6386,0.938,True,0.5361,4.8,0.4938,0.5216,True,False,False,False,False
+27169,Winona,MN,0.475,0.5529,0.4744,0.6314,0.925,True,0.522,6.19,0.475,0.5029,True,False,False,False,False
+27017,Carlton,MN,0.487,0.5505,0.472,0.629,0.919,True,0.521,5.9,0.487,0.5148,True,False,False,False,False
+27019,Carver,MN,0.4724,0.5351,0.4566,0.6136,0.86,True,0.4641,14.19,0.4724,0.5003,False,False,False,True,False
+27131,Rice,MN,0.4872,0.5345,0.456,0.613,0.859,True,0.5172,3.46,0.4872,0.5151,True,False,False,False,False
+27003,Anoka,MN,0.4773,0.5283,0.4497,0.6068,0.83,True,0.5098,3.68,0.4773,0.5051,True,False,False,True,False
+08101,Pueblo,CO,0.4737,0.5284,0.4499,0.607,0.83,True,0.5695,-8.21,0.4737,0.5016,True,False,True,False,False
+08079,Mineral,CO,0.4319,0.5248,0.4463,0.6033,0.811,True,0.4902,6.93,0.4319,0.4597,False,True,False,True,False
+51181,Surry,VA,0.4967,0.5223,0.4438,0.6009,0.804,True,0.5539,-6.31,0.4967,0.5245,True,False,False,False,False
+08035,Douglas,CO,0.4642,0.5217,0.4432,0.6002,0.794,True,0.5225,-0.16,0.4642,0.492,True,False,True,True,False
+08053,Hinsdale,CO,0.4363,0.5217,0.4432,0.6002,0.792,True,0.475,9.34,0.4363,0.4642,False,True,True,True,False
+51065,Fluvanna,VA,0.4683,0.5203,0.4418,0.5988,0.786,True,0.5472,-5.39,0.4683,0.4962,True,False,False,True,False
+19061,Dubuque,IA,0.4565,0.5199,0.4414,0.5984,0.782,True,0.5273,-1.48,0.4565,0.4843,True,False,False,False,False
+27007,Beltrami,MN,0.4712,0.5191,0.4405,0.5976,0.778,True,0.4946,4.89,0.4712,0.499,False,False,False,False,False
+51147,Prince Edward,VA,0.487,0.5174,0.4389,0.596,0.771,True,0.5604,-8.59,0.487,0.5148,True,False,False,False,False
+08055,Huerfano,CO,0.4558,0.518,0.4395,0.5965,0.769,True,0.5266,-1.73,0.4558,0.4837,True,False,True,True,False
+37127,Nash,NC,0.4911,0.5166,0.4381,0.5952,0.766,True,0.5805,-12.77,0.4911,0.519,True,False,False,False,False
+19191,Winneshiek,IA,0.4529,0.5174,0.4388,0.5959,0.765,True,0.5187,-0.27,0.4529,0.4808,True,False,False,False,False
+13009,Baldwin,GA,0.4889,0.5165,0.4379,0.595,0.764,True,0.5581,-8.32,0.4889,0.5168,True,False,False,False,False
+51125,Nelson,VA,0.4621,0.5161,0.4376,0.5947,0.756,True,0.5376,-4.29,0.4621,0.4899,True,False,False,False,False
+51199,York,VA,0.4689,0.5137,0.4352,0.5922,0.737,True,0.5298,-3.21,0.4689,0.4968,True,False,False,True,False
+51820,Waynesboro City,VA,0.4711,0.5136,0.4351,0.5921,0.737,True,0.5646,-10.2,0.4711,0.499,True,False,False,False,False
+13113,Fayette,GA,0.4841,0.5132,0.4346,0.5917,0.737,True,0.5691,-11.2,0.4841,0.5119,True,False,False,True,False
+37175,Transylvania,NC,0.4384,0.5132,0.4346,0.5917,0.731,True,0.5515,-7.68,0.4384,0.4663,True,False,False,False,False
+13163,Jefferson,GA,0.4939,0.5116,0.4331,0.5901,0.729,True,0.5511,-7.9,0.4939,0.5217,True,False,False,False,False
+19163,Scott,IA,0.4802,0.5112,0.4327,0.5897,0.721,True,0.5632,-10.4,0.4802,0.5081,True,False,False,False,False
+19049,Dallas,IA,0.4759,0.5102,0.4316,0.5887,0.713,True,0.5476,-7.48,0.4759,0.5038,True,False,False,True,False
+05143,Washington,AR,0.4656,0.5089,0.4303,0.5874,0.702,True,0.5899,-16.21,0.4656,0.4935,True,False,False,False,False
+13303,Washington,GA,0.4904,0.5061,0.4276,0.5846,0.69,True,0.5401,-6.81,0.4904,0.5183,True,False,False,False,False
+08041,El Paso,CO,0.4496,0.5056,0.427,0.5841,0.676,True,0.5298,-4.86,0.4496,0.4775,True,False,True,False,False
+39173,Wood,OH,0.4487,0.5052,0.4267,0.5837,0.673,True,0.5242,-3.79,0.4487,0.4766,True,False,False,False,True
+39041,Delaware,OH,0.4667,0.5048,0.4263,0.5834,0.673,True,0.5231,-3.65,0.4667,0.4946,True,False,False,True,True
+27139,Scott,MN,0.4567,0.5046,0.4261,0.5831,0.669,True,0.4703,6.86,0.4567,0.4846,False,False,False,True,False
+05021,Clay,AR,0.1861,0.2915,0.213,0.37,0.668,True,0.2569,6.92,0.1861,0.2139,False,False,False,False,False
+37007,Anson,NC,0.4874,0.5037,0.4251,0.5822,0.668,True,0.5577,-10.81,0.4874,0.5152,True,False,False,False,False
+37139,Pasquotank,NC,0.4754,0.5037,0.4252,0.5823,0.665,True,0.566,-12.46,0.4754,0.5033,True,False,False,False,False
+37099,Jackson,NC,0.4524,0.5033,0.4248,0.5819,0.656,True,0.59,-17.33,0.4524,0.4803,True,False,False,False,False
+05041,Desha,AR,0.4757,0.5024,0.4239,0.581,0.655,True,0.5632,-12.16,0.4757,0.5036,True,False,False,False,False
+51680,Lynchburg City,VA,0.4598,0.5009,0.4224,0.5794,0.637,True,0.5345,-6.72,0.4598,0.4877,True,False,False,False,False
+08003,Alamosa,CO,0.4443,0.5004,0.4219,0.579,0.633,True,0.5477,-9.45,0.4443,0.4722,True,False,True,False,False
+39093,Lorain,OH,0.4711,0.4996,0.4211,0.5781,0.631,True,0.5588,-11.85,0.4711,0.499,True,False,False,False,True
+22093,St James,LA,0.4953,0.4985,0.4199,0.577,0.63,True,0.5705,-14.42,0.4953,0.5231,True,False,False,False,False
+19033,Cerro Gordo,IA,0.4408,0.5002,0.4217,0.5787,0.63,True,0.5183,-3.61,0.4408,0.4687,True,False,False,False,False
+51103,Lancaster,VA,0.4646,0.4988,0.4202,0.5773,0.62,True,0.503,-0.84,0.4646,0.4925,True,False,False,True,False
+08027,Custer,CO,0.315,0.4147,0.3362,0.4933,0.619,True,0.34,14.95,0.315,0.3429,False,False,True,True,False
+22047,Iberville,LA,0.4963,0.4959,0.4174,0.5744,0.611,True,0.5897,-18.76,0.4963,0.5241,True,False,False,False,False
+08093,Park,CO,0.4149,0.4977,0.4192,0.5762,0.604,True,0.4664,6.26,0.4149,0.4427,False,False,True,True,False
+19101,Jefferson,IA,0.4653,0.4962,0.4177,0.5747,0.599,True,0.5515,-11.06,0.4653,0.4931,True,False,False,False,False

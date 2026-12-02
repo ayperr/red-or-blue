@@ -1,0 +1,25 @@
+test,variant,n,mae_selected,mae_B2,rel_gain_vs_B2
+main result,"all 12 states, train 2014-2022",1236,11.701,10.5963,-0.1043
+leave one state out,without AR,1161,12.0463,10.6472,-0.1314
+leave one state out,without CO,1172,12.0628,10.7756,-0.1195
+leave one state out,without FL,1169,11.9057,10.9871,-0.0836
+leave one state out,without GA,1077,11.9878,10.7277,-0.1175
+leave one state out,without IA,1137,12.1748,10.5731,-0.1515
+leave one state out,without LA,1172,11.3901,10.4422,-0.0908
+leave one state out,without MN,1149,11.9154,11.1776,-0.066
+leave one state out,without NC,1136,11.582,10.2121,-0.1341
+leave one state out,without OH,1148,12.2971,10.6559,-0.154
+leave one state out,without SC,1190,11.3385,10.4305,-0.0871
+leave one state out,without TX,982,9.1414,9.7211,0.0596
+leave one state out,without VA,1103,12.2465,10.6834,-0.1463
+special elections,exclude FL and OH specials,1081,12.5554,11.0822,-0.1329
+unofficial counts,exclude counties still counting in snapshot,1173,12.0198,10.7558,-0.1175
+small counties,"exclude counties < 2,000 presidential votes",1160,11.4141,10.6598,-0.0708
+training window,train 2018-2022,1236,11.5851,9.4038,-0.232
+training window,train 2010-2022 (2010 uses ACS 2009: leak flag),1236,10.3939,9.136,-0.1377
+random seed,LightGBM seed 1,1236,11.8518,10.5963,-0.1185
+random seed,LightGBM seed 2,1236,11.8343,10.5963,-0.1168
+random seed,LightGBM seed 3,1236,11.7313,10.5963,-0.1071
+random seed,LightGBM seed 4,1236,11.6627,10.5963,-0.1006
+random seed,LightGBM seed 5,1236,11.8856,10.5963,-0.1217
+weighting,vote-weighted MAE,1236,13.9232,11.7114,-0.1889

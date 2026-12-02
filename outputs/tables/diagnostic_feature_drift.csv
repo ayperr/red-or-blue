@@ -1,0 +1,14 @@
+feature,train_mean,test_mean,smd
+pres_prev,0.354,0.329,-0.159
+log_pres_votes,9.483,9.609,0.086
+state_pres_prev,0.458,0.459,0.016
+log_pop,10.28,10.338,0.04
+median_age,41.064,41.525,0.088
+log_income,10.772,11.083,1.196
+pct_ba_plus,20.839,24.361,0.38
+pct_nh_white,77.538,67.421,-0.518
+pct_nh_black,8.969,13.221,0.296
+pct_hispanic,8.816,13.587,0.353
+pct_owner_occ,72.149,72.845,0.088
+pct_poverty,15.803,14.68,-0.176
+pct_foreign_born,4.468,5.699,0.228

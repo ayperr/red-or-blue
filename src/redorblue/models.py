@@ -77,26 +77,34 @@ class SkWrapper:
         return self.model_.predict(design(df, self.feats, self.interact))
 
 
+def _make_ridge(alpha):
+    return make_pipeline(StandardScaler(), Ridge(alpha=alpha))
+
+
+def _make_lasso(alpha):
+    return make_pipeline(StandardScaler(), Lasso(alpha=alpha, max_iter=20000))
+
+
+def _make_lgbm(n, leaves, mcs, seed=C.SEED):
+    from lightgbm import LGBMRegressor
+    return LGBMRegressor(objective="l1", n_estimators=n, learning_rate=0.03,
+                         num_leaves=leaves, min_child_samples=mcs,
+                         subsample=0.8, subsample_freq=1, colsample_bytree=0.8,
+                         random_state=seed, verbose=-1)
+
+
 def ridge(feats):
-    return SkWrapper("Ridge", lambda alpha: make_pipeline(StandardScaler(), Ridge(alpha=alpha)),
-                     [{"alpha": a} for a in (0.1, 1, 10, 100, 1000)], feats)
+    return SkWrapper("Ridge", _make_ridge, [{"alpha": a} for a in (0.1, 1, 10, 100, 1000)], feats)
 
 
 def lasso(feats):
-    return SkWrapper("Lasso", lambda alpha: make_pipeline(StandardScaler(), Lasso(alpha=alpha, max_iter=20000)),
-                     [{"alpha": a} for a in (1e-5, 1e-4, 3e-4, 1e-3, 3e-3)], feats)
+    return SkWrapper("Lasso", _make_lasso, [{"alpha": a} for a in (1e-5, 1e-4, 3e-4, 1e-3, 3e-3)], feats)
 
 
-def lgbm(feats):
-    from lightgbm import LGBMRegressor
-
-    def make(**p):
-        return LGBMRegressor(objective="l1", n_estimators=p["n"], learning_rate=0.03,
-                             num_leaves=p["leaves"], min_child_samples=p["mcs"],
-                             subsample=0.8, subsample_freq=1, colsample_bytree=0.8,
-                             random_state=C.SEED, verbose=-1)
-    grid = [{"n": n, "leaves": l, "mcs": m} for n in (300, 600) for l in (7, 15) for m in (40, 100)]
-    return SkWrapper("LightGBM", make, grid, feats, interact=False)
+def lgbm(feats, seed=C.SEED):
+    grid = [{"n": n, "leaves": l, "mcs": m, "seed": seed}
+            for n in (300, 600) for l in (7, 15) for m in (40, 100)]
+    return SkWrapper("LightGBM", _make_lgbm, grid, feats, interact=False)
 
 
 class GAM:
