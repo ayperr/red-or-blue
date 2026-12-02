@@ -9,8 +9,8 @@ The system forecasts each county's Democratic two-party share in that state's U.
 with an 80% interval and the probability that the county **flips** or posts a **top-10% swing**,
 and ranks counties into the watchlist.
 
-**Result in one line.** The LightGBM model we selected on the 2022 backtest (24% better than the
-swing baseline there) was **rejected by our pre-registered rules on the sealed 2026 test**:
+**Result in one line.** The LightGBM model we selected on the 2022 backtest (error 5.03 vs 7.04 for the
+swing baseline there, 29% lower) was **rejected by our pre-registered rules on the sealed 2026 test**:
 county-margin error 11.7 pts vs 10.6 for the uniform midterm-swing rule (B2), precision@50 0.84 vs 0.96.
 76% of its squared error was a statewide shock no county model could see. **Recommendation:** the
 desk should use the B2 watchlist plus a statewide polling estimate; the county model stays advisory

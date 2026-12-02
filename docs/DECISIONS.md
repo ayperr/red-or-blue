@@ -38,6 +38,11 @@
 Hyper-parameters were chosen by 5-fold cross-validation grouped by state inside the training years
 (LightGBM: 300 trees, 7 leaves, min 100 per leaf, learning rate 0.03, L1 loss).
 
+## Note on `selected_model.json`
+`backtest_2022.selected_rel_gain_vs_B2` (0.235) is computed for LightGBM with all features, before the
+ablation step; the frozen specification (without Senate history) has 2022 MAE 5.03, a 28.5% gain over B2
+(`ablation_mae.no_history`).
+
 ## Integrity notes
 * The 2026 raw file was in the repository before the freeze, and the team knew the national headline result
   from the news. No 2026 county result was read by any model-selection code: `02_backtest_2022.py` builds
