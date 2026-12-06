@@ -35,6 +35,7 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python run_all.py                  # steps 1-12, the demo and the tests
+python scripts/check_headline.py   # compares the headline numbers with the report
 ```
 
 `run_all.py` (steps 1-12) regenerates every table in `outputs/tables/`, every figure in `outputs/figures/`, the
