@@ -1,331 +1,405 @@
-% Red or Blue? Capstone final system and evidence package.
-% Numbers and tables come from report/generated/ (python report/make_tables.py); build: latexmk -pdf main.tex
-\documentclass[10pt,letterpaper]{article}
+% Red or Blue? Forecasting County Level Midterm Senate Results.
+% Capstone final system and evidence package, Team RedOrBlue.
+% Every number and generated table comes from outputs/ through report/make_tables.py.
+% Build: python report/make_tables.py ; cd report ; latexmk -pdf main.tex
+\documentclass[a4paper,11pt]{article}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[scaled=0.95]{helvet}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage[margin=0.8in,top=0.7in,bottom=0.8in]{geometry}
-\usepackage{amsmath,microtype,graphicx,booktabs,tabularx,array,enumitem,float,caption}
-\usepackage[table]{xcolor}
-\usepackage{fancyhdr,titlesec}
+\usepackage{lmodern}
+\usepackage[british]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{threeparttable}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor,colortbl}
+\usepackage{microtype}
+\usepackage{url}
 \usepackage[hidelinks]{hyperref}
-\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
 
-\definecolor{ink}{HTML}{191919}\definecolor{ink2}{HTML}{555555}\definecolor{hl}{HTML}{EAF2FC}\definecolor{accent}{HTML}{257DE0}
-\color{ink}
-\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
-\renewcommand{\arraystretch}{1.12}
-\setlength{\tabcolsep}{4pt}
-\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
-\titlespacing*{\section}{0pt}{10pt}{3pt}
-\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
-\titlespacing*{\subsection}{0pt}{6pt}{2pt}
-\captionsetup{font={small,color=ink2},labelfont=bf,skip=3pt,justification=raggedright,singlelinecheck=false}
-\setlist{nosep,leftmargin=1.2em,topsep=2pt}
-\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\scriptsize\color{ink2}Team RedOrBlue · Capstone Final Package · github.com/ayperr/red-or-blue @ v1.0-final}
-\fancyfoot[R]{\scriptsize\color{ink2}\thepage}
-\newcommand{\code}[1]{\texttt{\small #1}}
-\newcommand{\note}[1]{{\small\color{ink2}#1\par}}
+% apacite on Overleaf and most TeX installations, natbib with plainnat where apacite is missing
+\IfFileExists{apacite.sty}{%
+  \usepackage[natbibapa]{apacite}\bibliographystyle{apacite}%
+}{%
+  \usepackage{natbib}\bibliographystyle{plainnat}%
+}
+
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\definecolor{hl}{HTML}{EAF2FC}
+\graphicspath{{../outputs/figures/}{figures/}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\tabnotes}[1]{\par\vspace{3pt}{\footnotesize\setstretch{1.0}\noindent\textit{Notes:} #1\par}}
+\setlist{itemsep=2pt,topsep=4pt}
 \input{generated/numbers.tex}
 
-\begin{document}\small
+\begin{document}
 
-{\LARGE\bfseries Red or Blue? Forecasting County-Level Midterm Senate Results\par}
-\vspace{3pt}
-{\color{ink2}Capstone Final System and Evidence Package · Team \textbf{RedOrBlue} · MBAAI, IE New York College · December 2026\par}
+% ------------------------------------------------------------------ title page
+\begin{titlepage}
+\centering
+{\large IE New York College\par}
+\vspace{4pt}
+{\large MSc Business Analytics and Artificial Intelligence\par}
+\vspace{4pt}
+{\large AI and Machine Learning for Business: Capstone Project\par}
+\vspace{3.5cm}
+{\LARGE\bfseries Red or Blue? Forecasting County Level\\[4pt] Midterm Senate Results\par}
+\vspace{12pt}
+{\Large Can a Machine Learning Model Help an Election Desk\\ Choose Where to Look?\par}
+\vspace{2.5cm}
+{\large Team RedOrBlue\par}
 \vspace{6pt}
-\begin{tabularx}{\linewidth}{@{}p{3.3cm}Y@{}}
-\toprule
-Team members & Ayper Seyyedbaily · Randall Brown · Emile Moyson\\
+{\large Ayper Seyyedbaily, Randall Brown and Emile Moyson\par}
+\vspace{1.2cm}
+{\large Professor: Rahul Lath\par}
+\vspace{6pt}
+{\large Date: December 10th 2026\par}
+\vfill
+\begin{tabular}{@{}ll@{}}
 Repository & \url{https://github.com/ayperr/red-or-blue}\\
-Final release / commit & tag \textbf{v1.0-final} → commit \code{\nCommitShort} (full hash in Section 13)\\
-Model freeze (v1) & commit \code{5bee92b}, branch \code{model-freeze-v1}, pushed before any 2026 scoring\\
-Version 2 & pre-registration \code{62e8c1e} and selection \code{e985473}, both pushed before v2 was scored on 2026\\
-Demo & local command-line tool + interactive county map (Section 13); no hosted service\\
-\bottomrule
-\end{tabularx}
+Final release & tag \texttt{v1.0-final}, commit \texttt{\nCommitShort}\\
+Model freeze (version 1) & commit \texttt{5bee92b}, branch \texttt{model-freeze-v1}\\
+Version 2 & rules \texttt{62e8c1e}, selection \texttt{e985473}\\
+\end{tabular}
+\vspace{1cm}
 
-\section*{Summary}
-\textbf{Decision.} A newsroom election-desk editor chooses, seven days before a midterm Election Day, the 50 counties to cover with
-reporters, local polling and election-night attention. Our system forecasts each county's Democratic two-party share in its state's
-U.S.\ Senate race and ranks counties by the probability that they flip or post an unusually large swing. Accuracy is the average
-error in the county vote margin (points); the watchlist is scored by precision@50, the share of listed counties that actually
-flipped or swung hard.
+{\small The views stated in this report are those of the authors and not necessarily those of the professor or IE New York College.\par}
+\end{titlepage}
 
-\textbf{Version 1 (pre-registered, primary).} We trained on the 2014 and 2018 midterms, chose a model on 2022 by rules written before
-any model saw 2026 data, froze the choice in git, and scored it once on the 2026 Senate results (\nNTest{} counties, \nNStates{} states).
-LightGBM won the 2022 backtest (\nSelBtMAE{} vs \nBtwoBtMAE{} pts for the uniform midterm-swing rule B2) but lost on 2026:
-\nSelMAE{} vs \nBtwoMAE{} pts (gain \nGainBtwo, state-clustered 95\% CI \nGainBtwoLo{} to \nGainBtwoHi), precision@50 \nSelPfifty{}
-vs \nBtwoPfifty. It fails all three rejection rules. The state-level part of the error is \nStateShare{} of its squared error.
+% ------------------------------------------------------------------ 1
+\section{Introduction}
 
-\textbf{Version 2 (disclosed second iteration).} We then applied the rest of the course (SVMs, clustering, neural networks) on a
-representation that fixes v1's structural flaw, with the selection rule pushed to GitHub before any fit and the selection pushed
-before 2026 was loaded. The best candidate, an RBF-kernel SVR, was \nVtwoGain{} better than B2 across three held-out midterms; the bar
-was 5\%. So v2 = B2: no course model earns a place in the system, which is itself the finding.
+On the evening of a United States midterm election, a newsroom election desk can only send reporters, commission local polls and point its live coverage at a small number of places. The decision of where to look is taken a week earlier, when the desk chooses a short list of counties that it expects to flip or to move sharply. There are more than three thousand counties, and in a typical Senate cycle around one in six of the counties we study either changes the party that won it in the last presidential race or swings by an unusually large amount. Choosing well matters, as every reporter sent to a quiet county is a reporter missing from the county where the story is.
 
-\textbf{Recommendation, now tested on real polls.} Shift each county's last presidential result so that every state matches its
-final pre-election polling average. On 2026 with real poll averages this halves county error (\nAnchMAE{} vs \nBtwoMAE{} pts, gain
-\nAnchGain, CI \nAnchGainLo{} to \nAnchGainHi) and lifts precision@50 to \nAnchP{} (vs \nBtwoPfifty), passing all three rejection rules.
-Every county model anchored the same way does no better. The models stay advisory.
+This paper asks whether a county level machine learning model can choose a better 50 county watchlist than a simple rule, seven days before a midterm Senate election. We address two subquestions. First, which model, selected only on past midterms, forecasts county results best, and does it still beat simple rules when it meets an election it has never seen? Second, if it does not, what should the desk use instead, and what evidence would justify replacing that with a model later? The scope is the Democratic share of the two party vote in each county of each state holding a Senate race, for the midterms of 2014 to 2026, with the 2026 midterm, held on 3 November 2026, kept aside as a sealed test.
 
-\begin{figure}[H]\centering
-\includegraphics[width=0.49\linewidth]{../outputs/figures/f1_headline_mae.png}\hfill
-\includegraphics[width=0.49\linewidth]{../outputs/figures/f8_real_poll_anchor.png}
-\caption{Left: version 1, county-margin error by system (selection on 2022; 2026 scored once). Right: the recommended configuration on real
-2026 polls; anchoring helps every system, and the simple rule stays best.}
-\end{figure}
+We argue that, for now, the answer to the research question is no. A gradient boosting model \citep{ke2017lightgbm} won our 2022 backtest by a clear margin, but on 2026 it lost to a rule that shifts each county's last presidential result by the average midterm swing against the president's party. A second version, built with the rest of the course material, did not beat that rule either. What does work is the simple rule anchored to each state's final polling average: on 2026 this halves the county error. This claim can be tested, and we fixed the test in advance. A model replaces the simple rule only if its county error is at least 10 percent lower, its watchlist is more accurate, and the 95 percent confidence interval of its gain excludes zero. If any of these conditions is not met, the model stays advisory.
 
-\section{Stakeholder, decision, intended use and decision boundary}
-\begin{tabularx}{\linewidth}{@{}p{3.3cm}Y@{}}
+The paper contributes to the study of midterm elections by testing whether machine learning adds county level information to one of the oldest regularities in political science. \citet{campbell1960surge} and \citet{tufte1975determinants} explain why the president's party usually loses ground in a midterm, and our simple rule builds exactly this regularity in. The question is whether demographic and electoral patterns let a flexible model forecast where the loss will be large, beyond what the national swing already says. The remainder of the paper proceeds as follows. Section~\ref{sec:stakeholder} defines the stakeholder and the decision, Section~\ref{sec:data} the data and Section~\ref{sec:contract} the evaluation contract. Sections~\ref{sec:selection} to~\ref{sec:errors} present the first version of the system, its result on 2026 and its failure modes. Section~\ref{sec:v2} presents the second version and Section~\ref{sec:polls} tests the recommended configuration on real polls. Section~\ref{sec:limits} sets out the limitations, and Section~\ref{sec:conclusion} answers the research question and gives our recommendations.
+
+% ------------------------------------------------------------------ 2
+\section{Stakeholder, Decision and Decision Boundary}\label{sec:stakeholder}
+
+Our stakeholder is the editor of a newsroom election desk, with political analysts as a secondary audience. Seven days before Election Day, on 27 October 2026, the editor chooses the 50 counties that receive reporters, local polling and attention on election night. Only information that was public on that date may be used. Table~\ref{tab:decision} sets out the decision in full.
+
+\begin{table}[H]
+\caption{The decision the system supports}\label{tab:decision}
+\small\setstretch{1.05}
+\begin{tabularx}{\linewidth}{@{}P{3.3cm}Y@{}}
 \toprule
 \textbf{Element} & \textbf{Definition}\\\midrule
-Stakeholder / action & Newsroom election-desk editor (secondary: political analysts). Chooses 50 counties for reporter deployment, local polling and election-night coverage.\\
-Decision moment & Seven days before Election Day (Oct 27, 2026). Only information public at that moment is used.\\
-Unit / target & One county in a state holding a U.S.\ Senate race (regular or special) with a Democratic and a Republican nominee. Target: Democratic two-party share $D/(D+R)$.\\
-Output & Forecast share and margin, 80\% interval, P(flip or top-10\% swing), watchlist rank, caution flags.\\
-How outputs are computed & Forecast = last presidential share + predicted swing (anchored: shifted so the state's vote-weighted total equals the statewide estimate). 80\% interval = forecast $\pm$ the 80th percentile of out-of-sample errors from leave-one-year-out refits (within-state errors when anchored). P(event) = share of simulated outcomes (forecast + each out-of-sample error) that change the 2024 winner or move more than the training years' top-10\% swing (20.1 pts).\\
-Cost of error & A missed county = no reporter where the story is; a wasted slot = a reporter in a quiet county. Both cost one of 50 scarce slots, so precision@50 is the decision metric.\\
-Decision boundary & Does not decide who wins a state; nothing about individual voters; no persuasion, turnout or suppression targeting of any group; nothing about who should win.\\
+Action & Choose 50 counties for reporters, local polling and election night coverage.\\
+Unit and target & A county in a state holding a regular or special U.S. Senate race with a Democratic and a Republican nominee. Target: Democratic share of the two party vote, $D/(D+R)$.\\
+Output & Forecast share and margin, an 80 percent interval, the probability that the county flips or swings unusually far, a watchlist rank and caution flags.\\
+How outputs are made & Forecast = last presidential share plus a predicted swing. The interval adds the 80th percentile of out of sample errors from refits that each leave one training year out. The event probability is the share of simulated outcomes, the forecast plus each out of sample error, that change the 2024 winner or move more than the largest 10 percent of training swings (20.1 margin points).\\
+Cost of error & A missed county means no reporter where the story is, and a wasted slot means a reporter in a quiet county. Both cost one of 50 scarce slots, so precision at 50 is the decision metric.\\
+Boundary & The system does not call states, says nothing about individual voters, is not used to target persuasion, turnout or suppression at any group, and says nothing about who should win.\\
 \bottomrule
 \end{tabularx}
+\end{table}
 
-\section{Data: source, provenance, permissions and use restrictions}
-\begin{tabularx}{\linewidth}{@{}p{2.6cm}Y p{3.2cm} p{2.6cm}@{}}
+% ------------------------------------------------------------------ 3
+\section{Data: Sources, Provenance and Use Restrictions}\label{sec:data}
+
+One row of our data is a county in one midterm year. Training targets for 2010 to 2022 and presidential results for 2000 to 2024 come from a compilation of official county results \citep{heideman2026county}, which we cross checked against the MIT Election Data and Science Lab \citep{medsl2026returns}. The 2026 targets come from a public repository that collects each state's official results feed \citep{pushbuild2026results}, in a snapshot of 6 November 2026. Ten county characteristics, such as education, income and population density, come from the American Community Survey \citep{census2026acs}. The final polling averages used in Section~\ref{sec:polls} come from PollCheck \citep{pollcheck2026final}. Table~\ref{tab:data} gives the details.
+
+\begin{table}[H]
+\caption{Data sources, permissions and checks}\label{tab:data}
+\small\setstretch{1.05}
+\begin{tabularx}{\linewidth}{@{}P{2.7cm}Y P{3.1cm} P{2.6cm}@{}}
 \toprule
-\textbf{Role} & \textbf{Source and version} & \textbf{Permission} & \textbf{Provenance check}\\\midrule
-Training targets 2010--2022; presidential history 2000--2024 & Heideman (2026) U.S.\ county-level election results v1.0.0, doi:10.5281/zenodo.22976553 & CC BY 4.0 compilation; factual counts used non-commercially with attribution & SHA-256 = publisher's; cross-checked vs MEDSL\\
-2026 test targets & Pushbuild ``US 2026 general election results by state and county'', commit 6bc40209, snapshot Nov 6, 2026 11:32 PM ET & CC0 1.0; each row cites the official state feed & 1,236/1,236 counties matched\\
-Final poll averages (anchored test only) & PollCheck, ``2026 Midterm Results: Final Polling Averages vs Results'', page as of Nov 28, transcribed Dec 5--6 & Factual figures cited with attribution & SHA-256; Virginia flagged as a site estimate\\
-Cross-check only & MIT Election Data + Science Lab, Senate 2022 and county presidential 2000--2024 & CC0 1.0 & Mean diff \nMedslDiff{} pts\\
-Demographics & U.S.\ Census ACS 5-year 2009/2012/2016/2020/2024 via api.census.gov & Public domain; key never committed & URL, rows, SHA-256 in MANIFEST.json\\
+\textbf{Role} & \textbf{Source and version} & \textbf{Permission} & \textbf{Check}\\\midrule
+Training targets, presidential history & \citet{heideman2026county}, version 1.0.0 & CC BY 4.0, factual counts used with attribution & Publisher's checksums, MIT cross check\\
+2026 test targets & \citet{pushbuild2026results}, commit 6bc40209 & CC0 1.0, each row cites the state feed & 1,236 of 1,236 counties matched\\
+Final poll averages & \citet{pollcheck2026final} & Factual figures cited with attribution & Checksum, Virginia flagged as an estimate\\
+Cross check only & \citet{medsl2026returns} & CC0 1.0 & Mean difference \nMedslDiff{} points\\
+County characteristics & \citet{census2026acs}, releases 2009 to 2024 & Public domain, API key never committed & Checksums and request log\\
 \bottomrule
 \end{tabularx}
+\tabnotes{Every raw file is committed to the repository with its SHA-256 checksum in \code{data/checksums.json}, and \code{data/DATA.md} gives each licence in full.}
+\end{table}
 
-\textbf{One row} is a county in one midterm year. Panel: 2010: 1,988 counties / 31 states; 2014: 2,115 / 30; 2018: 1,800 / 30;
-2022: 2,021 / 31; 2026 test: 1,236 / 12 (AR, CO, FL, GA, IA, LA, MN, NC, OH, SC, TX, VA), every state whose snapshot had a
-Democrat-vs-Republican Senate race with full county coverage.
+The panel holds 2,115 counties in 30 states for 2014, 1,800 in 30 states for 2018, 2,021 in 31 states for 2022 and 1,236 in 12 states for the 2026 test (Arkansas, Colorado, Florida, Georgia, Iowa, Louisiana, Minnesota, North Carolina, Ohio, South Carolina, Texas and Virginia). The 2026 states are those whose snapshot had a Democrat against a Republican with every county reported. For 2010 no census release meets our timing rule, so it is used only in one sensitivity check.
 
-\textbf{Leakage control.} For election year $E$ the features are the county and statewide presidential results of $E-2$,
-presidential turnout, the sitting president's party, and ten ACS county aggregates from the 5-year release of year $E-2$
-(published in December of $E-1$); v2 adds the previous race for the same Senate seat ($E-6$). 2010 has no compliant ACS release, so it is
-used only in a sensitivity check. Tests assert the timing rules and that no target column is a feature.
+Leakage is the main risk in a forecasting exercise of this kind, and we control it with one rule. For an election in year $E$, every feature must have been public before the decision date: the county and statewide presidential results of $E-2$, presidential turnout, the party of the sitting president, and census figures from the five year release of $E-2$, which is published in December of $E-1$. Automated tests check this timing and that no target column is used as a feature.
 
-\textbf{Data audit.} (i) Our first Heideman-vs-MEDSL check showed 51-point gaps in Maryland and Illinois because MEDSL labels the
-Democratic nominee's simplified party as OTHER there; its detailed party field closes the gap to \nMedslDiff{} pts (\nMedslExact{}
-identical). (ii) 63 counties (59 in Colorado) were still counting in the 2026 snapshot: flagged and tested. (iii) 229 counties have a 2026
-feature outside the training 1st--99th percentile (most often income): flagged. (iv) An independent AI code audit found two training
-targets are December runoffs (GA 2022, LA 2014) and two contests were not Democrat-vs-Republican (ME 2018, FL 2010); the whole
-procedure was repeated on corrected data (Section 6) with the same verdict.
+Three findings from our data audit shaped the analysis. First, our initial cross check showed gaps of 51 points in Maryland and Illinois, because the MIT data label the Democratic nominee's simplified party as ``other'' in those states. Using its detailed party field closes the gap to \nMedslDiff{} points, with \nMedslExact{} percent of counties identical. Second, 63 counties, 59 of them in Colorado, were still counting in the 2026 snapshot, and 229 counties have a 2026 feature outside the training range, most often income. Both groups are flagged and tested. Third, an independent code audit found that two training targets are December runoffs (Georgia 2022 and Louisiana 2014) and that two contests were not a Democrat against a Republican (Maine 2018 and Florida 2010). We repeated the whole procedure on corrected data, with the same verdict (Section~\ref{sec:errors}). The data are county totals only, and the 2026 counts are unofficial, so they must be replaced by certified results before any public claim.
 
-\textbf{Use restrictions.} County aggregates only; no individual-level data; Heideman attribution required; unofficial 2026 counts must be replaced
-by certified results before any public claim.
+% ------------------------------------------------------------------ 4
+\section{Evaluation Contract}\label{sec:contract}
 
-\section{Evaluation contract and primary metric}
-\note{Rules (a)--(c) and the 5\% nonlinear rule were written in our proposal on Nov 11, 2026, eight days after Election Day, while unofficial results
-were public; no model had been scored on any 2026 county. The ablation rule and B2's definition were fixed on Dec 2, before the freeze.
-Other changes from the proposal are logged with reasons in docs/DECISIONS.md. Version 2 reuses this contract unchanged.}
-\begin{tabularx}{\linewidth}{@{}p{3.3cm}Y@{}}
+We fixed how the system would be judged before any model saw 2026 data. Rules (a) to (c) and the 5 percent rule for nonlinear models were written in our proposal of 11 November 2026, eight days after Election Day, when unofficial statewide results were public but no model had been scored on a 2026 county. The ablation rule and the definition of our second baseline were fixed on 2 December 2026, before the model was frozen. Table~\ref{tab:contract} summarises the contract, and every later change is logged with its reason in \code{docs/DECISIONS.md}.
+
+\begin{table}[H]
+\caption{Evaluation contract}\label{tab:contract}
+\small\setstretch{1.05}
+\begin{tabularx}{\linewidth}{@{}P{3.3cm}Y@{}}
 \toprule
 \textbf{Item} & \textbf{Contract}\\\midrule
-Validation design & Temporal. Train 2014 + 2018 → select on 2022 → freeze (git) → refit 2014--2022 → score once on 2026. Hyper-parameters by 5-fold cross-validation grouped by state inside training years.\\
-Primary metric & Mean absolute error of county two-party margin, in points (margin $= 2\times\text{share} - 1$).\\
-Decision metric & Precision@50: share of the 50 watchlist counties that flipped versus their 2024 presidential winner or had a top-10\% 2026 swing (23.5 pts). Ranking uses the training years' threshold (20.1 pts), because the 2026 value is unknown on Oct 27.\\
-Secondary checks & 80\% interval coverage (target 75--85\%; outside 70--90\% = miscalibrated); slices by state, size, education, partisanship; statewide vs county error split.\\
-Uncertainty & Bootstrap resampling whole states (2,000 draws), because county errors in one state share the candidate effect.\\
-Rejection evidence & Reject a model if (a) its 2026 MAE is not $\geq$10\% below B2, (b) precision@50 does not beat B2, or (c) the 95\% CI of the gain includes zero. A nonlinear model is kept only if $\geq$5\% better than the best linear model on 2022; a feature group is dropped if removing it does not raise 2022 MAE.\\
-What changes the approach & A model passing all three rules becomes the recommended system. Otherwise the simple rule stays the default and the model is advisory; the burden of proof is on the model.\\
+Validation design & Train on 2014 and 2018, select on 2022, freeze in git, refit on 2014 to 2022 and score once on 2026. Settings are tuned by five fold cross validation grouped by state, inside the training years only.\\
+Primary metric & Mean absolute error of the county margin in points, where the margin is $2\times\text{share}-1$.\\
+Decision metric & Precision at 50: the share of the 50 listed counties that flipped against their 2024 presidential winner or had one of the largest 10 percent of 2026 swings (23.5 points).\\
+Secondary checks & Coverage of the 80 percent interval (target 75 to 85 percent), error by state, size, education and partisanship, and the split of error into a state part and a county part.\\
+Uncertainty & A bootstrap that resamples whole states 2,000 times, because counties in one state share the same candidates \citep{efron1993bootstrap,cameron2008bootstrap}.\\
+Rejection rules & A model is rejected if (a) its 2026 error is not at least 10 percent below the swing rule, (b) its precision at 50 is not higher, or (c) the 95 percent interval of its gain includes zero. A nonlinear model is kept only if it is at least 5 percent better than the best linear model on 2022, and a group of features is dropped if removing it does not raise the 2022 error.\\
 \bottomrule
 \end{tabularx}
+\end{table}
 
-\section{Version 1: baselines, experiments and final-system selection}
-Both baselines need no model and use only information public at the decision moment. B2 shifts each county's last presidential share by
-the average historical midterm swing against the president's party (5.6 margin points, estimated on training years only). Three controlled
-experiments followed, on the same split, features, seed and contract:
+% ------------------------------------------------------------------ 5
+\section{Baselines, Experiments and Model Selection}\label{sec:selection}
 
-\begin{table}[H]\scriptsize\input{generated/tab_backtest.tex}\end{table}
-\note{E1 tests regularized linear models; E2 one justified nonlinear comparison (swings plausibly depend nonlinearly on education and density);
-E3 ablates feature groups of the selected model. Bias = mean forecast minus actual margin.}
+We compare every model with two baselines that need no model at all. The first, persistence (B1), assumes each county repeats its last presidential result. The second, the uniform midterm swing (B2), shifts each county's last presidential share by the average historical swing against the president's party, 5.6 margin points, estimated on training years only. B2 is the formal version of the regularity described by \citet{campbell1960surge} and \citet{tufte1975determinants}, and it is the baseline a model must beat.
 
-\textbf{Selection (2022 only).} LightGBM beat the best linear model (Ridge) by 8.9\%, above the 5\% bar; removing the electoral-history
-group improved 2022 error (5.03 vs 5.38), so it was dropped; removing ACS raised error (5.81), so ACS stayed. Final specification: LightGBM,
-L1 loss, 300 trees, 7 leaves, $\geq$100 counties per leaf, learning rate 0.03, 14 inputs, committed and pushed (\code{5bee92b}) before the
-2026 test script existed.
+We then ran three controlled experiments on the same split, features, seed and contract, following the course's sequence from regularised linear models to trees and boosting \citep{james2023islp,pedregosa2011sklearn}. The first compares ridge and lasso regressions, the second makes one justified nonlinear comparison, as swings plausibly depend on education and density in a nonlinear way, and the third removes groups of features from the best model. Table~\ref{tab:backtest} reports the results on the 2022 backtest.
 
-\textbf{Trade-offs and stability.} Trees capture interactions but cannot extrapolate beyond the training range of swings; Ridge extrapolates
-but needed sign interactions. Extending every grid past its edge (step 8) gives LightGBM \nGridLgbm, still \nGridGain{} better than the best
-linear model. Repeating the selection with each midterm held out (step 9, 2026 never loaded): validating on 2014 selects Ridge (LightGBM
-\nLomoFourteenGain); on 2018 B2 is best overall (\nLomoEighteenBtwo{} vs \nLomoEighteenLgbm); the 2022 gain over Ridge has a 95\% CI of
-\nBselLo{} to \nBselHi. The choice was fragile, for a structural reason: the president's-party sign is +1 in only one training year (2018),
-so the models see a midterm under a Republican president once. B2 builds the ``swing against the president's party'' symmetry in.
+\begin{table}[H]
+\caption{Version 1 experiments on the 2022 backtest}\label{tab:backtest}
+\footnotesize\setstretch{1.0}
+\input{generated/tab_backtest.tex}
+\tabnotes{MAE is the mean absolute error of the county margin in points, bias the mean forecast minus the actual margin, and P@50 the precision at 50. The selected configuration is shaded.}
+\end{table}
 
-\section{Version 1: results on the sealed 2026 test}
-\begin{table}[H]\scriptsize\input{generated/tab_test2026.tex}\end{table}
-\note{\nNTest{} counties; \nEventsTotal{} met the watch event (base rate \nBaseRate, so a random list would score about \nBaseRateNum); all
-\nFlipsRD{} flips were Republican to Democratic. \nSelStillCounting{} of the model's and \nBtwoStillCounting{} of B2's watchlist counties were still counting.}
+LightGBM beat the best linear model by 8.9 percent, above the 5 percent bar. Removing the group of earlier Senate and swing features improved the 2022 error (5.03 against 5.38), so the group was dropped, while removing the census features raised it (5.81), so they stayed. The final model is LightGBM with an absolute error loss, 300 trees of at most seven leaves, at least 100 counties per leaf and a learning rate of 0.03, on 14 inputs. It was committed and pushed to GitHub (commit \code{5bee92b}) before the 2026 test script existed.
 
-\begin{tabularx}{\linewidth}{@{}p{4cm}Y p{1cm}@{}}
-\toprule
-\textbf{Rule} & \textbf{Evidence} & \textbf{Pass?}\\\midrule
-(a) MAE gain vs B2 $\geq$ 10\% & \nGainBtwo{} (\nSelMAE{} vs \nBtwoMAE) & No\\
-(b) precision@50 above B2 & \nSelPfifty{} (95\% CI \nSelPLo--\nSelPHi) vs \nBtwoPfifty{} (\nBtwoPLo--\nBtwoPHi) & No\\
-(c) 95\% CI of gain excludes zero & MAE difference \nMaeDiff{} pts, CI \nMaeDiffLo{} to \nMaeDiffHi & No\\
-Coverage within 70--90\% & \nSelCov{} (in 2022 it was 1.00, too wide) & Yes\\
-\bottomrule
-\end{tabularx}
+Two later checks show that this choice was fragile, although neither was available when we made it. Extending every tuning grid past its edge gives LightGBM \nGridLgbm{} on 2022, still \nGridGainAbs{} percent better than the best linear model. However, when each midterm is held out in turn, the winner changes: validating on 2014 selects ridge, validating on 2018 makes B2 the best system overall (\nLomoEighteenBtwo{} against \nLomoEighteenLgbm{} points), and the 2022 gain over ridge has a 95 percent interval of \nBselLo{} to \nBselHi{} percent. The reason is structural. The president was a Republican in only one training year, 2018, so the models see a midterm under a Republican president only once, while B2 builds the swing against the president's party in by design.
 
-\textbf{Verdict: the selected model is rejected as a replacement for B2.} It still clearly beats persistence (gain vs B1 \nGainBone, CI
-\nGainBoneLo{} to \nGainBoneHi). Ridge had the lowest 2026 error (\nRidgeMAE) but would also have failed rule (a). B2 stays the default because
-the burden of proof is on the model, not because B2 is proven: it was the weakest system in 2022 (precision@50 0.34).
+% ------------------------------------------------------------------ 6
+\section{Results on the Sealed 2026 Test}\label{sec:results}
 
-\section{Error analysis, robustness and known failure modes}
-\begin{figure}[H]\centering\includegraphics[width=0.86\linewidth]{../outputs/figures/f2_state_shock.png}
-\caption{Average signed error by state, version 1 (negative = Democrats under-forecast). The state-level part is \nStateShare{} of the model's squared error (B2 77\%, B1 88\%).}\end{figure}
+Table~\ref{tab:test} reports every system on the 2026 test, scored once after the freeze. Of the \nNTest{} counties, \nEventsTotal{} met the watch event, a base rate of \nBaseRate{} percent, so a random list would score around \nBaseRateNum. All \nFlipsRD{} flips went from Republican to Democratic.
 
-\textbf{Failure 1: wave size.} B2 and the model under-forecast Democrats in 11 of 12 states. The 2026 average county swing (\nWaveSwing{}
-margin points toward Democrats) exceeded every training-year average (2014 \nSwingFourteen, 2018 \nSwingEighteen, 2022 \nSwingTwentytwo).
-Without a statewide input, no county model can know the size of a new wave; Section 8 supplies that input.
+\begin{table}[H]
+\caption{Results on the sealed 2026 test}\label{tab:test}
+\footnotesize\setstretch{1.0}
+\input{generated/tab_test2026.tex}
+\tabnotes{All systems are refit on 2014 to 2022. Flip recall is the share of the \nFlipsRD{} flips that the system's watchlist contains, and the last column is the state level part of each system's squared error. \nSelStillCounting{} of the model's and \nBtwoStillCounting{} of B2's watchlist counties were still counting in the snapshot.}
+\end{table}
 
-\textbf{Failure 2: state-level overfitting.} The model's most-used input is the statewide presidential share (\nTopSplit{} of tree splits).
-Its state-level misses varied far more than B2's (SD across states \nSdSel{} vs \nSdBtwo{} pts): TX $-$21.6, SC $-$21.1, LA $-$17.4, MN +8.5.
+The selected model fails all three rejection rules. Its error of \nSelMAE{} points is \nGainBtwoAbs{} percent higher than the \nBtwoMAE{} points of B2, with a 95 percent interval for the gain of \nGainBtwoLo{} to \nGainBtwoHi{} percent, so rules (a) and (c) fail. Its watchlist hit 42 of 50 counties against 48 of 50 for B2 (precision \nSelPfifty{} against \nBtwoPfifty), so rule (b) fails as well. Only the coverage of its interval, \nSelCov, falls within the acceptable range. Ridge had the lowest 2026 error (\nRidgeMAE) but would also have failed rule (a).
 
-\begin{table}[H]\scriptsize\setlength{\tabcolsep}{2.5pt}\begin{minipage}[t]{0.43\linewidth}\textbf{Error by state, 2026}\par\input{generated/tab_states.tex}\end{minipage}\hfill
-\begin{minipage}[t]{0.55\linewidth}\textbf{Error slices, 2026}\par\input{generated/tab_slices.tex}\end{minipage}\end{table}
+The selected model is therefore rejected as a replacement for B2. It still clearly beats persistence, by \nGainBoneAbs{} percent (interval \nGainBoneLo{} to \nGainBoneHi{} percent), so it learnt something about midterms, but not enough to replace the simple rule. B2 stays the default because the burden of proof is on the model, not because B2 has been shown to be good, as it was the weakest system on the 2022 watchlist (precision 0.34). Figure~\ref{fig:headline} shows how the ranking reversed between the backtest and the test.
 
-\textbf{Failure 3: wrong county pattern.} The model predicted larger swings in college-educated counties; the 2026 swing was slightly larger in
-the least-educated third, as in 2018. Inside states the rank correlation of predicted and actual swing has a median of \nMedSpearman. Even
-with the true statewide result supplied, the model's county error (\nPtwoSel) is worse than a uniform shift (\nPtwoBtwo).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{f1_headline_mae.png}
+\caption{County margin error by system on the 2022 backtest and the 2026 test. LightGBM was the best system on 2022 and one of the worst on 2026, while the uniform swing rule moved from worst to second best. Sources: \citet{heideman2026county}, \citet{pushbuild2026results} and own calculations.}
+\label{fig:headline}
+\end{figure}
 
-\begin{figure}[H]\centering\includegraphics[width=0.8\linewidth]{../outputs/figures/f6_error_map.png}
-\caption{Where the frozen model missed (black outline = its 50-county watchlist). Purple = Democratic margin forecast too low.}\end{figure}
+% ------------------------------------------------------------------ 7
+\section{Error Analysis and Robustness}\label{sec:errors}
 
-\subsection{Robustness and sensitivity}
-\begin{table}[H]\scriptsize\input{generated/tab_robust.tex}\end{table}
-\note{Every variant keeps the model's gain below the 10\% bar: seeds (MAE \nSeedLo--\nSeedHi; precision@50 \nSeedPLo--\nSeedPHi, always below B2's
-0.96), training windows, specials, uncounted or small counties, vote weighting. Repeating selection and test on audit-corrected data picks the
-same model and rejects it again (\nAudSelMAE{} vs \nAudBtwoMAE, precision@50 \nAudSelP{} vs \nAudBtwoP). The bootstrap has only 12 clusters, so its
-intervals are approximate. Post-hoc (not eligible for selection): an inflation-safe income rank did not help (\nPoneRank{} vs \nPoneNominal), so
-income drift is not claimed as a cause; a simulated poll anchor (SD 4 pts) gave B2 \nPthreeBtwoMAE{} / \nPthreeBtwoP{} and the model
-\nPthreeSelMAE{} / \nPthreeSelP{}. Section 8 replaces that simulation with real polls.}
+The error has three sources, and the first is by far the largest. The state level part of the error, the average miss across a state's counties, accounts for \nStateShare{} percent of the model's squared error, 77 percent of B2's and 88 percent of persistence's. Both systems underestimated Democrats in 11 of the 12 states, because the 2026 average county swing of \nWaveSwing{} margin points towards Democrats was larger than in any training year (\nSwingFourteen{} in 2014, \nSwingEighteen{} in 2018 and \nSwingTwentytwo{} in 2022). Without a statewide input, no county model can know the size of a new wave. Figure~\ref{fig:stateshock} shows the misses by state.
 
-\section{Version 2: the course toolkit, pre-registered and disclosed}
-\textbf{Why and how.} Step 9 located v1's flaw: one training year with a Republican president. Version 2 (pre-registration
-\code{docs/PREREGISTRATION\_v2.md}, pushed before any fit) describes every county from the \emph{president's party's} point of view:
-aligned share $a = 0.5 - s\,(\text{share} - 0.5)$ with $s=+1$ under a Republican president and $-1$ under a Democrat; target = aligned swing
-from the last presidential result; forecast share $= \text{pres\_prev} - s\,\hat t$. No feature uses the sign, so all three training midterms
-teach the same pattern, and a new input (the previous race for the same Senate seat) is aligned the same way. Six candidates from the course,
-hyper-parameters chosen by state-grouped 5-fold CV inside training years; selection by leave-one-midterm-out (2014, 2018, 2022):
-the winner must beat B2's mean held-out MAE by $\geq$5\% and in at least two of three years, else v2 = B2.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{f2_state_shock.png}
+\caption{Average signed error by state in 2026, where a negative value means that Democrats were underestimated. Both systems missed in the same direction almost everywhere, but the model's misses varied far more from state to state. Sources: \citet{pushbuild2026results} and own calculations.}
+\label{fig:stateshock}
+\end{figure}
 
-\begin{table}[H]\scriptsize\input{generated/tab_v2_lomo.tex}\end{table}
-\note{Held-out county-margin MAE (training on the other two midterms); P@50 = mean held-out precision@50. Chosen settings: k-means K = 4
-(silhouette 0.29--0.30, bootstrap ARI 0.95--0.97, so the county types are stable); SVR C = 0.01; MLP weight decay 1.0; Ridge $\alpha$ = 100--1000.}
+The second source is overfitting at the state level. The model's most used input is the statewide presidential share, with \nTopSplit{} percent of tree splits, and its state level misses varied far more than those of B2, with a standard deviation across states of \nSdSel{} against \nSdBtwo{} points. Table~\ref{tab:states} shows the largest misses in Texas, South Carolina and Louisiana. The third source is the county pattern itself. The model expected larger swings in college educated counties, but the 2026 swing was slightly larger in the least educated third, as in 2018 (Table~\ref{tab:slices}). Within states, the median rank correlation between predicted and actual swings is only \nMedSpearman, and even with the true statewide result supplied, the model's county error (\nPtwoSel) is worse than that of a uniform shift (\nPtwoBtwo).
 
-\begin{figure}[H]\centering\includegraphics[width=0.78\linewidth]{../outputs/figures/f7_v2_selection.png}
-\caption{Version 2 selection. Every candidate is worst in 2018, the year with a Republican president, as v1 was.}\end{figure}
+\begin{table}[H]
+\caption{Error by state, 2026}\label{tab:states}
+\footnotesize\setstretch{1.0}
+\input{generated/tab_states.tex}
+\tabnotes{Model is the frozen version 1 LightGBM. Bias is the mean forecast minus the actual margin in points, and Better names the system with the lower error in that state.}
+\end{table}
 
-\textbf{Verdict: v2 = B2.} The SVR was \nVtwoGain{} better than B2 and better in \nVtwoWins{} of 3 years, short of the 5\% bar, so the pre-registered rule
-returns the simple rule. It is telling that every tuned model chose its most heavily regularized setting (smallest SVR $C$, largest weight decay
-and ridge penalty): the data keep pulling the models back toward a constant shift, i.e.\ toward B2. With three midterms there is little
-county-level signal beyond the national swing for any method in the course to find.
+\begin{table}[H]
+\caption{Error by type of county, 2026}\label{tab:slices}
+\footnotesize\setstretch{1.0}
+\input{generated/tab_slices.tex}
+\tabnotes{Size quintiles by votes cast in the last presidential race, education terciles by the share of adults with a bachelor's degree, and partisanship by the county's 2024 presidential result.}
+\end{table}
 
-\textbf{2026, exploratory only.} Because v2 = B2, the 2026 verdict is unchanged. For transparency, every candidate was also scored once on 2026;
-this table was not used for any choice. Ridge happens to score best (\nVtwoRidgeTest), but it ranked fourth in selection; promoting it now would be
-tuning on the test. v2 was designed after seeing v1's 2026 diagnosis, so none of these numbers are blind.
-\begin{table}[H]\scriptsize\input{generated/tab_v2_2026.tex}\end{table}
+We then tried to break our own conclusion. Table~\ref{tab:robust} shows that every variant keeps the model's gain below the 10 percent bar, whether we remove a state, drop the special elections, drop counties still counting, change the training window, the random seed or the weighting, or repeat the whole selection on corrected training data. Only removing Texas gives the model a positive gain, of 6 percent. Two further checks were made after seeing the test and could not change the verdict. An income measure that is robust to inflation did not help (\nPoneRank{} against \nPoneNominal), so income drift is not claimed as a cause, and a simulated statewide poll with an error of 4 points suggested that anchoring would help B2 more than the model. Section~\ref{sec:polls} replaces that simulation with real polls.
 
-\section{Testing the recommendation on real 2026 polls}
-The diagnosis says the missing ingredient is the statewide level. The recommended configuration supplies it: shift every county in a state by
-the same amount so that the state's vote-weighted forecast equals its final pre-election polling average (two-party share $= 0.5 +
-\text{margin}/200$). Anchored, B1 and B2 give identical forecasts. We scored every system this way against \emph{unanchored} B2 with the v1 rules.
-\begin{table}[H]\scriptsize\input{generated/tab_anchor.tex}\end{table}
-\note{All 12 states (Virginia uses PollCheck's estimate; without Virginia, B2 anchored scores \nAnchElevenMAE{} vs \nAnchElevenBtwo{} unanchored, gain
-\nAnchElevenGain, precision@50 \nAnchElevenP{} vs \nAnchElevenBtwoP). 80\% cov. = coverage of the within-state interval ($\pm$\nAnchHalf{} pts for B2).
-``Passes'' = all three v1 rules; LightGBM v2 fails rule (b).}
+\begin{table}[H]
+\caption{Robustness and sensitivity of the 2026 result}\label{tab:robust}
+\footnotesize\setstretch{1.0}
+\input{generated/tab_robust.tex}
+\tabnotes{Gain is the reduction in county error relative to B2, so a negative value means the model was worse. The bootstrap has only 12 state clusters, so its intervals are approximate \citep{cameron2008bootstrap}.}
+\end{table}
 
-\textbf{Result.} The recommended configuration passes all three rules on real data: county error \nAnchMAE{} vs \nBtwoMAE{} (95\% CI of the MAE
-reduction \nAnchDiffLo--\nAnchDiffHi{} pts), precision@50 \nAnchP. The statewide poll does the heavy lifting; the county pattern from the last
-presidential race carries over well. No county model adds reliable value on top: k-means county types are within 0.04 pts (and were not
-selected), and the others lose watchlist precision.
+% ------------------------------------------------------------------ 8
+\section{Version 2: Applying the Rest of the Course}\label{sec:v2}
 
-\begin{table}[H]\scriptsize\textbf{How good were the polls? Democratic margin, points (poll error = poll $-$ actual)}\par\input{generated/tab_pollerr.tex}\end{table}
-\note{The polls under-stated the Democratic margin in 10 of 12 states (mean \nPollBias, mean absolute \nPollMAE{} pts). This is why the anchored
-80\% interval, which assumes the statewide estimate is right, covered \nAnchCov{} of counties instead of 0.80.}
+The analysis in Section~\ref{sec:selection} located a structural flaw: with one Republican president in three training midterms, the models could not learn the swing against the president's party. After the rejection we therefore asked whether we had chosen the wrong tools, and built a second version with the methods of the later weeks of the course, namely support vector machines \citep{cortes1995svm}, clustering and neural networks \citep{james2023islp}. Because this version was designed after we saw the 2026 diagnosis, we treat it as a disclosed second iteration. Its rules were written in \code{docs/PREREGISTRATION\_v2.md} and pushed to GitHub before any model was fitted (commit \code{62e8c1e}), and its selection was pushed before 2026 was loaded (commit \code{e985473}).
 
-\section{Limitations}
-The v1 package listed thirteen limitations. The real-poll test resolves two (the recommended configuration was backed only by a simulation, and no
-polling input had been tested); the audit rerun already settled the training-data issue; the use rules move to ``Responsible use''; overlapping
-items are merged. Six remain:
+Version 2 describes every county from the point of view of the president's party. With $s=+1$ under a Republican president and $s=-1$ under a Democratic one, the aligned share is $a = 0.5 - s\,(\text{share}-0.5)$, the target is the aligned swing from the last presidential result, and the forecast share is the last presidential share minus $s$ times the predicted swing. No feature uses the sign, so all three training midterms now teach the same pattern, and we added one input, the previous race for the same Senate seat, aligned in the same way. Six candidates compete, with settings tuned by grouped cross validation inside the training years. The winner is chosen by holding out each of 2014, 2018 and 2022 in turn, and must beat B2's mean held out error by at least 5 percent and in at least two of the three years, or version 2 is simply B2. Table~\ref{tab:v2} and Figure~\ref{fig:v2} report the selection.
+
+\begin{table}[H]
+\caption{Version 2 selection by holding out each midterm in turn}\label{tab:v2}
+\footnotesize\setstretch{1.0}
+\input{generated/tab_v2_lomo.tex}
+\tabnotes{Held out county margin error in points, training on the other two midterms. P@50 is the mean held out precision at 50, and Week is the course week that introduced the method. The $k$-means model chose $k=\nKmK$ county types (silhouette \nKmSilLo{} to \nKmSilHi, bootstrap adjusted Rand index \nKmAriLo{} to \nKmAriHi), so the types are stable \citep{rousseeuw1987silhouettes,hubert1985comparing}.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{f7_v2_selection.png}
+\caption{Version 2 selection. Every candidate misses the 5 percent bar, and every candidate is worst in 2018, the only training year with a Republican president. Sources: \citet{heideman2026county}, \citet{census2026acs} and own calculations.}
+\label{fig:v2}
+\end{figure}
+
+The best candidate, a support vector regression with a radial kernel, was \nVtwoGain{} percent better than B2 and better in \nVtwoWins{} of the three years. This is short of the 5 percent bar, so by our own rule version 2 is B2 and no model joins the system. It is telling that every tuned model chose its most heavily regularised setting, the smallest SVR cost ($C=\nSvrC$), the largest weight decay of the neural network ($\alpha=\nMlpAlpha$) and a ridge penalty of \nRidgeAlpha. The data keep pulling the models back towards a constant shift, in other words towards B2. With three midterms there is little county level signal beyond the national swing for any method in the course to find.
+
+Because version 2 is B2, the verdict on 2026 does not change. For transparency we also scored each candidate once on 2026, and Table~\ref{tab:v2test} reports these scores, which were not used for any choice. Ridge happens to score best on 2026 (\nVtwoRidgeTest), but it ranked fourth in the selection, and promoting it now would mean tuning on the test.
+
+\begin{table}[H]
+\caption{Version 2 candidates on 2026, exploratory only}\label{tab:v2test}
+\footnotesize\setstretch{1.0}
+\input{generated/tab_v2_2026.tex}
+\tabnotes{Scored once after the selection was pushed. These numbers are not a blind test, as version 2 was designed after the version 1 diagnosis.}
+\end{table}
+
+% ------------------------------------------------------------------ 9
+\section{Testing the Recommendation on Real Polls}\label{sec:polls}
+
+The diagnosis in Section~\ref{sec:errors} points to the missing ingredient: the statewide level. Our recommended configuration supplies it by shifting every county in a state by the same amount, so that the state's vote weighted forecast equals its final polling average, with the two party share taken as $0.5 + \text{margin}/200$. Once anchored, B1 and B2 give identical forecasts. Polling averages are the natural source of the statewide level, as they become more informative as Election Day approaches \citep{gelman1993polls}. We anchored every system to PollCheck's final averages and scored it against unanchored B2 with the same three rules (Table~\ref{tab:anchor} and Figure~\ref{fig:anchor}).
+
+\begin{table}[H]
+\caption{The 2026 test with every system anchored to the final polling averages}\label{tab:anchor}
+\footnotesize\setstretch{1.0}
+\input{generated/tab_anchor.tex}
+\tabnotes{All 12 states, with PollCheck's estimate for Virginia, which had no polling average. Without Virginia, anchored B2 scores \nAnchElevenMAE{} against \nAnchElevenBtwo{} unanchored (a gain of \nAnchElevenGainAbs{} percent) with a precision at 50 of \nAnchElevenP{} against \nAnchElevenBtwoP. Coverage refers to the interval within states (plus or minus \nAnchHalf{} points for B2), and Passes means all three rejection rules.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{f8_real_poll_anchor.png}
+\caption{County margin error on 2026 with and without anchoring to the final polling averages. Anchoring helps every system, and the simple rule remains the best. Sources: \citet{pollcheck2026final}, \citet{pushbuild2026results} and own calculations.}
+\label{fig:anchor}
+\end{figure}
+
+The recommended configuration passes all three rules on real data. Its county error falls to \nAnchMAE{} points against \nBtwoMAE{} for unanchored B2, a gain of \nAnchGainAbs{} percent (interval \nAnchGainLoAbs{} to \nAnchGainHiAbs{} percent, or \nAnchDiffLo{} to \nAnchDiffHi{} points of error), and 49 of its 50 watchlist counties met the watch event. The statewide poll does the heavy lifting, while the county pattern from the last presidential race carries over well. No county model adds reliable value on top of it. The $k$-means county types come within 0.04 points but were not selected, and the other models lose precision on the watchlist.
+
+\begin{table}[H]
+\caption{Final polling averages against results, Democratic margin in points}\label{tab:pollerr}
+\footnotesize\setstretch{1.0}
+\input{generated/tab_pollerr.tex}
+\tabnotes{Poll error is the poll margin minus the actual statewide margin, computed from the county results. Virginia is PollCheck's estimate.}
+\end{table}
+
+The polls themselves were far from perfect (Table~\ref{tab:pollerr}). They understated the Democratic margin in 10 of the 12 states, by \nPollBias{} points on average and by \nPollMAE{} points in absolute terms. This explains why the anchored 80 percent interval, which assumes that the statewide estimate is right, covered only \nAnchCov{} of counties. The desk should therefore widen the interval by its own view of polling error.
+
+% ------------------------------------------------------------------ 10
+\section{Limitations and Responsible Use}\label{sec:limits}
+
+Our first package listed thirteen limitations. The test on real polls resolves two of them, as the recommended configuration was backed only by a simulation and no polling input had been tested. The rerun on corrected data settles a third, the rules for use move to the paragraph below, and overlapping items are merged. Six limitations remain.
+
 \begin{enumerate}
-\item \textbf{One test cycle, unofficial counts.} 12 states with machine-readable county feeds, one election, the Nov 6 snapshot. Rerun on certified results.
-\item \textbf{Not fully blind.} The Nov 11 rules were written after Election Day; B2 and the ablation rule were fixed on Dec 2 with the national
-headline known; v2 was designed after v1's 2026 diagnosis. No 2026 county result entered any choice (git history, tests), but only 2028/2030 is a blind test.
-\item \textbf{Few training cycles.} Three midterms in the final fit (about 90 state-elections). v2 shows this is binding: every course method collapses toward a constant shift.
-\item \textbf{Poll anchor timing and source.} The averages are from the eve of the election, six days after our decision moment, from one aggregator,
-transcribed by hand; Virginia is a site estimate. Averages on Oct 27 would be somewhat less accurate.
-\item \textbf{Intervals.} 2022 intervals were too wide (coverage 1.00); anchored 2026 intervals were too narrow (\nAnchCov) because they omit polling
-error. The bootstrap has only 12 state clusters.
-\item \textbf{Missing inputs.} No candidate quality, incumbency or spending data; nominal income.
+\item \textbf{One test cycle with unofficial counts.} The test covers 12 states with machine readable county feeds in a single election, from the snapshot of 6 November 2026. It should be repeated on certified results.
+\item \textbf{The test was not fully blind.} Our rules of 11 November were written after Election Day, B2 and the ablation rule were fixed on 2 December with the national result known, and version 2 was designed after the version 1 diagnosis. The git history and the tests show that no 2026 county result entered any choice, but only the 2028 or 2030 midterm can provide a truly blind test.
+\item \textbf{Few training cycles.} The final fit uses three midterms, around 90 state elections. Version 2 shows that this limit binds, as every method collapses towards a constant shift.
+\item \textbf{Timing and source of the polls.} The averages date from the eve of the election, six days after our decision date, come from a single aggregator, were transcribed by hand, and include an estimate for Virginia. Averages on 27 October would have been somewhat less accurate.
+\item \textbf{Calibration of the intervals.} The 2022 intervals were too wide (coverage 1.00) and the anchored 2026 intervals too narrow (\nAnchCov), because they leave out polling error. The bootstrap has only 12 state clusters.
+\item \textbf{Missing inputs.} The system has no data on candidate quality, incumbency or campaign spending, and income is measured in nominal terms.
 \end{enumerate}
 
-\textbf{Responsible use.} Use: internal coverage planning, ranking counties with the poll-anchored rule and showing the models as a second opinion.
-Do not use: for publication as a forecast (it could affect turnout), for individual voters, for targeting persuasion, turnout or suppression at any
-group, to call races, or for other offices or years without new validation. Coverage equity: ranking by flip probability steers reporters away from
-safe, small and minority-majority counties; desks should cover them on other grounds.
+The system should be used for internal coverage planning, ranking counties with the anchored rule and showing the models only as a second opinion. It should not be published as a forecast, as that could affect turnout, and it should never be used for individual voters, to target persuasion, turnout or suppression at any group, to call races, or for other offices or years without new validation. Ranking by the probability of a flip also steers reporters away from safe, small and minority majority counties, so the desk should cover these on other grounds.
 
-\section{Recommendation to the stakeholder}
-\textbf{Rank counties by each county's last presidential result, shifted so every state matches the desk's final statewide polling average}
-(\code{--state-estimates}). On 2026 this halved county error and put 49 of 50 watchlist counties on target. Widen the printed 80\% interval by
-the desk's own view of polling error (2026 polls missed by \nPollMAE{} pts on average). Show the v1 or v2 model forecast only as a second opinion
-where it disagrees. Before any model replaces the rule it must beat the \emph{anchored} rule under these rules in a blind cycle (2028 Senate or
-2030), using poll averages as of the decision date, and show a positive within-state rank correlation of predicted and actual swings.
+% ------------------------------------------------------------------ 11
+\section{Conclusion and Recommendations}\label{sec:conclusion}
 
-\section{AI-use and verification summary}
-We used Claude (Anthropic) as a coding and writing assistant: it drafted the proposal, wrote most of the pipeline code (including v2), ran it in a
-cloud workspace connected to our repository, and drafted the documentation, this LaTeX report and the slides. The team set the problem, stakeholder,
-decision and rejection rules, chose 2026 as the test, supplied data and the Census key, asked for v2 with the full course material, approved
-scope changes, chose to accept both rejections rather than tune on 2026, and owns every claim. Details: \code{AI\_USE.md}.
+Returning to the research question, our analysis suggests that a county level machine learning model cannot yet choose a better watchlist than a simple rule. Two versions of the system, together covering the methods of the course, failed to beat the uniform midterm swing on held out data, and the version we froze lost to it on the sealed 2026 test. The reason is not the choice of algorithm. Most of the error sits at the state level, the size of the wave in each state, which no county model can see in advance, and three training midterms leave little county level pattern beyond the national swing. What the desk needs most is therefore a good statewide estimate, and the simple rule anchored to final polls halved the county error on 2026.
 
-\begin{tabularx}{\linewidth}{@{}p{4cm}Y@{}}
+We make five recommendations, ordered by priority. The first two can be adopted for the next cycle, the third and fourth protect the evidence, and the last sets the bar for any future model.
+
+First, the desk should rank counties by their last presidential result, anchored to its final statewide polling averages. On 2026 this gave a county error of \nAnchMAE{} points and 49 correct counties out of 50, and it passed every rule we set for our own model.
+
+Second, the desk should widen the printed interval for polling error. In 2026 the polls missed by \nPollMAE{} points on average, nearly all in the same direction, and the anchored interval covered \nAnchCov{} of counties instead of 0.80. The desk should add its own estimate of polling error, for example the average miss of recent cycles, before the interval is shown to editors.
+
+Third, the models should stay as a second opinion. The frozen model and the best version 2 model can be shown next to the rule, flagged only where they disagree with it, so that editors can see where a different pattern is possible without letting the model decide.
+
+Fourth, the evidence should be refreshed with better inputs. The 2026 test should be repeated on certified results, and the anchored rule should be tested with polling averages as of the decision date rather than the eve of the election, which requires archiving the averages on that date in 2028.
+
+Fifth, any future model must pass a blind test before it replaces the rule. It should beat the anchored rule, not the unanchored one, under the same three rules in the 2028 Senate elections or in 2030, and show a positive rank correlation between predicted and actual swings within states. Table~\ref{tab:recs} summarises the five recommendations.
+
+\begin{table}[H]
+\caption{Recommendations by priority, with timeline, success metric and main risk}\label{tab:recs}
+\footnotesize\setstretch{1.05}
+\begin{tabularx}{\linewidth}{@{}c P{3.2cm} P{2.4cm} Y P{2.9cm}@{}}
 \toprule
-\textbf{Consequential AI output} & \textbf{How we verified it}\\\midrule
-Raw data and joins & SHA-256 for every file (publisher hash for Heideman; poll file added); MEDSL cross-check; 100\% county match test\\
-Leakage rules & Automated test of feature timing; no target column is a feature; v2 target round-trips exactly to the share\\
-Model freezes & GitHub push log: v1 freeze \code{5bee92b} before the test script; v2 pre-registration \code{62e8c1e} before any fit, selection \code{e985473} before the 2026 script; a test checks v2 selection never reads 2026\\
-Reported numbers & Every number and table in this report is generated from \code{outputs/} by \code{report/make\_tables.py}; fresh-clone runs reproduce every CSV and JSON\\
-Independent AI checks (Dec 2) & A code audit (5 major findings, all fixed or tested; verdict unchanged), a content review (45+ numbers checked) and two grading passes by separate Claude agents\\
-Avoided cherry-picking (Dec 6) & Ridge (best 2026 score) and k-means (best anchored score) were not promoted because they were not selected by the rule\\
+\textbf{Priority} & \textbf{Recommendation} & \textbf{Timeline} & \textbf{Success metric} & \textbf{Main risk}\\\midrule
+1 & Rank counties with the last presidential result anchored to final state polls & From the 2028 cycle & Precision at 50 of at least 0.90 and county error under 6 points & A large polling miss moves every county in a state\\
+2 & Widen the interval for polling error & With recommendation 1 & Coverage of the 80 percent interval between 75 and 85 percent & Wider intervals feel less useful to editors\\
+3 & Keep the models as a flagged second opinion & From the 2028 cycle & Share of disagreements in which the model was right & Editors may give the model too much weight\\
+4 & Rescore on certified results and on polls as of the decision date & Certified results in early 2027, polls archived on the decision date in 2028 & The anchored rule still passes all three rules & Archived averages may be hard to obtain\\
+5 & Require a blind test before any model replaces the rule & November 2028 or 2030 & Beats the anchored rule under rules (a) to (c), positive rank correlation within states & One more cycle is still a small test\\
 \bottomrule
 \end{tabularx}
+\tabnotes{Priorities reflect what the desk can act on first. Metrics are proposed by the authors, and thresholds are set slightly below the 2026 performance so they remain achievable.}
+\end{table}
 
-\section{Individual contributions}
-\begin{itemize}
-\item \textbf{Ayper Seyyedbaily: back end (analysis and modeling), project lead.} Led modeling and statistical validation with Emile; defined the evaluation
-contract and rejection rules; chose 2026 as the sealed test; obtained the data; initiated version 2; directed and reviewed the AI-assisted pipeline; owns the repository and submission.
-\item \textbf{Emile Moyson: back end (analysis and modeling).} Worked with Ayper on the candidate models, feature groups and ablation design, and the
-interpretation of the 2022 backtest, the 2026 rejection and the v2 results.
-\item \textbf{Randall Brown: front end (visualization, writing, presentation).} Visualization approach (figures, county map, demo output), written narrative,
-and the design and flow of the final presentation and live demo.
-\end{itemize}
+The main risk across all five recommendations is that the next wave differs from 2026. Polls missed towards Republicans in 2026 and could miss the other way in 2028, and three midterms remain a small sample for any method. However, each recommendation is cheap, can be reversed, and keeps the burden of proof on the model, where it belongs.
 
-\section{Demonstration and reproduction}
-Repository \url{https://github.com/ayperr/red-or-blue}, release tag \textbf{v1.0-final} = commit \code{\nCommit}.
+The conclusions of this paper are limited by the data available at the time of writing. The 2026 results are unofficial, and the polling averages we tested date from after the decision moment. In addition, version 2 was designed after the 2026 diagnosis, so only the next midterm can provide a fully blind test of our recommendation.
+
+From the position of the desk, we would adopt the anchored rule and keep the models on the bench. The desk does not need a more complex model. It needs a good estimate of each state and an honest range around it. If by 2028 a model beats the anchored rule under these rules, it should take over. If not, the simple rule, which has now survived a test it was not designed for, should remain the default.
+
+% ------------------------------------------------------------------ appendices
+\appendix
+\section{AI Use and Verification}\label{app:ai}
+
+We used Claude \citep{anthropic2026claude} as a coding and writing assistant. It drafted the proposal, wrote most of the pipeline code, including version 2, ran it in a cloud workspace connected to our repository, and drafted the documentation, this report and the slides. The team set the problem, the stakeholder, the decision and the rejection rules, chose 2026 as the test, supplied the data and the census key, asked for version 2 with the full course material, approved changes of scope, chose to accept both rejections rather than tune on 2026, and owns every claim. The full record of prompts, failures and corrections is in \code{AI\_USE.md}, and Table~\ref{tab:ai} summarises how we verified the consequential outputs.
+
+\begin{table}[H]
+\caption{How we verified the consequential AI outputs}\label{tab:ai}
+\small\setstretch{1.05}
+\begin{tabularx}{\linewidth}{@{}P{3.6cm}Y@{}}
+\toprule
+\textbf{AI output} & \textbf{Verification}\\\midrule
+Raw data and joins & Checksums for every file, the cross check against MIT data and a test that every county matches.\\
+Leakage rules & An automated test of feature timing, no target column as a feature, and a test that the version 2 target maps back exactly to the share.\\
+Model freezes & The push log on GitHub: the version 1 freeze before the test script, and the version 2 rules and selection before 2026 was loaded, with a test that the selection never reads 2026.\\
+Reported numbers & Every number and generated table in this report is written from \code{outputs/} by \code{report/make\_tables.py}, and a run from a fresh clone reproduces every output file.\\
+Independent checks & A code audit, a content review and two grading passes by separate Claude agents. The audit's five major findings were fixed or tested, and the verdict did not change.\\
+Cherry picking avoided & Ridge (best 2026 score) and $k$-means (best anchored score) were not promoted, because the selection rule did not choose them.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Individual Contributions}\label{app:team}
+
+\textbf{Ayper Seyyedbaily} led the back end with Emile and the project as a whole. She led the modelling and statistical validation, defined the evaluation contract and the rejection rules, chose 2026 as the sealed test, obtained the data, initiated version 2, directed and reviewed the AI assisted pipeline, and owns the repository and the submission.
+
+\textbf{Emile Moyson} worked with Ayper on the back end: the candidate models, the feature groups and the ablation design, and the interpretation of the 2022 backtest, the 2026 rejection and the version 2 results.
+
+\textbf{Randall Brown} led the front end: the approach to visualisation (figures, county map and demo output), the written narrative, and the design and flow of the final presentation and live demonstration.
+
+\section{Demonstration and Reproduction}\label{app:demo}
+
+The repository is public at \url{https://github.com/ayperr/red-or-blue}, and the release tag \texttt{v1.0-final} points to commit \texttt{\nCommit}. All raw data are committed with checksums, so no key or internet connection is needed. The following commands reproduce every table, figure and prediction, run the 12 tests and start the demonstration.
+
+{\small\setstretch{1.0}
 \begin{verbatim}
 git clone https://github.com/ayperr/red-or-blue.git
 cd red-or-blue && git checkout v1.0-final
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt                     # exact versions: requirements-lock.txt
-python run_all.py                                   # steps 1-12, demo, tests (~18 min)
-export PYTHONPATH=src                               # PowerShell: $env:PYTHONPATH="src"
-python -m redorblue.predict --input data/demo/new_election_input_no_results.csv --states GA NC
+python -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python run_all.py                                  # about 16 to 18 minutes
+export PYTHONPATH=src                              # PowerShell: $env:PYTHONPATH="src"
+python -m redorblue.predict --input data/demo/new_election_input_no_results.csv \
+       --states GA NC
 python report/make_tables.py; cd report; latexmk -pdf main.tex
 \end{verbatim}
-The demo input is the 2026 county data with results removed (what the desk had on Oct 27). It prints the top of the watchlist with caution
-flags and writes a forecast CSV, a watchlist CSV and an interactive county map. \code{--state-estimates FILE} (columns \code{state\_po, dem\_share})
-anchors each state; \code{--method model} runs the frozen LightGBM. Expected headline outputs: \code{outputs/tables/test\_2026\_results.json}
-(v1: \nSelMAE{} vs \nBtwoMAE, REJECT), \code{outputs/models/v2\_selected.json} (v2 = B2) and \code{outputs/tables/v2\_test\_2026\_results.json}
-(anchored \nAnchMAE). Python 3.12+; tested on 3.13.
+}
+
+The demonstration input is the 2026 county data with the results removed, which is what the desk had on 27 October. The tool prints the top of the watchlist with caution flags and writes a forecast file, a watchlist file and an interactive county map. The option \code{--state-estimates} takes a file with columns \code{state\_po} and \code{dem\_share} and anchors each state, and \code{--method model} runs the frozen LightGBM. The headline outputs are \code{outputs/tables/test\_2026\_results.json} (version 1, \nSelMAE{} against \nBtwoMAE, rejected), \code{outputs/models/v2\_selected.json} (version 2 is B2) and \code{outputs/tables/v2\_test\_2026\_results.json} (anchored error \nAnchMAE). The code requires Python 3.12 or later and was tested on 3.13.
+
+\clearpage
+\bibliography{references}
 
 \end{document}

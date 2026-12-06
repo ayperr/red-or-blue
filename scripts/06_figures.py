@@ -91,10 +91,10 @@ ax.scatter([sb_sel[s] for s in states], y, s=46, color=BLUE, label="LightGBM (se
            zorder=3, edgecolor="white", linewidth=1.5)
 ax.axvline(0, color=INK2, lw=1)
 ax.set_yticks(y, states)
-ax.set_xlabel("Average error in county margin (pts); negative = Democrats under-forecast")
+ax.set_xlabel("Average error in county margin (points), negative = Democrats underestimated")
 ax.legend(loc="lower right", fontsize=8.5)
-title(ax, "Both systems under-forecast Democrats in 11 of 12 states; the model's misses varied more",
-      f"The state-level part accounts for {res['decomposition_selected']['mse_share_state']:.0%} "
+title(ax, "Both systems underestimated Democrats in 11 of 12 states, and the model's misses varied more",
+      f"The state level part accounts for {res['decomposition_selected']['mse_share_state']:.0%} "
       "of the selected model's squared error.")
 fig.tight_layout()
 fig.savefig(C.FIGURES / "f2_state_shock.png", bbox_inches="tight")
