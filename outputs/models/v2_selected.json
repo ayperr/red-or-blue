@@ -1,0 +1,110 @@
+{
+  "rule": "lowest mean leave-one-midterm-out MAE; must beat B2 by >= 5% and in >= 2 of 3 years, else B2",
+  "best_candidate": "V2-S",
+  "best_mae_mean": 9.31538310541464,
+  "B2_mae_mean": 9.596280408052863,
+  "gain_vs_B2": 0.02927147714467615,
+  "years_beating_B2": 2,
+  "selected": "B2",
+  "selected_features": [
+    "pres_prev_aligned",
+    "state_pres_prev_aligned",
+    "log_pres_votes",
+    "log_pop",
+    "median_age",
+    "log_income",
+    "pct_ba_plus",
+    "pct_nh_white",
+    "pct_nh_black",
+    "pct_hispanic",
+    "pct_owner_occ",
+    "pct_poverty",
+    "pct_foreign_born",
+    "seat_prev_aligned"
+  ],
+  "ablation_mae_mean": {},
+  "fold_params": {
+    "B2": {
+      "2014": {},
+      "2018": {},
+      "2022": {}
+    },
+    "V2-R": {
+      "2014": {
+        "alpha": 100
+      },
+      "2018": {
+        "alpha": 1000.0
+      },
+      "2022": {
+        "alpha": 1000.0
+      }
+    },
+    "V2-K": {
+      "2014": {
+        "k": 4,
+        "lambda": 1000,
+        "silhouette": 0.30347042438426425,
+        "stability_ari": 0.9731434343774339
+      },
+      "2018": {
+        "k": 4,
+        "lambda": 0,
+        "silhouette": 0.2900590765425156,
+        "stability_ari": 0.9462008862410162
+      },
+      "2022": {
+        "k": 4,
+        "lambda": 0,
+        "silhouette": 0.29691121607238363,
+        "stability_ari": 0.9498478253128088
+      }
+    },
+    "V2-S": {
+      "2014": {
+        "C_": 0.01,
+        "eps": 0.03
+      },
+      "2018": {
+        "C_": 0.01,
+        "eps": 0.03
+      },
+      "2022": {
+        "C_": 0.01,
+        "eps": 0.03
+      }
+    },
+    "V2-G": {
+      "2014": {
+        "n": 300,
+        "leaves": 3,
+        "mcs": 400
+      },
+      "2018": {
+        "n": 300,
+        "leaves": 7,
+        "mcs": 400
+      },
+      "2022": {
+        "n": 150,
+        "leaves": 3,
+        "mcs": 100
+      }
+    },
+    "V2-N": {
+      "2014": {
+        "alpha": 1.0,
+        "width": 8
+      },
+      "2018": {
+        "alpha": 1.0,
+        "width": 32
+      },
+      "2022": {
+        "alpha": 1.0,
+        "width": 32
+      }
+    }
+  },
+  "2026_loaded": false
+}
