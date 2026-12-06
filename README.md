@@ -12,15 +12,20 @@ and ranks counties into the watchlist.
 **Result in one line.** The LightGBM model we selected on the 2022 backtest (error 5.03 vs 7.04 for the
 swing baseline there, 29% lower) was **rejected by our pre-registered rules on the sealed 2026 test**:
 county-margin error 11.7 pts vs 10.6 for the uniform midterm-swing rule (B2), precision@50 0.84 vs 0.96.
-The state-level part of the error (the size of the wave in each state) accounts for 76% of its squared
-error. **Recommendation:** the desk should shift each county's last presidential result so that every state
-matches its own statewide polling estimate (`--state-estimates`; once anchored, the swing rule and persistence
-give identical forecasts, so the poll does all the work at state level); the county model stays advisory
-until it beats B2 in a second cycle. Full write-up: `RedOrBlue_Capstone_Final_Package.pdf` (submitted on Blackboard).
+The state-level part of the error (the size of the wave in each state) accounts for 76% of its squared error.
+A disclosed **version 2** (Dec 6) applied the rest of the course (SVM, k-means, neural networks) on a new
+president's-party representation, with selection pre-registered and pushed before 2026 was loaded: no candidate
+beat B2 by the 5% bar (best: SVR, 2.9%), so v2 = B2.
+
+**Recommendation, now tested on real data.** Shift each county's last presidential result so that every state
+matches its **final pre-election polling average** (`--state-estimates`). On 2026 with real poll averages this
+cuts county error from 10.6 to **5.2 pts** (gain 51%, state-clustered 95% CI 43-58%) and raises precision@50 from
+0.96 to **0.98**, passing all three rejection rules; every county model anchored the same way does no better.
+Full write-up: `RedOrBlue_Capstone_Final_Package.pdf` (LaTeX source in `report/`).
 
 ---
 
-## Quick start (fresh clone, about 10 minutes)
+## Quick start (fresh clone, about 18 minutes)
 
 ```bash
 git clone https://github.com/ayperr/red-or-blue.git
@@ -29,10 +34,10 @@ git checkout v1.0-final            # the immutable release named in the submissi
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python run_all.py                  # steps 1-9, the demo and the tests
+python run_all.py                  # steps 1-12, the demo and the tests
 ```
 
-`run_all.py` (steps 1-9) regenerates every table in `outputs/tables/`, every figure in `outputs/figures/`, the
+`run_all.py` (steps 1-12) regenerates every table in `outputs/tables/`, every figure in `outputs/figures/`, the
 predictions in `outputs/predictions/` and the demo files in `outputs/demo/`, then runs `pytest`.
 The headline numbers to check are in `outputs/tables/test_2026_results.json`. No API key and no
 internet connection are needed: all raw data are in the repository and verified by SHA-256.
@@ -91,6 +96,9 @@ in the last presidential election), and the model features `log_pres_votes`, `st
 | 7 | `scripts/07_audit_corrected_rerun.py` | Repeats selection + 2026 test on data corrected after the independent audit | `audit_corrected_rerun.json` |
 | 8 | `scripts/08_grid_sensitivity.py` | Repeats the 2022 selection with hyper-parameter grids extended past their edges | `grid_sensitivity_2022.json` |
 | 9 | `scripts/09_selection_stability.py` | Leave-one-midterm-out selection and a bootstrap CI for the 2022 selection gain | `selection_stability.json` |
+| 10 | `scripts/10_v2_selection.py` | Version 2: six candidates, leave-one-midterm-out selection (2026 never loaded) | `v2_selection_lomo.csv`, `outputs/models/v2_selected.json` |
+| 11 | `scripts/11_v2_test_2026.py` | Version 2 scored once on 2026; every system anchored to real final poll averages | `v2_test_2026_*`, `v2_poll_error_by_state.csv` |
+| 12 | `scripts/12_v2_figures.py` | Version 2 figures | `f7_v2_selection.png`, `f8_real_poll_anchor.png` |
 
 Code lives in `src/redorblue/` (`config.py` holds every contract parameter; `ingest.py`,
 `features.py`, `models.py`, `metrics.py`, `evaluate.py`, `predict.py`). Tests: `tests/test_pipeline.py`
@@ -128,6 +136,44 @@ flagged that two training targets are December runoffs (GA 2022, LA 2014) and tw
 (ME 2018, FL 2010). Repeating the whole procedure on corrected data (`scripts/07_audit_corrected_rerun.py`)
 selects the same model and rejects it again: 2026 MAE 11.75 vs 10.32 for B2 (gain −13.8%), precision@50 0.80 vs 0.96.
 
+## Version 2 (Dec 6, disclosed second iteration)
+
+Pre-registration: `docs/PREREGISTRATION_v2.md` (commit `62e8c1e`, pushed before any v2 model was fitted).
+v1's diagnosis showed the models see a Republican president in only one training year, so they cannot learn the
+swing against the president's party. v2 describes every county from the president's party's point of view and
+adds the previous race for the same Senate seat. Six candidates, selected by leave-one-midterm-out (2014, 2018, 2022;
+selection committed in `e985473` before 2026 was loaded):
+
+| Candidate (course week) | Mean held-out MAE | vs B2 | Years better than B2 | 2026 MAE (exploratory) | 2026 P@50 |
+|---|---|---|---|---|---|
+| B2 swing rule | 9.60 | – | – | 10.60 | 0.96 |
+| SVR, RBF kernel (8-9) | **9.32** | +2.9% | 2 of 3 | 11.52 | 0.88 |
+| Neural network, MLP (12) | 9.84 | −2.6% | 1 | 11.92 | 0.48 |
+| Ridge (4-5) | 9.94 | −3.5% | 1 | 8.93 | 0.94 |
+| k-means county types (9-11) | 10.15 | −5.7% | 0 | 10.64 | 0.96 |
+| LightGBM (6-7) | 10.28 | −7.1% | 1 | 13.81 | 0.82 |
+
+The best candidate missed the 5% bar, so **v2 = B2** and no model is promoted. The 2026 column is reported for
+transparency and was not used for any choice. Ridge happened to score best on 2026, but it ranked fourth in selection,
+so promoting it now would be tuning on the test.
+
+**Real-poll anchored test.** Each system was anchored to PollCheck's final pre-election averages (eve of the election,
+six days after our decision moment; Virginia is a site estimate) and scored with the v1 rules against unanchored B2:
+
+| System, anchored to real polls | 2026 MAE | Gain vs B2 (95% CI) | P@50 | 80% coverage | Passes rules |
+|---|---|---|---|---|---|
+| **B2 = B1 (recommended)** | **5.23** | **+51% (43% to 58%)** | **0.98** | 0.70 | **yes** |
+| k-means county types (not selected) | 5.19 | +51% | 0.98 | 0.75 | yes |
+| LightGBM v2 (not selected) | 5.13 | +52% | 0.80 | 0.73 | no (P@50) |
+| SVR (best v2 candidate) | 5.93 | +44% | 0.58 | 0.67 | no |
+| Ridge v2 (not selected) | 5.68 | +46% | 0.72 | 0.67 | no |
+| MLP v2 (not selected) | 6.68 | +37% | 0.36 | 0.60 | no |
+| v1 LightGBM (frozen) | 5.92 | +44% | 0.64 | 0.65 | no |
+
+With only the 11 states that have a real poll average, B2 anchored scores 5.14 (gain 52%). The polls themselves
+under-stated the Democratic margin by 4.8 pts on average (mean absolute error 5.5), which is why the anchored 80%
+intervals, which assume the statewide estimate is right, covered 70% instead of 80%.
+
 ## Repository map
 
 ```
@@ -136,7 +182,8 @@ data/checksums.json   SHA-256, URL, source and licence for every raw file
 data/DATA.md     provenance, permissions and use restrictions
 data/demo/       demo input without results
 src/redorblue/   package
-scripts/         pipeline steps 00-09
+scripts/         pipeline steps 00-12
+report/          LaTeX source of the evidence package (build: latexmk -pdf report/main.tex)
 outputs/         tables, figures, predictions, frozen model, demo outputs
 docs/DECISIONS.md   decision and deviation log, experiment record
 MODEL_CARD.md    intended use, non-use, limitations
@@ -146,4 +193,4 @@ CONTRIBUTIONS.md individual contribution statements
 
 ## Licences and citation
 Code: MIT. Data keep their own terms (see `data/DATA.md`): Heideman (2026) county results CC BY 4.0,
-doi:10.5281/zenodo.22976553; Pushbuild 2026 results CC0; MEDSL CC0; ACS public domain.
+doi:10.5281/zenodo.22976553; Pushbuild 2026 results CC0; MEDSL CC0; ACS public domain; PollCheck polling averages cited with attribution.

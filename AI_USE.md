@@ -1,7 +1,7 @@
 # AI-use record
 
 **Tool:** Claude (Anthropic), Opus 5.5, used through the Claude app with a cloud workspace connected to this
-repository, Nov 11 and Dec 2, 2026. **Operator:** Ayper Seyyedbaily, with Emile Moyson and Randall Brown
+repository, Nov 11, Dec 2 and Dec 6, 2026. **Operator:** Ayper Seyyedbaily, with Emile Moyson and Randall Brown
 reviewing outputs.
 **Scope of use (material):** the AI drafted the proposal text, wrote most of the code in this repository
 (ingestion, features, models, evaluation, figures, demo, tests), ran the pipeline in its workspace, and
@@ -23,6 +23,8 @@ Prompts are quoted as typed (typos kept), with the AI output that was used.
 | 7 | Dec 2 | "Randall has done the front end of the project, thinking about how to visualize, write and present it. Emile and I have done the back end together: the analysis, which models, etc." | Contribution statements | Yes, pending member confirmation |
 | 8 | Dec 2 | "now make everything … make sure we get full points from the rubric and everything is done. also make the presentation for after" | Experiments, 2026 test, robustness, figures, demo, tests, docs, PDF, slides | Yes, after verification below |
 | 9 | Dec 2 | "run an independent code checker and then an independent reviewer and then the independent grader" | Three separate Claude agents, each told to work only from the repository, PDF and slides, not to edit files, and to verify every finding by running code; their findings and our responses are in `docs/DECISIONS.md` and below | Yes |
+| 10 | Dec 3 | "remind me sunday to send you all slides of the course so we can change the project a bit and maybe find a strong enough model to not reject and also to try to reduce the limitations list. also to make everything in latex" | Reminder; plan for a disclosed version 2 | Yes |
+| 11 | Dec 6 | The Week 1-12 lecture slides and exercises 1-4 with "now you can rebuild everything. lets see if w eget a better result with all the theory." | `docs/PREREGISTRATION_v2.md` (pushed before fitting), v2 candidates (`src/redorblue/v2.py`), steps 10-12, the real-poll anchored test, the LaTeX package (`report/`) | Yes; selection rule applied as written, v2 = B2 |
 
 ## Verification performed
 | Claim or component | How it was verified | Result |
@@ -39,6 +41,9 @@ Prompts are quoted as typed (typos kept), with the AI output that was used.
 | Figures | Each figure rendered and inspected; labels checked against tables | Two overlap fixes |
 | Independent AI code audit | A separate Claude agent with no access to our reasoning re-read all code, re-ran the pipeline in a copy and recomputed key numbers (findings in `docs/DECISIONS.md`) | No leakage; all outputs reproduced; 5 major findings fixed or tested (verdict unchanged) |
 | Independent AI content review | Another separate Claude agent checked 45+ numbers in the PDF and slides against `outputs/`, cross-document consistency and requirement coverage | 6 high, 15 medium findings; fixes in items 12-16 below |
+| v2 not tuned on 2026 | Pre-registration pushed (`62e8c1e`) before any v2 fit; selection result pushed (`e985473`) before the 2026 script; `test_v2_selection_never_loaded_2026` checks the selection reads only the 2010-2022 panel and applies the rule | Pass; best candidate missed the bar, v2 = B2 |
+| v2 representation | `test_v2_representation_round_trip`: the president-aligned target maps back to the exact share | Pass |
+| Poll file | Transcribed by hand from the PollCheck page; SHA-256 in `data/checksums.json`; state statewide shares recomputed from county results for the poll-error table | Pass; Virginia flagged as a site estimate |
 | Library methods | LightGBM, scikit-learn, pyGAM parameters checked against their documentation (L1 objective, GroupKFold, LinearGAM terms) | Pass |
 
 ## Failures and corrections
@@ -76,12 +81,19 @@ Prompts are quoted as typed (typos kept), with the AI output that was used.
    all commits were made directly to `main` on Dec 2 by the AI-assisted workflow. Review happened after the
    fact (the three independent AI checks and the member sign-off below), not through pull requests.
 
+18. **Temptation to cherry-pick (avoided).** In the exploratory 2026 scores, ridge (ranked fourth in selection) had the
+   lowest 2026 error (8.93 vs 10.60) and k-means county types were marginally best when anchored (5.19 vs 5.23).
+   Promoting either after seeing 2026 would be tuning on the test; both are reported as exploratory only.
+19. **Anchored intervals too narrow.** The real-poll test showed the anchored 80% interval covered 70%, because it
+   ignores polling error (the 2026 polls under-stated Democrats by 4.8 pts). Disclosed; not recalibrated on 2026.
+
 ## Consequential human decisions
 * Topic, stakeholder (election desk), decision (50-county watchlist, 7 days out) and the rejection rules
   (team, Nov 11).
 * Making the 2026 midterms the primary test (Ayper).
 * Choosing data sources and approving the scope changes (team, Dec 2).
 * Accepting the rejection rather than tuning on 2026 results, and recommending B2 to the stakeholder (team).
+* Running a disclosed version 2 with the full course toolkit, and keeping v1 as the primary pre-registered result (team, Dec 6).
 * What to claim in the report and presentation (team).
 
 ## Team verification sign-off (each member completes before submission)

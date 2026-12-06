@@ -7,3 +7,12 @@ venv/
 .DS_Store
 # Census API key must never be committed
 *.key
+
+# LaTeX build outputs (report/generated is rebuilt from outputs/ by report/make_tables.py)
+report/generated/
+report/*.aux
+report/*.log
+report/*.fls
+report/*.fdb_latexmk
+report/*.out
+report/main.pdf

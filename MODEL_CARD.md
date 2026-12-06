@@ -6,9 +6,10 @@
   chosen 7 days before a midterm Election Day.
 * **Output:** per county, forecast Democratic two-party share in the Senate race, 80% interval,
   probability of a flip or top-10% swing, watchlist rank and caution flags.
-* **Recommended configuration (after the 2026 test):** each county's last presidential result shifted so every
-  state matches the desk's statewide polling estimate (`--state-estimates`; anchored, B2 and persistence are
-  identical). Supported only by a post-hoc simulation so far. The LightGBM forecast is advisory only.
+* **Recommended configuration:** each county's last presidential result shifted so every state matches the desk's
+  final statewide polling average (`--state-estimates`; anchored, B2 and persistence are identical). Tested on 2026
+  with real final poll averages: county MAE 5.23 vs 10.60 unanchored (gain 51%, CI 43-58%), precision@50 0.98 vs 0.96;
+  passes all three rejection rules. The LightGBM (v1) and the v2 course models are advisory only.
 
 ## Not for
 * Predicting or profiling individual voters; targeting persuasion, turnout or suppression at any
@@ -36,6 +37,11 @@ Rejected on 2026 by all three pre-registered rules. Repeating selection and test
 (+6%, still below the 10% bar), to seeds, training windows, vote weighting, excluding special elections,
 small counties and counties still counting.
 
+## Version 2 (disclosed second iteration, Dec 6)
+Six candidates on a president's-party representation (ridge, k-means county types, SVR, LightGBM, MLP, and B2),
+selected by leave-one-midterm-out with 2026 never loaded: best SVR, 2.9% better than B2, below the 5% bar, so v2 = B2.
+v2 was designed after seeing v1's 2026 failure, so its 2026 numbers are not a blind test.
+
 ## Known failure modes
 1. **Wave size.** The 2026 average county swing (+15.7 margin points toward Democrats) exceeded every
    training-year average (largest: +12.1 in 2018). The state-level part accounts for 76% of the selected
@@ -53,14 +59,15 @@ small counties and counties still counting.
 4. **Interval calibration varies by year.** 80% intervals covered 97-100% in 2022 (too wide) and 74% in 2026.
 
 ## Limitations
-**Anchored mode:** when forecasts are anchored to a statewide estimate, the 80% interval and event probability use
-within-state leave-one-year-out errors (statewide level removed), so they assume the estimate is right; polling error
-is not included and must be judged by the desk.
+**Anchored mode:** the 80% interval and event probability use within-state leave-one-year-out errors (statewide level
+removed), so they assume the statewide estimate is right. With real 2026 polls, which under-stated Democrats by 4.8 pts
+on average, the interval covered 70% of counties instead of 80%; the desk should widen it by its own view of polling error.
 
 **Coverage equity:** ranking by flip probability steers reporters away from safe, small and
 minority-majority counties; desks should reserve coverage for them on other grounds.
 
 Twelve 2026 test states (those with machine-readable county feeds); unofficial counts; four training
-midterms; nominal income; no polling, candidate or campaign-finance inputs; Alaska and Hawaii excluded;
+midterms; no candidate or campaign-finance inputs; polls tested in one cycle only and from the eve of the election
+(six days after the decision moment); Alaska and Hawaii excluded;
 the 2026 statewide outcomes were public before the model was frozen (the team saw headlines), although no
 2026 county result was used in any choice (see `docs/DECISIONS.md`).

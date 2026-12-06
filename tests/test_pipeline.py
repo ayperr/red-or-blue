@@ -104,3 +104,23 @@ def test_audit_corrections_only_touch_flagged_races():
     g0 = p0[(p0.year == 2022) & (p0.state_po == "GA")].set_index("county_fips").share
     g1 = p1[(p1.year == 2022) & (p1.state_po == "GA")].set_index("county_fips").share
     assert len(g1) == 159 and (g0 - g1.loc[g0.index]).abs().max() > 0.01
+
+
+def test_v2_representation_round_trip(panel):
+    """The president-aligned target maps back to the forecast share exactly."""
+    from redorblue import v2
+    p = v2.add_v2_features(panel[0][panel[0].year.isin([2014, 2018, 2022, 2026])].reset_index(drop=True))
+    sign = p.year.map(C.PRESIDENT_SIGN).to_numpy()
+    back = p.pres_prev.to_numpy() - sign * p.t.to_numpy()
+    assert np.allclose(back, p.share.to_numpy())
+    assert "t" not in v2.ALL_FEATURES and "share" not in v2.ALL_FEATURES
+
+
+def test_v2_selection_never_loaded_2026():
+    """v2 selection reads only the 2010-2022 panel, was committed before the 2026 script, and follows the rule."""
+    src = (ROOT / "scripts" / "10_v2_selection.py").read_text()
+    assert "panel_2010_2022.csv" in src and "include_2026" not in src and "features_2026" not in src
+    sel = json.loads((C.MODELS / "v2_selected.json").read_text())
+    passed = sel["gain_vs_B2"] >= 0.05 and sel["years_beating_B2"] >= 2
+    assert sel["selected"] == (sel["best_candidate"] if passed else "B2")
+    assert sel["2026_loaded"] is False

@@ -10,6 +10,7 @@ Every raw file is listed with its URL, licence and SHA-256 in `data/checksums.js
 | 2026 test targets | `raw/pushbuild/{ar,co,fl,ga,ia,id,la,mn,nc,oh,sc,tx,va}.csv` | Pushbuild, *US 2026 general election results by state and county*, GitHub, commit `6bc40209` | Snapshot as of 2026-11-06 11:32 PM ET (unofficial) | CC0 1.0. Figures come from each state's official results feed (source URL in every row) | Unofficial: some counties were still counting (flagged; tested in robustness). ID loaded but excluded (no Democratic nominee) |
 | Independent cross-check | `raw/medsl/senate_2022.csv`, `raw/medsl/countypres_2000-2024.csv` | MIT Election Data + Science Lab, Harvard Dataverse | downloaded 2026-12-02 | CC0 1.0 | Used only to verify Heideman; not a model input |
 | Demographic features | `raw/acs/acs_features.csv`, `raw/acs/MANIFEST.json` | U.S. Census Bureau, ACS 5-year estimates via `api.census.gov` (`scripts/00_pull_acs.py`) | ACS 2009, 2012, 2016, 2020, 2024; retrieved 2026-12-02 | U.S. government work, public domain; Census API terms (free key, never committed) | Raw per-year file hashes and API URLs (without key) in `MANIFEST.json` |
+| Final pre-election Senate polling averages (v2 anchored test only) | `raw/polls/pollcheck_final_2026_senate.csv` (+ `SOURCE.md`) | PollCheck, *2026 Midterm Results: Final Polling Averages vs Results*, https://www.pollcheck.com/midterms-2026/results | page as of 2026-11-28; transcribed by hand 2026-12-05/06 | Factual figures, cited with attribution, academic evaluation only | Eve-of-election averages (about Nov 2), six days after the Oct 27 decision moment. Virginia is a site estimate, not a poll average (flagged, reported separately). Not a model input: used only to anchor statewide levels in step 11 |
 | Map shapes | `raw/geo/geojson-counties-fips.json` | plotly/datasets (Census cartographic boundaries) | master, 2026-12-02 | MIT; boundaries public domain | Demo map and report map only |
 
 ## Feature timing (leakage control)
@@ -46,5 +47,6 @@ leak flag and is used only in a sensitivity check. The target (the E Senate resu
 * County aggregates only; the system must not be used to profile, target or persuade individual voters or
   demographic groups, or to support turnout suppression.
 * Not a statement about who should win; no endorsement.
+* The polling file is a hand transcription of a web page; anyone re-using it should re-check it against the source.
 * Unofficial 2026 counts can change; certified results should replace them for any public claim.
 * Attribution required for Heideman (CC BY 4.0).
