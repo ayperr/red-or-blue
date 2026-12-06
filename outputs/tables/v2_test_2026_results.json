@@ -1,0 +1,358 @@
+{
+  "selected_v2": "B2",
+  "v2_verdict": "v2 = B2: nothing to compare; the model-based approach is not adopted",
+  "exploratory_candidates_2026": [
+    {
+      "system": "B2",
+      "margin_mae_pp": 10.596291666516372,
+      "bias_margin_pp": -10.134789056257794,
+      "precision_at_50": 0.96,
+      "watchlist_hits": 48,
+      "coverage_80": 0.7661812297734628,
+      "interval_halfwidth_margin_pp": 14.295413038290949
+    },
+    {
+      "system": "V2-R",
+      "margin_mae_pp": 8.927650314771487,
+      "bias_margin_pp": -7.483980397238735,
+      "precision_at_50": 0.94,
+      "watchlist_hits": 47,
+      "coverage_80": 0.8519417475728155,
+      "interval_halfwidth_margin_pp": 15.281154977670742
+    },
+    {
+      "system": "V2-K",
+      "margin_mae_pp": 10.636767434634855,
+      "bias_margin_pp": -10.158763386428197,
+      "precision_at_50": 0.96,
+      "watchlist_hits": 48,
+      "coverage_80": 0.7953074433656958,
+      "interval_halfwidth_margin_pp": 15.111786589507126
+    },
+    {
+      "system": "V2-S",
+      "margin_mae_pp": 11.516661728782994,
+      "bias_margin_pp": -10.466975697539361,
+      "precision_at_50": 0.88,
+      "watchlist_hits": 44,
+      "coverage_80": 0.6763754045307443,
+      "interval_halfwidth_margin_pp": 13.868263370941069
+    },
+    {
+      "system": "V2-G",
+      "margin_mae_pp": 13.80841668183504,
+      "bias_margin_pp": -12.483034972006347,
+      "precision_at_50": 0.82,
+      "watchlist_hits": 41,
+      "coverage_80": 0.6286407766990292,
+      "interval_halfwidth_margin_pp": 15.706693887409951
+    },
+    {
+      "system": "V2-N",
+      "margin_mae_pp": 11.922566801445887,
+      "bias_margin_pp": -10.88654729325439,
+      "precision_at_50": 0.48,
+      "watchlist_hits": 24,
+      "coverage_80": 0.669093851132686,
+      "interval_halfwidth_margin_pp": 14.898760368401687
+    }
+  ],
+  "anchored_real_polls_2026": [
+    {
+      "system": "B2 anchored to polls (= B1 anchored)",
+      "states": "all 12 states (VA = estimate)",
+      "n": 1236,
+      "margin_mae_pp": 5.230319431209072,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.5064009565028718,
+      "rel_gain_ci": [
+        0.428230688174451,
+        0.57961466889346
+      ],
+      "mae_diff_ci": [
+        3.642027261524179,
+        6.674113262813286
+      ],
+      "precision_at_50": 0.98,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.6966019417475728,
+      "interval_halfwidth_margin_pp": 6.359601161784576,
+      "passes_v1_rules": true
+    },
+    {
+      "system": "B2 anchored to polls (= B1 anchored)",
+      "states": "11 states with a real poll average",
+      "n": 1103,
+      "margin_mae_pp": 5.141743034192296,
+      "B2_unanchored_mae_pp": 10.683386054890866,
+      "rel_gain_vs_B2": 0.5187159756490873,
+      "rel_gain_ci": [
+        0.4258370194566976,
+        0.5980423774121967
+      ],
+      "mae_diff_ci": [
+        3.5566303679979616,
+        6.97917018811745
+      ],
+      "precision_at_50": 0.98,
+      "B2_unanchored_precision_at_50": 0.92,
+      "coverage_80_within_state_interval": 0.7026291931097008,
+      "interval_halfwidth_margin_pp": 6.359601161784576,
+      "passes_v1_rules": true
+    },
+    {
+      "system": "V2-R anchored to polls",
+      "states": "all 12 states (VA = estimate)",
+      "n": 1236,
+      "margin_mae_pp": 5.676248951566983,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.46431741120305525,
+      "rel_gain_ci": [
+        0.35606950000777304,
+        0.5813937914504275
+      ],
+      "mae_diff_ci": [
+        3.189748213172583,
+        6.370997993489044
+      ],
+      "precision_at_50": 0.72,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.6731391585760518,
+      "interval_halfwidth_margin_pp": 6.5738735953754635,
+      "passes_v1_rules": false
+    },
+    {
+      "system": "V2-R anchored to polls",
+      "states": "11 states with a real poll average",
+      "n": 1103,
+      "margin_mae_pp": 5.829410889062917,
+      "B2_unanchored_mae_pp": 10.683386054890866,
+      "rel_gain_vs_B2": 0.45434800735351066,
+      "rel_gain_ci": [
+        0.32854205457262325,
+        0.5823958449759191
+      ],
+      "mae_diff_ci": [
+        2.8209099781363296,
+        6.588799085129909
+      ],
+      "precision_at_50": 0.64,
+      "B2_unanchored_precision_at_50": 0.92,
+      "coverage_80_within_state_interval": 0.6609247506799637,
+      "interval_halfwidth_margin_pp": 6.5738735953754635,
+      "passes_v1_rules": false
+    },
+    {
+      "system": "V2-K anchored to polls",
+      "states": "all 12 states (VA = estimate)",
+      "n": 1236,
+      "margin_mae_pp": 5.188695772022651,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.5103290910329875,
+      "rel_gain_ci": [
+        0.43255982949257465,
+        0.5847139568722495
+      ],
+      "mae_diff_ci": [
+        3.7080328254815145,
+        6.701309789816931
+      ],
+      "precision_at_50": 0.98,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.7548543689320388,
+      "interval_halfwidth_margin_pp": 7.080639600483152,
+      "passes_v1_rules": true
+    },
+    {
+      "system": "V2-K anchored to polls",
+      "states": "11 states with a real poll average",
+      "n": 1103,
+      "margin_mae_pp": 5.105259100435029,
+      "B2_unanchored_mae_pp": 10.683386054890866,
+      "rel_gain_vs_B2": 0.5221309915971972,
+      "rel_gain_ci": [
+        0.43163901628096896,
+        0.6033145169670258
+      ],
+      "mae_diff_ci": [
+        3.6086587258050256,
+        7.0002668885427335
+      ],
+      "precision_at_50": 0.98,
+      "B2_unanchored_precision_at_50": 0.92,
+      "coverage_80_within_state_interval": 0.7624660018132366,
+      "interval_halfwidth_margin_pp": 7.080639600483152,
+      "passes_v1_rules": true
+    },
+    {
+      "system": "V2-S anchored to polls",
+      "states": "all 12 states (VA = estimate)",
+      "n": 1236,
+      "margin_mae_pp": 5.92812997554883,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.44054673445037795,
+      "rel_gain_ci": [
+        0.3400663364335414,
+        0.5113595290930714
+      ],
+      "mae_diff_ci": [
+        2.8778300059015134,
+        5.945484422728986
+      ],
+      "precision_at_50": 0.58,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.6682847896440129,
+      "interval_halfwidth_margin_pp": 6.734913978147255,
+      "passes_v1_rules": false
+    },
+    {
+      "system": "V2-S anchored to polls",
+      "states": "11 states with a real poll average",
+      "n": 1103,
+      "margin_mae_pp": 6.0068003316312,
+      "B2_unanchored_mae_pp": 10.683386054890866,
+      "rel_gain_vs_B2": 0.4377437732972984,
+      "rel_gain_ci": [
+        0.3181618357513817,
+        0.5189843286307437
+      ],
+      "mae_diff_ci": [
+        2.6074439974245642,
+        6.178789014002744
+      ],
+      "precision_at_50": 0.58,
+      "B2_unanchored_precision_at_50": 0.92,
+      "coverage_80_within_state_interval": 0.6627379873073436,
+      "interval_halfwidth_margin_pp": 6.734913978147255,
+      "passes_v1_rules": false
+    },
+    {
+      "system": "V2-G anchored to polls",
+      "states": "all 12 states (VA = estimate)",
+      "n": 1236,
+      "margin_mae_pp": 5.1271114683000985,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.5161409642487047,
+      "rel_gain_ci": [
+        0.415497186459973,
+        0.591592421813312
+      ],
+      "mae_diff_ci": [
+        3.5163621428957494,
+        6.822319863019108
+      ],
+      "precision_at_50": 0.8,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.7297734627831716,
+      "interval_halfwidth_margin_pp": 6.591979168166702,
+      "passes_v1_rules": false
+    },
+    {
+      "system": "V2-G anchored to polls",
+      "states": "11 states with a real poll average",
+      "n": 1103,
+      "margin_mae_pp": 5.135075750091506,
+      "B2_unanchored_mae_pp": 10.683386054890866,
+      "rel_gain_vs_B2": 0.5193400553244387,
+      "rel_gain_ci": [
+        0.3979200747374257,
+        0.6064444656843151
+      ],
+      "mae_diff_ci": [
+        3.269656104141999,
+        7.108334258336048
+      ],
+      "precision_at_50": 0.78,
+      "B2_unanchored_precision_at_50": 0.92,
+      "coverage_80_within_state_interval": 0.7334542157751587,
+      "interval_halfwidth_margin_pp": 6.591979168166702,
+      "passes_v1_rules": false
+    },
+    {
+      "system": "V2-N anchored to polls",
+      "states": "all 12 states (VA = estimate)",
+      "n": 1236,
+      "margin_mae_pp": 6.683712546019732,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.36924041387612505,
+      "rel_gain_ci": [
+        0.22948609951416668,
+        0.47135144531013573
+      ],
+      "mae_diff_ci": [
+        1.9686692463160138,
+        5.439916894286102
+      ],
+      "precision_at_50": 0.36,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.6003236245954693,
+      "interval_halfwidth_margin_pp": 7.007577086311198,
+      "passes_v1_rules": false
+    },
+    {
+      "system": "V2-N anchored to polls",
+      "states": "11 states with a real poll average",
+      "n": 1103,
+      "margin_mae_pp": 6.900336322357282,
+      "B2_unanchored_mae_pp": 10.683386054890866,
+      "rel_gain_vs_B2": 0.3541058717803893,
+      "rel_gain_ci": [
+        0.1888777223767905,
+        0.4592715681243549
+      ],
+      "mae_diff_ci": [
+        1.5439303085972433,
+        5.524782430462677
+      ],
+      "precision_at_50": 0.34,
+      "B2_unanchored_precision_at_50": 0.92,
+      "coverage_80_within_state_interval": 0.5820489573889392,
+      "interval_halfwidth_margin_pp": 7.007577086311198,
+      "passes_v1_rules": false
+    },
+    {
+      "system": "v1 LightGBM anchored to polls",
+      "states": "all 12 states (VA = estimate)",
+      "n": 1236,
+      "margin_mae_pp": 5.917547665144124,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.4415454150018152,
+      "rel_gain_ci": [
+        0.351572677861238,
+        0.5294009266250864
+      ],
+      "mae_diff_ci": [
+        3.0800546683143644,
+        5.950809267018828
+      ],
+      "precision_at_50": 0.64,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.6456310679611651,
+      "interval_halfwidth_margin_pp": 6.359601161784576,
+      "passes_v1_rules": false
+    },
+    {
+      "system": "v1 LightGBM anchored to polls",
+      "states": "11 states with a real poll average",
+      "n": 1103,
+      "margin_mae_pp": 5.975104210892844,
+      "B2_unanchored_mae_pp": 10.683386054890866,
+      "rel_gain_vs_B2": 0.44071063423216517,
+      "rel_gain_ci": [
+        0.33531770561006297,
+        0.5371086119635815
+      ],
+      "mae_diff_ci": [
+        2.8096016555877172,
+        6.1705171127928296
+      ],
+      "precision_at_50": 0.64,
+      "B2_unanchored_precision_at_50": 0.92,
+      "coverage_80_within_state_interval": 0.6436990027198549,
+      "interval_halfwidth_margin_pp": 6.359601161784576,
+      "passes_v1_rules": false
+    }
+  ],
+  "mean_poll_error_pts": -4.845799262766959,
+  "mean_abs_poll_error_pts": 5.465459942023082
+}
