@@ -18,3 +18,4 @@ report/*.out
 report/main.pdf
 report/*.bbl
 report/*.blg
+report/references.bib

@@ -23,12 +23,8 @@
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
-% apacite on Overleaf and most TeX installations, natbib with plainnat where apacite is missing
-\IfFileExists{apacite.sty}{%
-  \usepackage[natbibapa]{apacite}\bibliographystyle{apacite}%
-}{%
-  \usepackage{natbib}\bibliographystyle{plainnat}%
-}
+\usepackage{apacite}
+\usepackage{natbib}
 
 \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
 \definecolor{hl}{HTML}{EAF2FC}
@@ -349,6 +345,188 @@ The conclusions of this paper are limited by the data available at the time of w
 
 From the position of the desk, we would adopt the anchored rule and keep the models on the bench. The desk does not need a more complex model. It needs a good estimate of each state and an honest range around it. If by 2028 a model beats the anchored rule under these rules, it should take over. If not, the simple rule, which has now survived a test it was not designed for, should remain the default.
 
+\clearpage
+\singlespacing
+\renewcommand{\refname}{12\quad References}
+% ---------------- Bibliography ----------------
+% The references are stored below; LaTeX writes them to references.bib when it compiles.
+\begin{filecontents*}[overwrite]{references.bib}
+% ---------------- Academic literature (DOIs checked against Crossref, 6 December 2026) ----------------
+
+@book{james2023islp,
+  author    = {James, Gareth and Witten, Daniela and Hastie, Trevor and Tibshirani, Robert and Taylor, Jonathan},
+  year      = {2023},
+  title     = {An Introduction to Statistical Learning: With Applications in {Python}},
+  publisher = {Springer},
+  address   = {Cham},
+  series    = {Springer Texts in Statistics},
+  doi       = {10.1007/978-3-031-38747-0}
+}
+
+@inproceedings{ke2017lightgbm,
+  author    = {Ke, Guolin and Meng, Qi and Finley, Thomas and Wang, Taifeng and Chen, Wei and Ma, Weidong and Ye, Qiwei and Liu, Tie-Yan},
+  year      = {2017},
+  title     = {{LightGBM}: A highly efficient gradient boosting decision tree},
+  booktitle = {Advances in Neural Information Processing Systems 30},
+  pages     = {3146--3154},
+  url       = {https://papers.nips.cc/paper/6907-lightgbm-a-highly-efficient-gradient-boosting-decision-tree}
+}
+
+@article{cortes1995svm,
+  author  = {Cortes, Corinna and Vapnik, Vladimir},
+  year    = {1995},
+  title   = {Support-vector networks},
+  journal = {Machine Learning},
+  volume  = {20},
+  number  = {3},
+  pages   = {273--297},
+  doi     = {10.1007/BF00994018}
+}
+
+@article{rousseeuw1987silhouettes,
+  author  = {Rousseeuw, Peter J.},
+  year    = {1987},
+  title   = {Silhouettes: A graphical aid to the interpretation and validation of cluster analysis},
+  journal = {Journal of Computational and Applied Mathematics},
+  volume  = {20},
+  pages   = {53--65},
+  doi     = {10.1016/0377-0427(87)90125-7}
+}
+
+@article{hubert1985comparing,
+  author  = {Hubert, Lawrence and Arabie, Phipps},
+  year    = {1985},
+  title   = {Comparing partitions},
+  journal = {Journal of Classification},
+  volume  = {2},
+  number  = {1},
+  pages   = {193--218},
+  doi     = {10.1007/BF01908075}
+}
+
+@article{campbell1960surge,
+  author  = {Campbell, Angus},
+  year    = {1960},
+  title   = {Surge and decline: A study of electoral change},
+  journal = {Public Opinion Quarterly},
+  volume  = {24},
+  number  = {3},
+  pages   = {397--418},
+  doi     = {10.1086/266960}
+}
+
+@article{tufte1975determinants,
+  author  = {Tufte, Edward R.},
+  year    = {1975},
+  title   = {Determinants of the outcomes of midterm congressional elections},
+  journal = {American Political Science Review},
+  volume  = {69},
+  number  = {3},
+  pages   = {812--826},
+  doi     = {10.2307/1958391}
+}
+
+@article{gelman1993polls,
+  author  = {Gelman, Andrew and King, Gary},
+  year    = {1993},
+  title   = {Why are {American} presidential election campaign polls so variable when votes are so predictable?},
+  journal = {British Journal of Political Science},
+  volume  = {23},
+  number  = {4},
+  pages   = {409--451},
+  doi     = {10.1017/S0007123400006682}
+}
+
+@article{cameron2008bootstrap,
+  author  = {Cameron, A. Colin and Gelbach, Jonah B. and Miller, Douglas L.},
+  year    = {2008},
+  title   = {Bootstrap-based improvements for inference with clustered errors},
+  journal = {Review of Economics and Statistics},
+  volume  = {90},
+  number  = {3},
+  pages   = {414--427},
+  doi     = {10.1162/rest.90.3.414}
+}
+
+@article{pedregosa2011sklearn,
+  author  = {Pedregosa, Fabian and Varoquaux, Ga{\"e}l and Gramfort, Alexandre and Michel, Vincent and Thirion, Bertrand and Grisel, Olivier and Blondel, Mathieu and Prettenhofer, Peter and Weiss, Ron and Dubourg, Vincent and Vanderplas, Jake and Passos, Alexandre and Cournapeau, David and Brucher, Matthieu and Perrot, Matthieu and Duchesnay, {\'E}douard},
+  year    = {2011},
+  title   = {Scikit-learn: Machine learning in {Python}},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  pages   = {2825--2830},
+  url     = {https://jmlr.org/papers/v12/pedregosa11a.html}
+}
+
+@book{efron1993bootstrap,
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  year      = {1993},
+  title     = {An Introduction to the Bootstrap},
+  publisher = {Chapman and Hall},
+  address   = {New York},
+  doi       = {10.1007/978-1-4899-4541-9}
+}
+
+% ---------------- Data sources ----------------
+
+@misc{heideman2026county,
+  author       = {Heideman, P.},
+  title        = {{U.S.} county-level election results: {President}, {U.S. House} and {U.S. Senate}, 1990--2024},
+  year         = {2026},
+  howpublished = {Data set, version 1.0.0, Zenodo and GitHub release, doi:10.5281/zenodo.22976553, accessed 2 December 2026},
+  url          = {https://github.com/pmheideman/us-county-election-results}
+}
+
+@misc{pushbuild2026results,
+  author       = {{Pushbuild}},
+  title        = {{US} 2026 general election results by state and county},
+  year         = {2026},
+  month        = {November},
+  howpublished = {Data set, GitHub repository, commit 6bc40209, snapshot of 6 November 2026, accessed 2 December 2026},
+  url          = {https://github.com/pushbuild/us-2026-election-results}
+}
+
+@misc{medsl2026returns,
+  author       = {{MIT Election Data and Science Lab}},
+  title        = {County presidential election returns 2000--2024 and {U.S. Senate} county returns 2022},
+  year         = {2026},
+  howpublished = {Data sets, Harvard Dataverse, accessed 2 December 2026},
+  url          = {https://dataverse.harvard.edu/dataverse/medsl_election_returns}
+}
+
+@misc{census2026acs,
+  author       = {{U.S. Census Bureau}},
+  title        = {American {Community} {Survey} 5-year estimates},
+  year         = {2026},
+  howpublished = {Census Data API, releases 2009, 2012, 2016, 2020 and 2024, accessed 2 December 2026},
+  url          = {https://api.census.gov/data.html}
+}
+
+@misc{pollcheck2026final,
+  author       = {{PollCheck}},
+  title        = {2026 midterm results: {Final} polling averages vs results},
+  year         = {2026},
+  month        = {November},
+  howpublished = {Web page as of 28 November 2026, accessed 6 December 2026},
+  url          = {https://www.pollcheck.com/midterms-2026/results}
+}
+
+% ---------------- AI assistance ----------------
+
+@misc{anthropic2026claude,
+  author       = {{Anthropic}},
+  title        = {Claude {Opus} 5.5},
+  year         = {2026},
+  howpublished = {Large language model, used through claude.ai in November and December 2026},
+  url          = {https://www.anthropic.com/claude}
+}
+\end{filecontents*}
+
+\bibliographystyle{apacite}
+\bibliography{references}
+
+\clearpage
+\onehalfspacing
 % ------------------------------------------------------------------ appendices
 \appendix
 \section{AI Use and Verification}\label{app:ai}
@@ -398,8 +576,5 @@ python report/make_tables.py; cd report; latexmk -pdf main.tex
 }
 
 The demonstration input is the 2026 county data with the results removed, which is what the desk had on 27 October. The tool prints the top of the watchlist with caution flags and writes a forecast file, a watchlist file and an interactive county map. The option \code{--state-estimates} takes a file with columns \code{state\_po} and \code{dem\_share} and anchors each state, and \code{--method model} runs the frozen LightGBM. The headline outputs are \code{outputs/tables/test\_2026\_results.json} (version 1, \nSelMAE{} against \nBtwoMAE, rejected), \code{outputs/models/v2\_selected.json} (version 2 is B2) and \code{outputs/tables/v2\_test\_2026\_results.json} (anchored error \nAnchMAE). The code requires Python 3.12 or later and was tested on 3.13.
-
-\clearpage
-\bibliography{references}
 
 \end{document}
