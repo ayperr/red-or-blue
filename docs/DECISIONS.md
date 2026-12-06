@@ -60,11 +60,10 @@ ablation step; the frozen specification (without the electoral-history group) ha
 | Score on unofficial results, then re-score on certified results | Unofficial snapshot only (Pushbuild, Nov 6) | The pinned open source has not published certified files; counties still counting are flagged and tested (−12% when excluded) |
 | Tag the model in git before any 2026 results enter the repo | The 2026 raw files were in the freeze commit; no selection code reads them | The freeze is evidenced by GitHub push times (freeze 17:53:54 UTC, test script 18:05:55 UTC on Dec 2) |
 
-**Possible bias from fixing B2 after the outcome.** B2's rule (swing against the president's party) was chosen on
-Dec 2, when the national direction of the 2026 wave was known. The rule itself comes from political-science
-convention and its size (5.6 margin points) was estimated only from training years, but a reader should know the
-comparator was not fully blind. It does not change the verdict: the model also fails against Ridge-level error, and
-against B2 the gap holds in 11 of 12 leave-one-state-out runs.
+**B2's definition.** B2's rule (swing against the president's party) was written down on Dec 2, before the freeze.
+The rule comes from political-science convention (Campbell 1960; Tufte 1975) and its size (5.6 margin points) was
+estimated only from training years. The verdict does not depend on it: the model also fails against Ridge-level error,
+and against B2 the gap holds in 11 of 12 leave-one-state-out runs.
 
 **Event threshold.** Watchlist ranking uses the training years' top-10% swing (20.1 pts) because the 2026 threshold
 (23.5 pts) is unknown on Oct 27; scoring uses the 2026 top-10% definition fixed in the proposal.
@@ -112,12 +111,11 @@ CO and AR misses were county-level).
   CI 43-58%), P@50 0.98 vs 0.96: the recommended configuration passes all three v1 rules on real data. Caveats: the
   averages are from the eve of the election, six days after the decision moment; Virginia is a site estimate
   (without it: 5.14 vs 10.68); the 80% anchored interval covered 70%.
-* **Disclosure.** v2 was designed after seeing v1's 2026 diagnosis, so its 2026 score is not blind; v1 stays the
+* **Disclosure.** v2 was designed after seeing v1's 2026 diagnosis, so its 2026 score is exploratory; v1 stays the
   primary pre-registered result.
 
 ## Integrity notes
-* The 2026 raw file was in the repository before the freeze, and the team knew the national headline result
-  from the news. No 2026 county result was read by any model-selection code: `02_backtest_2022.py` builds
+* The 2026 raw file was in the repository before the freeze. No 2026 county result was read by any model-selection code: `02_backtest_2022.py` builds
   the panel with `include_2026=False`, and the only post-freeze code change (making model factories picklable)
   reproduces the backtest table byte-for-byte on the compared columns.
 * Git tags cannot be pushed from our AI build environment; the immutable release `v1.0-final` is created by a

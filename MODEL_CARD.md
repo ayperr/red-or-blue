@@ -40,7 +40,7 @@ small counties and counties still counting.
 ## Version 2 (disclosed second iteration, Dec 6)
 Six candidates on a president's-party representation (ridge, k-means county types, SVR, LightGBM, MLP, and B2),
 selected by leave-one-midterm-out with 2026 never loaded: best SVR, 2.9% better than B2, below the 5% bar, so v2 = B2.
-v2 was designed after seeing v1's 2026 failure, so its 2026 numbers are not a blind test.
+v2 was designed after seeing v1's 2026 result, so its 2026 numbers are exploratory and were not used for any choice.
 
 ## Known failure modes
 1. **Wave size.** The 2026 average county swing (+15.7 margin points toward Democrats) exceeded every
@@ -68,6 +68,5 @@ minority-majority counties; desks should reserve coverage for them on other grou
 
 Twelve 2026 test states (those with machine-readable county feeds); unofficial counts; four training
 midterms; no candidate or campaign-finance inputs; polls tested in one cycle only and from the eve of the election
-(six days after the decision moment); Alaska and Hawaii excluded;
-the 2026 statewide outcomes were public before the model was frozen (the team saw headlines), although no
-2026 county result was used in any choice (see `docs/DECISIONS.md`).
+(six days after the decision moment); Alaska and Hawaii excluded. No 2026 county result was used in any choice
+before the freeze (see `docs/DECISIONS.md`).

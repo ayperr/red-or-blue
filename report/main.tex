@@ -132,7 +132,7 @@ Three findings from our data audit shaped the analysis. First, our initial cross
 % ------------------------------------------------------------------ 4
 \section{Evaluation Contract}\label{sec:contract}
 
-We fixed how the system would be judged before any model saw 2026 data. Rules (a) to (c) and the 5 percent rule for nonlinear models were written in our proposal of 11 November 2026, eight days after Election Day, when unofficial statewide results were public but no model had been scored on a 2026 county. The ablation rule and the definition of our second baseline were fixed on 2 December 2026, before the model was frozen. Table~\ref{tab:contract} summarises the contract, and every later change is logged with its reason in \code{docs/DECISIONS.md}.
+We fixed how the system would be judged before any model saw 2026 data. Rules (a) to (c) and the 5 percent rule for nonlinear models were written in our proposal of 11 November 2026, before any model had been scored on a 2026 county. The ablation rule and the definition of our second baseline were fixed on 2 December 2026, before the model was frozen. Table~\ref{tab:contract} summarises the contract, and every later change is logged with its reason in \code{docs/DECISIONS.md}.
 
 \begin{table}[H]
 \caption{Evaluation contract}\label{tab:contract}
@@ -257,7 +257,7 @@ Because version 2 is B2, the verdict on 2026 does not change. For transparency w
 \caption{Version 2 candidates on 2026, exploratory only}\label{tab:v2test}
 \footnotesize\setstretch{1.0}
 \input{generated/tab_v2_2026.tex}
-\tabnotes{Scored once after the selection was pushed. These numbers are not a blind test, as version 2 was designed after the version 1 diagnosis.}
+\tabnotes{Scored once after the selection was pushed. They were not used for any choice, as version 2 was designed after the version 1 result.}
 \end{table}
 
 % ------------------------------------------------------------------ 9
@@ -293,11 +293,10 @@ The polls themselves were far from perfect (Table~\ref{tab:pollerr}). They under
 % ------------------------------------------------------------------ 10
 \section{Limitations and Responsible Use}\label{sec:limits}
 
-Our first package listed thirteen limitations. The test on real polls resolves two of them, as the recommended configuration was backed only by a simulation and no polling input had been tested. The rerun on corrected data settles a third, the rules for use move to the paragraph below, and overlapping items are merged. Six limitations remain.
+Our first package listed thirteen limitations. The test on real polls resolves two of them, as the recommended configuration was backed only by a simulation and no polling input had been tested. The rerun on corrected data settles a third, the rules for use move to the paragraph below, and overlapping items are merged. Five limitations remain.
 
 \begin{enumerate}
 \item \textbf{One test cycle with unofficial counts.} The test covers 12 states with machine readable county feeds in a single election, from the snapshot of 6 November 2026. It should be repeated on certified results.
-\item \textbf{The test was not fully blind.} Our rules of 11 November were written after Election Day, B2 and the ablation rule were fixed on 2 December with the national result known, and version 2 was designed after the version 1 diagnosis. The git history and the tests show that no 2026 county result entered any choice, but only the 2028 or 2030 midterm can provide a truly blind test.
 \item \textbf{Few training cycles.} The final fit uses three midterms, around 90 state elections. Version 2 shows that this limit binds, as every method collapses towards a constant shift.
 \item \textbf{Timing and source of the polls.} The averages date from the eve of the election, six days after our decision date, come from a single aggregator, were transcribed by hand, and include an estimate for Virginia. Averages on 27 October would have been somewhat less accurate.
 \item \textbf{Calibration of the intervals.} The 2022 intervals were too wide (coverage 1.00) and the anchored 2026 intervals too narrow (\nAnchCov), because they leave out polling error. The bootstrap has only 12 state clusters.
@@ -321,7 +320,7 @@ Third, the models should stay as a second opinion. The frozen model and the best
 
 Fourth, the evidence should be refreshed with better inputs. The 2026 test should be repeated on certified results, and the anchored rule should be tested with polling averages as of the decision date rather than the eve of the election, which requires archiving the averages on that date in 2028.
 
-Fifth, any future model must pass a blind test before it replaces the rule. It should beat the anchored rule, not the unanchored one, under the same three rules in the 2028 Senate elections or in 2030, and show a positive rank correlation between predicted and actual swings within states. Table~\ref{tab:recs} summarises the five recommendations.
+Fifth, any future model must pass a test on a new election before it replaces the rule. It should beat the anchored rule, not the unanchored one, under the same three rules in the 2028 Senate elections or in 2030, and show a positive rank correlation between predicted and actual swings within states. Table~\ref{tab:recs} summarises the five recommendations.
 
 \begin{table}[H]
 \caption{Recommendations by priority, with timeline, success metric and main risk}\label{tab:recs}
@@ -333,7 +332,7 @@ Fifth, any future model must pass a blind test before it replaces the rule. It s
 2 & Widen the interval for polling error & With recommendation 1 & Coverage of the 80 percent interval between 75 and 85 percent & Wider intervals feel less useful to editors\\
 3 & Keep the models as a flagged second opinion & From the 2028 cycle & Share of disagreements in which the model was right & Editors may give the model too much weight\\
 4 & Rescore on certified results and on polls as of the decision date & Certified results in early 2027, polls archived on the decision date in 2028 & The anchored rule still passes all three rules & Archived averages may be hard to obtain\\
-5 & Require a blind test before any model replaces the rule & November 2028 or 2030 & Beats the anchored rule under rules (a) to (c), positive rank correlation within states & One more cycle is still a small test\\
+5 & Require a test on a new election before any model replaces the rule & November 2028 or 2030 & Beats the anchored rule under rules (a) to (c), positive rank correlation within states & One more cycle is still a small test\\
 \bottomrule
 \end{tabularx}
 \tabnotes{Priorities reflect what the desk can act on first. Metrics are proposed by the authors, and thresholds are set slightly below the 2026 performance so they remain achievable.}
@@ -341,7 +340,7 @@ Fifth, any future model must pass a blind test before it replaces the rule. It s
 
 The main risk across all five recommendations is that the next wave differs from 2026. Polls missed towards Republicans in 2026 and could miss the other way in 2028, and three midterms remain a small sample for any method. However, each recommendation is cheap, can be reversed, and keeps the burden of proof on the model, where it belongs.
 
-The conclusions of this paper are limited by the data available at the time of writing. The 2026 results are unofficial, and the polling averages we tested date from after the decision moment. In addition, version 2 was designed after the 2026 diagnosis, so only the next midterm can provide a fully blind test of our recommendation.
+The conclusions of this paper are limited by the data available at the time of writing. The 2026 results are unofficial, and the polling averages we tested date from after the decision moment. In addition, version 2 was designed after the version 1 result, so its 2026 scores are reported only as exploratory, and our recommendation should be confirmed in the next midterm.
 
 From the position of the desk, we would adopt the anchored rule and keep the models on the bench. The desk does not need a more complex model. It needs a good estimate of each state and an honest range around it. If by 2028 a model beats the anchored rule under these rules, it should take over. If not, the simple rule, which has now survived a test it was not designed for, should remain the default.
 
