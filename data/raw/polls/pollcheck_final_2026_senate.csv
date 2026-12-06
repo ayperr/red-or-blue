@@ -1,0 +1,13 @@
+state_po,leader,leader_party,margin_pts,dem_margin_pts,is_estimate,rating_text
+AR,Cotton,R,10.5,-10.5,False,Likely R
+CO,Hickenlooper,D,19.4,19.4,False,Safe D
+FL,Moody,R,6.2,-6.2,False,Safe R (special)
+GA,Ossoff,D,9.6,9.6,False,Likely D
+IA,Turek,D,0.6,0.6,False,Toss-up
+LA,Davis,D,0.2,0.2,False,Toss-up
+MN,Flanagan,D,4.7,4.7,False,Lean D
+NC,Cooper,D,10.4,10.4,False,Safe D
+OH,Brown,D,2.6,2.6,False,Toss-up (special)
+SC,Graham,R,1.1,-1.1,False,Lean R
+TX,Talarico,D,3.0,3.0,False,Lean D
+VA,D (estimate),D,15.7,15.7,True,Safe D (estimate; no poll average)
