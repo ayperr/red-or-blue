@@ -3,11 +3,16 @@
 **Tool:** Claude (Anthropic), Opus 5.5, used through the Claude app with a cloud workspace connected to this
 repository, Nov 11, Dec 2 and Dec 6, 2026. **Operator:** Ayper Seyyedbaily, with Emile Moyson and Randall Brown
 reviewing outputs.
-**Scope of use (material):** the AI drafted the proposal text, wrote most of the code in this repository
-(ingestion, features, models, evaluation, figures, demo, tests), ran the pipeline in its workspace, and
-drafted the README, data, model-card and decision documents and the final PDF and slides. The team set the
-problem, stakeholder, decision and evaluation contract, supplied data and the Census key, made the scope
-decisions below, and is responsible for every submitted claim.
+
+**Division of work.** The ideas and decisions in this project are ours: the topic and research question, the
+stakeholder and the decision, the evaluation contract and rejection rules, the choice of the 2026 midterms as the
+test, the choice to explore the models taught in class (regularised regression, GAMs and boosting in version 1;
+support vector machines, clustering and neural networks in version 2), the data we used, every business decision
+and the final recommendation. Claude was our implementation and writing assistant. It wrote and ran the code that
+carried out our design (ingestion, features, models, evaluation, figures, demo and tests) and drafted and edited
+text for the proposal, documentation, report and slides from our answers, notes and instructions. We reviewed every
+output, directed the revisions, dropped suggestions that did not hold up (item 6 below) and are responsible for
+every submitted claim.
 
 ## Material prompts and what was used
 Prompts are quoted as typed (typos kept), with the AI output that was used.
@@ -88,12 +93,19 @@ Prompts are quoted as typed (typos kept), with the AI output that was used.
    ignores polling error (the 2026 polls under-stated Democrats by 4.8 pts). Disclosed; not recalibrated on 2026.
 
 ## Consequential human decisions
-* Topic, stakeholder (election desk), decision (50-county watchlist, 7 days out) and the rejection rules
-  (team, Nov 11).
-* Making the 2026 midterms the primary test (Ayper).
-* Choosing data sources and approving the scope changes (team, Dec 2).
-* Accepting the rejection rather than tuning on 2026 results, and recommending B2 to the stakeholder (team).
-* Running a disclosed version 2 with the full course toolkit, and keeping v1 as the primary pre-registered result (team, Dec 6).
+All decisions that shaped the project were made by the team:
+* The topic, the research question, the stakeholder (an election desk) and the decision it supports (a 50-county
+  watchlist seven days before Election Day), and the rejection rules (team, Nov 11).
+* Making the 2026 midterms the sealed test, so the system is judged on the newest and least predictable election (Ayper).
+* Which models to explore: the methods taught in class, from regularised regression and GAMs to boosting in
+  version 1, and support vector machines, clustering and neural networks in version 2 (Ayper and Emile).
+* The data: downloading the MIT files, obtaining the Census key and running the ACS script, and approving the
+  sources and the scope changes (team, Dec 2).
+* Accepting the rejection rather than tuning on 2026 results, and what to recommend to the desk (team).
+* Running version 2 to test whether the rest of the course could beat the simple rule, with its rules written down
+  before any model was fitted, and keeping version 1 as the primary result (team, Dec 6).
+* Shortening the limitations, moving the package to LaTeX in our own paper style, and the visual and narrative
+  design of the figures, demo and presentation (Randall for the front end, the team for the report).
 * What to claim in the report and presentation (team).
 
 ## Team verification sign-off (each member completes before submission)
