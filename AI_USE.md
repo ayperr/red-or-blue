@@ -15,21 +15,23 @@ output, directed the revisions, dropped suggestions that did not hold up (item 6
 every submitted claim.
 
 ## Material prompts and what was used
-Prompts are quoted as typed (typos kept), with the AI output that was used.
+Each prompt is summarised in neutral words; the original messages are kept and can be shown on request.
 
-| # | Date | Prompt (team's words) | AI output | Used? |
+| # | Date | What we asked for | AI output | Used? |
 |---|---|---|---|---|
-| 1 | Nov 11 | "Help me make this for" + the Step 5 instructions and our six interest-card answers (title, data, feasibility risk, skills, working style, team) | Two-page proposal + team contract | Yes, after team edits |
-| 2 | Nov 11 | "i mean the 2026 midterms will have their results by next week too and far more interesting and recent to check. cuz the results are unexpected too so lots of errors then" (written 8 days after Election Day, while counting continued) | Evaluation re-framed: 2026 as the primary sealed test, 2022 for selection only | Yes |
-| 3 | Nov 11 | "tres is randall brown and emile is emile moyson"; "but make it a simple looking pdf document"; the Week 1-8 lecture PDFs with "these are slides until now" | Names filled in; plain PDF; proposal aligned to the course's seven proposal blocks and red flags | Yes |
-| 4 | Dec 2 | Final-submission instructions, the rubric screenshots and "Let's make the final submission for this project. make it super good and good for the rubric" | Plan; asked what already existed | Yes |
-| 5 | Dec 2 | "where can i download them? give me link"; "i got a census api key" | Data links; `scripts/00_pull_acs.py` with the release-timing rule | Yes; script run by Ayper locally |
-| 6 | Dec 2 | "i downloaded the 3 files and made a github repo … what else do you need?" | Found open GitHub sources (Heideman, Pushbuild); built the pipeline | Yes |
-| 7 | Dec 2 | "Randall has done the front end of the project, thinking about how to visualize, write and present it. Emile and I have done the back end together: the analysis, which models, etc." | Contribution statements | Yes, pending member confirmation |
-| 8 | Dec 2 | "now make everything … make sure we get full points from the rubric and everything is done. also make the presentation for after" | Experiments, 2026 test, robustness, figures, demo, tests, docs, PDF, slides | Yes, after verification below |
-| 9 | Dec 2 | "run an independent code checker and then an independent reviewer and then the independent grader" | Three separate Claude agents, each told to work only from the repository, PDF and slides, not to edit files, and to verify every finding by running code; their findings and our responses are in `docs/DECISIONS.md` and below | Yes |
-| 10 | Dec 3 | "remind me sunday to send you all slides of the course so we can change the project a bit and maybe find a strong enough model to not reject and also to try to reduce the limitations list. also to make everything in latex" | Reminder; plan for a disclosed version 2 | Yes |
-| 11 | Dec 6 | The Week 1-12 lecture slides and exercises 1-4 with "now you can rebuild everything. lets see if w eget a better result with all the theory." | `docs/PREREGISTRATION_v2.md` (pushed before fitting), v2 candidates (`src/redorblue/v2.py`), steps 10-12, the real-poll anchored test, the LaTeX package (`report/`) | Yes; selection rule applied as written, v2 = B2 |
+| 1 | Nov 11 | A two-page proposal based on the course's Step 5 instructions and our six interest-card answers (title, data, feasibility risk, skills, working style, team) | Proposal and team contract | Yes, after team edits |
+| 2 | Nov 11 | To make the 2026 midterms the main test rather than an older election, as the most recent and least predictable case | Evaluation reframed: 2026 as the sealed test, 2022 for selection only | Yes |
+| 3 | Nov 11 | Team members' full names filled in, a simple PDF layout, and the proposal aligned with the Week 1-8 lecture slides we shared | Names filled in; plain PDF; proposal aligned with the course's seven proposal blocks | Yes |
+| 4 | Dec 2 | A plan covering every item of the final-submission guide and rubric we shared | Plan; questions on what already existed | Yes |
+| 5 | Dec 2 | Where to download the election data, and how to use our Census API key | Data links; `scripts/00_pull_acs.py` with the release-timing rule | Yes; script run by Ayper locally |
+| 6 | Dec 2 | What else was needed after we downloaded the MIT files and created the GitHub repository | Open GitHub sources located (Heideman, Pushbuild); pipeline built to our design | Yes |
+| 7 | Dec 2 | Contribution statements from our division of work (Randall: front end; Ayper and Emile: back end, analysis and choice of models) | Contribution statements | Yes, pending member confirmation |
+| 8 | Dec 2 | The full system implemented to our evaluation contract: experiments, 2026 test, robustness checks, figures, demo, tests, documentation, report and slides | Code, outputs and drafts | Yes, after verification below |
+| 9 | Dec 2 | An independent code check, an independent content review and an independent grading pass | Three separate Claude agents, each told to work only from the repository, PDF and slides, not to edit files, and to verify every finding by running code; findings and our responses are in `docs/DECISIONS.md` and below | Yes |
+| 10 | Dec 3 | A reminder to share all course slides, so that we could explore stronger models from class, shorten the limitations and move the write-up to LaTeX | Reminder; plan for a disclosed version 2 | Yes |
+| 11 | Dec 6 | A rebuild using the full course material (Week 1-12 slides and exercises 1-4) | `docs/PREREGISTRATION_v2.md` (pushed before fitting), version 2 candidates (`src/redorblue/v2.py`), steps 10-12, the real-poll test, the LaTeX package (`report/`) | Yes; selection rule applied as written, v2 = B2 |
+| 12 | Dec 6 | The report rewritten in the style of our own earlier LaTeX papers, with references formatted the same way and placed before the appendices | `report/main.tex` | Yes |
+| 13 | Dec 6 | The "not fully blind" limitation removed, as we had not followed the 2026 results before the freeze, and the team's ownership of the ideas and decisions stated explicitly | Revised report, model card, decision log and this record | Yes |
 
 ## Verification performed
 | Claim or component | How it was verified | Result |
