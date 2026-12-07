@@ -20,7 +20,7 @@ output), the written narrative of the report, and the design and structure of th
 live-demo flow.
 
 Each member adds below one concrete thing they personally verified or changed, then initials:
-- Ayper: ______________________ (  )
+- Ayper: reproduced the full pipeline from a fresh clone on my own Windows laptop (commit `7ce3613`); all 12 tests passed and every headline number matched the report (AS)
 - Emile: ______________________ (  )
 - Randall: ____________________ (  )
 

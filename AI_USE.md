@@ -113,7 +113,7 @@ All decisions that shaped the project were made by the team:
 ## Team verification sign-off (each member completes before submission)
 | Member | Date | Machine / OS / Python | What I personally checked or changed | Result | Initials |
 |---|---|---|---|---|---|
-| Ayper Seyyedbaily | | | Fresh clone at `v1.0-final`, `python run_all.py`; headline numbers vs PDF | | |
+| Ayper Seyyedbaily | 2026-12-06 | Own Windows laptop, PowerShell, Python 3.13.17 | Fresh clone of commit `7ce3613` on my laptop; ran `python run_all.py` (steps 1-12, demo and tests) and `python scripts/check_headline.py` to compare the headline numbers with the PDF | 12 tests passed; all 7 headline numbers match (v1 11.70 vs B2 10.60, precision 0.84 vs 0.96, v2 = B2, anchored 5.23 and 0.98) | AS |
 | Emile Moyson | | | Fresh clone on a second machine; read `models.py`, `metrics.py`, `evaluate.py` | | |
 | Randall Brown | | | Figures, demo map and slides vs `outputs/tables/` | | |
 
