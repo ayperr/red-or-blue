@@ -4,15 +4,18 @@
 repository, Nov 11, Dec 2 and Dec 6, 2026. **Operator:** Ayper Seyyedbaily, with Emile Moyson and Randall Brown
 reviewing outputs.
 
-**Division of work.** The ideas and decisions in this project are ours: the topic and research question, the
-stakeholder and the decision, the evaluation contract and rejection rules, the choice of the 2026 midterms as the
-test, the choice to explore the models taught in class (regularised regression, GAMs and boosting in version 1;
-support vector machines, clustering and neural networks in version 2), the data we used, every business decision
-and the final recommendation. Claude was our implementation and writing assistant. It wrote and ran the code that
-carried out our design (ingestion, features, models, evaluation, figures, demo and tests) and drafted and edited
-text for the proposal, documentation, report and slides from our answers, notes and instructions. We reviewed every
-output, directed the revisions, dropped suggestions that did not hold up (item 6 below) and are responsible for
-every submitted claim.
+**Division of work.** This project is ours. We conceived the topic and the research question, framed it around an
+election desk's coverage decision, and designed the evaluation: the 2026 midterms as the sealed test, the evaluation
+contract and the rules for rejecting a model. We chose to test the models taught in class (regularised regression,
+GAMs and boosting in version 1; support vector machines, clustering and neural networks in version 2). We sourced the
+data ourselves: we downloaded the MIT election files, obtained the Census key, ran the census pull on our own laptop
+and set up the repository. We reviewed every output and directed every revision, did not adopt an AI-suggested
+explanation that our evidence did not support (item 6 below), commissioned the independent checks, reproduced the
+full pipeline from a fresh clone on our own machines, set the style of the report, designed the figures and the
+presentation, and decided what to recommend and what to claim.
+
+Claude supported us as an implementation and writing assistant: it turned our design into code, ran it, and drafted
+and edited text from our notes and instructions. We are responsible for every submitted claim.
 
 ## Material prompts and what was used
 Each prompt is summarised in neutral words; the original messages are kept and can be shown on request.
