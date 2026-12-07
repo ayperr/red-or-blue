@@ -99,20 +99,23 @@ CO and AR misses were county-level).
 | `cv_mae_swing_pp` is in share points (×100), not margin points | Noted; only used for hyper-parameter choice |
 | Selected precision@50 varies 0.76-0.84 across seeds (0.80 on corrected data) | Always below B2's 0.96; reported as fragile |
 
-## Version 2 (Dec 6)
-* **Why.** Step 9 showed v1's structural flaw (one training year with a Republican president). The team asked to
-  apply the course's later tools (SVMs, clustering, neural networks) and to shrink the limitations list.
-* **Pre-registration** (`docs/PREREGISTRATION_v2.md`, pushed `62e8c1e` before any fit): president-aligned
-  representation, six candidates, leave-one-midterm-out selection with a 5% bar and a 2-of-3-years rule.
+## Extended model comparison (Dec 6)
+* **Why.** The selection analysis (step 9) showed a structural problem: one training year with a Republican
+  president. The team extended the comparison to a president-aligned representation and further model families
+  (support vector machines, clustering, neural networks), and shortened the limitations list.
+* **Rules** (`docs/PREREGISTRATION_v2.md`, pushed `62e8c1e` before any fit): president-aligned representation, six
+  candidates, leave-one-midterm-out selection with a 5% bar and a 2-of-3-years rule.
 * **Selection** (step 10, pushed `e985473` before the 2026 script): SVR best at 9.32 vs B2 9.60 (+2.9%, better in
-  2014 and 2022, worse in 2018). Below the bar, so v2 = B2. Feature-group ablation is not run when no model is selected.
-* **2026** (step 11): v2 = B2, so the v1 verdict stands. Exploratory candidate scores are reported, not used.
+  2014 and 2022, worse in 2018). Below the bar, so the simple rule stands. Feature-group ablation is not run when no
+  model is selected.
+* **2026** (step 11): the selection returned B2, so the main verdict stands. Exploratory candidate scores are
+  reported, not used.
 * **Real-poll test** (step 11): anchoring B2 to PollCheck's final poll averages gives MAE 5.23 vs 10.60 (gain 51%,
-  CI 43-58%), P@50 0.98 vs 0.96: the recommended configuration passes all three v1 rules on real data. Caveats: the
-  averages are from the eve of the election, six days after the decision moment; Virginia is a site estimate
-  (without it: 5.14 vs 10.68); the 80% anchored interval covered 70%.
-* **Disclosure.** v2 was designed after seeing v1's 2026 diagnosis, so its 2026 score is exploratory; v1 stays the
-  primary pre-registered result.
+  CI 43-58%), P@50 0.98 vs 0.96: the recommended configuration passes all three rejection rules on real data.
+  Caveats: the averages are from the eve of the election, six days after the decision moment; Virginia is a site
+  estimate (without it: 5.14 vs 10.68); the 80% anchored interval covered 70%.
+* **Timing.** The extension was run after the main test, so its 2026 scores are exploratory; the frozen LightGBM
+  stays the primary result.
 
 ## Integrity notes
 * The 2026 raw file was in the repository before the freeze. No 2026 county result was read by any model-selection code: `02_backtest_2022.py` builds

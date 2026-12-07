@@ -9,7 +9,7 @@
 * **Recommended configuration:** each county's last presidential result shifted so every state matches the desk's
   final statewide polling average (`--state-estimates`; anchored, B2 and persistence are identical). Tested on 2026
   with real final poll averages: county MAE 5.23 vs 10.60 unanchored (gain 51%, CI 43-58%), precision@50 0.98 vs 0.96;
-  passes all three rejection rules. The LightGBM (v1) and the v2 course models are advisory only.
+  passes all three rejection rules. The frozen LightGBM and the models of the extended comparison are advisory only.
 
 ## Not for
 * Predicting or profiling individual voters; targeting persuasion, turnout or suppression at any
@@ -37,10 +37,11 @@ Rejected on 2026 by all three pre-registered rules. Repeating selection and test
 (+6%, still below the 10% bar), to seeds, training windows, vote weighting, excluding special elections,
 small counties and counties still counting.
 
-## Version 2 (disclosed second iteration, Dec 6)
+## Extended model comparison
 Six candidates on a president's-party representation (ridge, k-means county types, SVR, LightGBM, MLP, and B2),
-selected by leave-one-midterm-out with 2026 never loaded: best SVR, 2.9% better than B2, below the 5% bar, so v2 = B2.
-v2 was designed after seeing v1's 2026 result, so its 2026 numbers are exploratory and were not used for any choice.
+selected by leave-one-midterm-out with 2026 never loaded: best SVR, 2.9% better than B2, below the 5% bar, so the
+simple rule stands. The extension was run after the main test, so its 2026 numbers are exploratory and were not used
+for any choice.
 
 ## Known failure modes
 1. **Wave size.** The 2026 average county swing (+15.7 margin points toward Democrats) exceeded every

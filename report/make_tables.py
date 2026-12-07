@@ -180,30 +180,30 @@ table("tab_robust", ["Test", "Variant", "n", "Model MAE", "B2 MAE", "Gain vs B2"
       [[c.replace("%", r"\%") if isinstance(c, str) else c for c in r] for r in rr], "p{3.2cm} X r r r r")
 
 # ---- v2 selection
-NM = {"B2": ("B2 swing rule", "baseline"), "V2-R": ("Ridge on the deviation from B2", "4 to 5"),
-      "V2-K": ("$k$-means county types", "9 to 11"), "V2-S": ("SVR, RBF kernel", "8 to 9"),
-      "V2-G": ("LightGBM, aligned features", "6 to 7"), "V2-N": ("Neural network (MLP, early stopping)", "12")}
+NM = {"B2": ("B2 swing rule (baseline)",), "V2-R": ("Ridge on the deviation from B2",),
+      "V2-K": ("$k$-means county types",), "V2-S": ("SVR, RBF kernel",),
+      "V2-G": ("LightGBM, aligned features",), "V2-N": ("Neural network (MLP, early stopping)",)}
 b2m = lomo_tab.loc["B2", "mae_mean"]
 rows = []
 for c in ["B2", "V2-S", "V2-N", "V2-R", "V2-K", "V2-G"]:
     r = lomo_tab.loc[c]
     wins = sum(r[f"mae_{y}"] < lomo_tab.loc["B2", f"mae_{y}"] for y in (2014, 2018, 2022))
-    rows.append([NM[c][0], NM[c][1], f2(r.mae_2014), f2(r.mae_2018), f2(r.mae_2022), f2(r.mae_mean),
+    rows.append([NM[c][0], f2(r.mae_2014), f2(r.mae_2018), f2(r.mae_2022), f2(r.mae_mean),
                  "--" if c == "B2" else pc1(1 - r.mae_mean / b2m), "--" if c == "B2" else f"{wins} of 3", f2(r.p50_mean)])
-table("tab_v2_lomo", ["Candidate", "Week", "2014", "2018", "2022", "Mean", "vs B2", "Years better", "P@50"], rows,
-      "X l r r r r r r r", hl=(1,))
+table("tab_v2_lomo", ["Candidate", "2014", "2018", "2022", "Mean", "vs B2", "Years better", "P@50"], rows,
+      "X r r r r r r r", hl=(1,))
 
 rows = []
 for c in ["B2", "V2-S", "V2-N", "V2-R", "V2-K", "V2-G"]:
     r = cand26[c]
     rows.append([NM[c][0], f2(r["margin_mae_pp"]), sg(r["bias_margin_pp"]), f2(r["precision_at_50"]), f2(r["coverage_80"])])
-table("tab_v2_2026", ["Version 2 candidate, refit on 2014 to 2022", "2026 MAE", "Bias", "P@50", "80\\% cov."], rows, "X r r r r")
+table("tab_v2_2026", ["Candidate, refit on 2014 to 2022", "2026 MAE", "Bias", "P@50", "80\\% cov."], rows, "X r r r r")
 
 # ---- real-poll anchored test
-order = [("B2 anchored to polls (= B1 anchored)", "B2 = B1 (recommended)"), ("V2-K anchored to polls", "$k$-means county types (v2, not selected)"),
-         ("V2-G anchored to polls", "LightGBM (v2, not selected)"), ("V2-R anchored to polls", "Ridge (v2, not selected)"),
-         ("V2-S anchored to polls", "SVR (best v2 candidate)"), ("V2-N anchored to polls", "MLP (v2, not selected)"),
-         ("v1 LightGBM anchored to polls", "Version 1 LightGBM (frozen)")]
+order = [("B2 anchored to polls (= B1 anchored)", "B2 = B1 (recommended)"), ("V2-K anchored to polls", "$k$-means county types (not selected)"),
+         ("V2-G anchored to polls", "LightGBM, aligned features (not selected)"), ("V2-R anchored to polls", "Ridge (not selected)"),
+         ("V2-S anchored to polls", "SVR (best candidate of the extension)"), ("V2-N anchored to polls", "Neural network (not selected)"),
+         ("v1 LightGBM anchored to polls", "Main model, LightGBM (frozen)")]
 rows = []
 for key, lab in order:
     r = anch[(key, "all")]

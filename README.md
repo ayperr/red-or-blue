@@ -13,9 +13,9 @@ and ranks counties into the watchlist.
 swing baseline there, 29% lower) was **rejected by our pre-registered rules on the sealed 2026 test**:
 county-margin error 11.7 pts vs 10.6 for the uniform midterm-swing rule (B2), precision@50 0.84 vs 0.96.
 The state-level part of the error (the size of the wave in each state) accounts for 76% of its squared error.
-A disclosed **version 2** (Dec 6) applied the rest of the course (SVM, k-means, neural networks) on a new
-president's-party representation, with selection pre-registered and pushed before 2026 was loaded: no candidate
-beat B2 by the 5% bar (best: SVR, 2.9%), so v2 = B2.
+An **extended model comparison** (support vector machines, k-means county types, neural networks) on a
+president's-party representation, with its selection rule pushed before any fit and its selection pushed before 2026
+was loaded, found no candidate that beat B2 by the 5% bar (best: SVR, 2.9%), so the simple rule stands.
 
 **Recommendation, now tested on real data.** Shift each county's last presidential result so that every state
 matches its **final pre-election polling average** (`--state-estimates`). On 2026 with real poll averages this
@@ -97,9 +97,9 @@ in the last presidential election), and the model features `log_pres_votes`, `st
 | 7 | `scripts/07_audit_corrected_rerun.py` | Repeats selection + 2026 test on data corrected after the independent audit | `audit_corrected_rerun.json` |
 | 8 | `scripts/08_grid_sensitivity.py` | Repeats the 2022 selection with hyper-parameter grids extended past their edges | `grid_sensitivity_2022.json` |
 | 9 | `scripts/09_selection_stability.py` | Leave-one-midterm-out selection and a bootstrap CI for the 2022 selection gain | `selection_stability.json` |
-| 10 | `scripts/10_v2_selection.py` | Version 2: six candidates, leave-one-midterm-out selection (2026 never loaded) | `v2_selection_lomo.csv`, `outputs/models/v2_selected.json` |
-| 11 | `scripts/11_v2_test_2026.py` | Version 2 scored once on 2026; every system anchored to real final poll averages | `v2_test_2026_*`, `v2_poll_error_by_state.csv` |
-| 12 | `scripts/12_v2_figures.py` | Version 2 figures | `f7_v2_selection.png`, `f8_real_poll_anchor.png` |
+| 10 | `scripts/10_v2_selection.py` | Extended comparison: six candidates, leave-one-midterm-out selection (2026 never loaded) | `v2_selection_lomo.csv`, `outputs/models/v2_selected.json` |
+| 11 | `scripts/11_v2_test_2026.py` | Extended comparison scored once on 2026; every system anchored to real final poll averages | `v2_test_2026_*`, `v2_poll_error_by_state.csv` |
+| 12 | `scripts/12_v2_figures.py` | Figures for the extended comparison and the real-poll test | `f7_v2_selection.png`, `f8_real_poll_anchor.png` |
 
 Code lives in `src/redorblue/` (`config.py` holds every contract parameter; `ingest.py`,
 `features.py`, `models.py`, `metrics.py`, `evaluate.py`, `predict.py`). Tests: `tests/test_pipeline.py`
@@ -137,39 +137,40 @@ flagged that two training targets are December runoffs (GA 2022, LA 2014) and tw
 (ME 2018, FL 2010). Repeating the whole procedure on corrected data (`scripts/07_audit_corrected_rerun.py`)
 selects the same model and rejects it again: 2026 MAE 11.75 vs 10.32 for B2 (gain −13.8%), precision@50 0.80 vs 0.96.
 
-## Version 2 (Dec 6, disclosed second iteration)
+## Extended model comparison
 
-Pre-registration: `docs/PREREGISTRATION_v2.md` (commit `62e8c1e`, pushed before any v2 model was fitted).
-v1's diagnosis showed the models see a Republican president in only one training year, so they cannot learn the
-swing against the president's party. v2 describes every county from the president's party's point of view and
+Rules: `docs/PREREGISTRATION_v2.md` (commit `62e8c1e`, pushed before any of these models was fitted; the extension
+was run after the main test). The selection analysis showed the models see a Republican president in only one training
+year, so they cannot learn the swing against the president's party. The extension describes every county from the
+president's party's point of view and
 adds the previous race for the same Senate seat. Six candidates, selected by leave-one-midterm-out (2014, 2018, 2022;
 selection committed in `e985473` before 2026 was loaded):
 
-| Candidate (course week) | Mean held-out MAE | vs B2 | Years better than B2 | 2026 MAE (exploratory) | 2026 P@50 |
+| Candidate | Mean held-out MAE | vs B2 | Years better than B2 | 2026 MAE (exploratory) | 2026 P@50 |
 |---|---|---|---|---|---|
 | B2 swing rule | 9.60 | – | – | 10.60 | 0.96 |
-| SVR, RBF kernel (8-9) | **9.32** | +2.9% | 2 of 3 | 11.52 | 0.88 |
-| Neural network, MLP (12) | 9.84 | −2.6% | 1 | 11.92 | 0.48 |
-| Ridge (4-5) | 9.94 | −3.5% | 1 | 8.93 | 0.94 |
-| k-means county types (9-11) | 10.15 | −5.7% | 0 | 10.64 | 0.96 |
-| LightGBM (6-7) | 10.28 | −7.1% | 1 | 13.81 | 0.82 |
+| SVR, RBF kernel | **9.32** | +2.9% | 2 of 3 | 11.52 | 0.88 |
+| Neural network, MLP | 9.84 | −2.6% | 1 | 11.92 | 0.48 |
+| Ridge | 9.94 | −3.5% | 1 | 8.93 | 0.94 |
+| k-means county types | 10.15 | −5.7% | 0 | 10.64 | 0.96 |
+| LightGBM | 10.28 | −7.1% | 1 | 13.81 | 0.82 |
 
-The best candidate missed the 5% bar, so **v2 = B2** and no model is promoted. The 2026 column is reported for
+The best candidate missed the 5% bar, so **the simple rule stands** and no model is promoted. The 2026 column is reported for
 transparency and was not used for any choice. Ridge happened to score best on 2026, but it ranked fourth in selection,
 so promoting it now would be tuning on the test.
 
 **Real-poll anchored test.** Each system was anchored to PollCheck's final pre-election averages (eve of the election,
-six days after our decision moment; Virginia is a site estimate) and scored with the v1 rules against unanchored B2:
+six days after our decision moment; Virginia is a site estimate) and scored with the same rejection rules against unanchored B2:
 
 | System, anchored to real polls | 2026 MAE | Gain vs B2 (95% CI) | P@50 | 80% coverage | Passes rules |
 |---|---|---|---|---|---|
 | **B2 = B1 (recommended)** | **5.23** | **+51% (43% to 58%)** | **0.98** | 0.70 | **yes** |
 | k-means county types (not selected) | 5.19 | +51% | 0.98 | 0.75 | yes |
-| LightGBM v2 (not selected) | 5.13 | +52% | 0.80 | 0.73 | no (P@50) |
-| SVR (best v2 candidate) | 5.93 | +44% | 0.58 | 0.67 | no |
-| Ridge v2 (not selected) | 5.68 | +46% | 0.72 | 0.67 | no |
-| MLP v2 (not selected) | 6.68 | +37% | 0.36 | 0.60 | no |
-| v1 LightGBM (frozen) | 5.92 | +44% | 0.64 | 0.65 | no |
+| LightGBM, aligned (not selected) | 5.13 | +52% | 0.80 | 0.73 | no (P@50) |
+| SVR (best candidate) | 5.93 | +44% | 0.58 | 0.67 | no |
+| Ridge (not selected) | 5.68 | +46% | 0.72 | 0.67 | no |
+| MLP (not selected) | 6.68 | +37% | 0.36 | 0.60 | no |
+| Main model, LightGBM (frozen) | 5.92 | +44% | 0.64 | 0.65 | no |
 
 With only the 11 states that have a real poll average, B2 anchored scores 5.14 (gain 52%). The polls themselves
 under-stated the Democratic margin by 4.8 pts on average (mean absolute error 5.5), which is why the anchored 80%

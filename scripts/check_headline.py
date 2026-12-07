@@ -24,7 +24,7 @@ checks = [  # (what, reproduced, value in the report)
     ("B2 swing rule, 2026 county error (points)", round(mae["B2"], 2), 10.60),
     ("v1 LightGBM, precision at 50", round(p50["Selected"], 2), 0.84),
     ("B2 swing rule, precision at 50", round(p50["B2"], 2), 0.96),
-    ("Version 2 selection", v2["selected"], "B2"),
+    ("Extended comparison selection", v2["selected"], "B2"),
     ("B2 anchored to real polls, 2026 county error", round(a["margin_mae_pp"], 2), 5.23),
     ("B2 anchored to real polls, precision at 50", round(a["precision_at_50"], 2), 0.98),
 ]

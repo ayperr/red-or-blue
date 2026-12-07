@@ -7,13 +7,14 @@ Each member reviews and confirms their own statement before submission. AI assis
 Led modeling and statistical validation with Emile: defined the evaluation contract and rejection rules,
 chose 2026 as the primary sealed test, selected and obtained the data (MEDSL downloads, Census API pull with
 the release-timing rule), set the design of the pipeline (features, baselines, experiments, bootstrap,
-robustness) and directed and reviewed its implementation with AI assistance, initiated version 2, reproduced the
+robustness) and directed and reviewed its implementation with AI assistance, initiated the extended model comparison, reproduced the
 full pipeline on her own laptop, and owns the repository and submission.
 
 **Emile Moyson — back end (analysis and modeling).**
 Worked with Ayper on the analysis and model choice: the candidate models from class in both versions
-(regularized linear, GAM and LightGBM in version 1; SVM, clustering and neural networks in version 2), the feature
-groups and ablation design, and interpreting the 2022 backtest, the 2026 rejection and the version 2 results,
+(regularized linear, GAM and LightGBM in the main analysis; SVM, clustering and neural networks in the extended
+comparison), the feature
+groups and ablation design, and interpreting the 2022 backtest, the 2026 rejection and the extended comparison,
 including the state-shock and education-pattern failure analysis.
 
 **Randall Brown — front end (visualization, writing, presentation).**

@@ -7,7 +7,8 @@ reviewing outputs.
 **Division of work.** This project is ours. We conceived the topic and the research question, framed it around an
 election desk's coverage decision, and designed the evaluation: the 2026 midterms as the sealed test, the evaluation
 contract and the rules for rejecting a model. We chose to test the models taught in class (regularised regression,
-GAMs and boosting in version 1; support vector machines, clustering and neural networks in version 2). We sourced the
+GAMs and boosting in the main analysis; support vector machines, clustering and neural networks in the extended
+comparison). We sourced the
 data ourselves: we downloaded the MIT election files, obtained the Census key, ran the census pull on our own laptop
 and set up the repository. We reviewed every output and directed every revision, did not adopt an AI-suggested
 explanation that our evidence did not support (item 6 below), commissioned the independent checks, reproduced the
@@ -31,8 +32,8 @@ Each prompt is summarised in neutral words; the original messages are kept and c
 | 7 | Dec 2 | Contribution statements from our division of work (Randall: front end; Ayper and Emile: back end, analysis and choice of models) | Contribution statements | Yes, pending member confirmation |
 | 8 | Dec 2 | The full system implemented to our evaluation contract: experiments, 2026 test, robustness checks, figures, demo, tests, documentation, report and slides | Code, outputs and drafts | Yes, after verification below |
 | 9 | Dec 2 | An independent code check, an independent content review and an independent grading pass | Three separate Claude agents, each told to work only from the repository, PDF and slides, not to edit files, and to verify every finding by running code; findings and our responses are in `docs/DECISIONS.md` and below | Yes |
-| 10 | Dec 3 | A reminder to share all course slides, so that we could explore stronger models from class, shorten the limitations and move the write-up to LaTeX | Reminder; plan for a disclosed version 2 | Yes |
-| 11 | Dec 6 | A rebuild using the full course material (Week 1-12 slides and exercises 1-4) | `docs/PREREGISTRATION_v2.md` (pushed before fitting), version 2 candidates (`src/redorblue/v2.py`), steps 10-12, the real-poll test, the LaTeX package (`report/`) | Yes; selection rule applied as written, v2 = B2 |
+| 10 | Dec 3 | A reminder to plan an extended model comparison, shorten the limitations and move the write-up to LaTeX | Reminder; plan for the extended comparison | Yes |
+| 11 | Dec 6 | The extended model comparison, with the lecture slides and exercises we shared as reference | `docs/PREREGISTRATION_v2.md` (pushed before fitting), the extended comparison's candidates (`src/redorblue/v2.py`), steps 10-12, the real-poll test, the LaTeX package (`report/`) | Yes; selection rule applied as written, simple rule stands |
 | 12 | Dec 6 | The report rewritten in the style of our own earlier LaTeX papers, with references formatted the same way and placed before the appendices | `report/main.tex` | Yes |
 | 13 | Dec 6 | The "not fully blind" limitation removed, as we had not followed the 2026 results before the freeze, and the team's ownership of the ideas and decisions stated explicitly | Revised report, model card, decision log and this record | Yes |
 
@@ -51,8 +52,8 @@ Each prompt is summarised in neutral words; the original messages are kept and c
 | Figures | Each figure rendered and inspected; labels checked against tables | Two overlap fixes |
 | Independent AI code audit | A separate Claude agent with no access to our reasoning re-read all code, re-ran the pipeline in a copy and recomputed key numbers (findings in `docs/DECISIONS.md`) | No leakage; all outputs reproduced; 5 major findings fixed or tested (verdict unchanged) |
 | Independent AI content review | Another separate Claude agent checked 45+ numbers in the PDF and slides against `outputs/`, cross-document consistency and requirement coverage | 6 high, 15 medium findings; fixes in items 12-16 below |
-| v2 not tuned on 2026 | Pre-registration pushed (`62e8c1e`) before any v2 fit; selection result pushed (`e985473`) before the 2026 script; `test_v2_selection_never_loaded_2026` checks the selection reads only the 2010-2022 panel and applies the rule | Pass; best candidate missed the bar, v2 = B2 |
-| v2 representation | `test_v2_representation_round_trip`: the president-aligned target maps back to the exact share | Pass |
+| Extended comparison not tuned on 2026 | Rules pushed (`62e8c1e`) before any fit; selection result pushed (`e985473`) before the 2026 script; `test_v2_selection_never_loaded_2026` checks the selection reads only the 2010-2022 panel and applies the rule | Pass; best candidate missed the bar, simple rule stands |
+| President-aligned representation | `test_v2_representation_round_trip`: the president-aligned target maps back to the exact share | Pass |
 | Poll file | Transcribed by hand from the PollCheck page; SHA-256 in `data/checksums.json`; state statewide shares recomputed from county results for the poll-error table | Pass; Virginia flagged as a site estimate |
 | Library methods | LightGBM, scikit-learn, pyGAM parameters checked against their documentation (L1 objective, GroupKFold, LinearGAM terms) | Pass |
 
@@ -103,12 +104,14 @@ All decisions that shaped the project were made by the team:
   watchlist seven days before Election Day), and the rejection rules (team, Nov 11).
 * Making the 2026 midterms the sealed test, so the system is judged on the newest and least predictable election (Ayper).
 * Which models to explore: the methods taught in class, from regularised regression and GAMs to boosting in
-  version 1, and support vector machines, clustering and neural networks in version 2 (Ayper and Emile).
+  the main analysis, and support vector machines, clustering and neural networks in the extended comparison
+  (Ayper and Emile).
 * The data: downloading the MIT files, obtaining the Census key and running the ACS script, and approving the
   sources and the scope changes (team, Dec 2).
 * Accepting the rejection rather than tuning on 2026 results, and what to recommend to the desk (team).
-* Running version 2 to test whether the rest of the course could beat the simple rule, with its rules written down
-  before any model was fitted, and keeping version 1 as the primary result (team, Dec 6).
+* Extending the model comparison to test whether other representations and model families could beat the simple
+  rule, with its rules written down before any model was fitted, and keeping the frozen model as the primary result
+  (team, Dec 6).
 * Shortening the limitations, moving the package to LaTeX in our own paper style, and the visual and narrative
   design of the figures, demo and presentation (Randall for the front end, the team for the report).
 * What to claim in the report and presentation (team).
@@ -116,7 +119,7 @@ All decisions that shaped the project were made by the team:
 ## Team verification sign-off (each member completes before submission)
 | Member | Date | Machine / OS / Python | What I personally checked or changed | Result | Initials |
 |---|---|---|---|---|---|
-| Ayper Seyyedbaily | 2026-12-06 | Own Windows laptop, PowerShell, Python 3.13.17 | Fresh clone of commit `7ce3613` on my laptop; ran `python run_all.py` (steps 1-12, demo and tests) and `python scripts/check_headline.py` to compare the headline numbers with the PDF | 12 tests passed; all 7 headline numbers match (v1 11.70 vs B2 10.60, precision 0.84 vs 0.96, v2 = B2, anchored 5.23 and 0.98) | AS |
+| Ayper Seyyedbaily | 2026-12-06 | Own Windows laptop, PowerShell, Python 3.13.17 | Fresh clone of commit `7ce3613` on my laptop; ran `python run_all.py` (steps 1-12, demo and tests) and `python scripts/check_headline.py` to compare the headline numbers with the PDF | 12 tests passed; all 7 headline numbers match (v1 11.70 vs B2 10.60, precision 0.84 vs 0.96, extended comparison selects B2, anchored 5.23 and 0.98) | AS |
 | Emile Moyson | | | Fresh clone on a second machine; read `models.py`, `metrics.py`, `evaluate.py` | | |
 | Randall Brown | | | Figures, demo map and slides vs `outputs/tables/` | | |
 

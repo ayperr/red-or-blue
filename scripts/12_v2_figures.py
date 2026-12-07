@@ -1,4 +1,4 @@
-"""Step 12: figures for version 2 and the real-poll test (PNG, 200 dpi).
+"""Step 12: figures for the extended model comparison and the real-poll test (PNG, 200 dpi).
 
     python scripts/12_v2_figures.py
 """
@@ -54,7 +54,7 @@ ax.set_yticks(y, [NAMES[c] for c in lomo.candidate])
 ax.set_xlabel("County-margin error, points (leave one midterm out)")
 ax.set_ylim(-0.6, len(lomo) - 0.1)
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=8.5, ncol=4)
-title(ax, "Version 2: no course model beats the swing rule by the 5% bar",
+title(ax, "No model in the extended comparison beats the swing rule by 5%",
       "Each midterm held out in turn; 2026 never loaded. Best: SVR, 2.9% better than B2.")
 fig.tight_layout()
 fig.savefig(C.FIGURES / "f7_v2_selection.png")
@@ -68,8 +68,8 @@ an = {r["system"].replace(" anchored to polls", "").replace(" (= B1 anchored)", 
 v1_un = json.loads((C.TABLES / "test_2026_results.json").read_text())
 v1_un = {r["system"]: r["margin_mae_pp"] for r in v1_un["summary"]}["Selected"]
 rows = [("B2 swing rule (= B1 once anchored)", un["B2"], an["B2"]),
-        ("v1 LightGBM (frozen, Dec 2)", v1_un, an["v1 LightGBM"]),
-        ("v2 SVR (best course model)", un["V2-S"], an["V2-S"])]
+        ("Main model, LightGBM (frozen)", v1_un, an["v1 LightGBM"]),
+        ("SVR (best of extended comparison)", un["V2-S"], an["V2-S"])]
 fig, ax = plt.subplots(figsize=(8, 3.7))
 y = np.arange(len(rows))[::-1]
 h = 0.36
