@@ -8,7 +8,7 @@ Led modeling and statistical validation with Emile: defined the evaluation contr
 chose 2026 as the primary sealed test, selected and obtained the data (MEDSL downloads, Census API pull with
 the release-timing rule), set the design of the pipeline (features, baselines, experiments, bootstrap,
 robustness) and directed and reviewed its implementation with AI assistance, initiated the extended model comparison, reproduced the
-full pipeline on her own laptop, and owns the repository and submission.
+full pipeline on his own laptop, and owns the repository and submission.
 
 **Emile Moyson — back end (analysis and modeling).**
 Worked with Ayper on the analysis and model choice: the candidate models from class in both versions
