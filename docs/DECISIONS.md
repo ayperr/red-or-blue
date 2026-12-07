@@ -114,6 +114,8 @@ CO and AR misses were county-level).
   CI 43-58%), P@50 0.98 vs 0.96: the recommended configuration passes all three rejection rules on real data.
   Caveats: the averages are from the eve of the election, six days after the decision moment; Virginia is a site
   estimate (without it: 5.14 vs 10.68); the 80% anchored interval covered 70%.
+* **Deviation from the written rules.** They said Virginia, which has only a site estimate, would be reported
+  separately. The headline includes it, with the result for the 11 states with a real poll average reported alongside.
 * **Timing.** The extension was run after the main test, so its 2026 scores are exploratory; the frozen LightGBM
   stays the primary result.
 

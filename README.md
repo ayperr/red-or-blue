@@ -10,7 +10,7 @@ with an 80% interval and the probability that the county **flips** or posts a **
 and ranks counties into the watchlist.
 
 **Result in one line.** The LightGBM model we selected on the 2022 backtest (error 5.03 vs 7.04 for the
-swing baseline there, 29% lower) was **rejected by our pre-registered rules on the sealed 2026 test**:
+swing baseline there, 29% lower) was **rejected by the rules we fixed before the test, on the sealed 2026 test**:
 county-margin error 11.7 pts vs 10.6 for the uniform midterm-swing rule (B2), precision@50 0.84 vs 0.96.
 The state-level part of the error (the size of the wave in each state) accounts for 76% of its squared error.
 An **extended model comparison** (support vector machines, k-means county types, neural networks) on a
@@ -20,7 +20,7 @@ was loaded, found no candidate that beat B2 by the 5% bar (best: SVR, 2.9%), so 
 **Recommendation, now tested on real data.** Shift each county's last presidential result so that every state
 matches its **final pre-election polling average** (`--state-estimates`). On 2026 with real poll averages this
 cuts county error from 10.6 to **5.2 pts** (gain 51%, state-clustered 95% CI 43-58%) and raises precision@50 from
-0.96 to **0.98**, passing all three rejection rules; every county model anchored the same way does no better.
+0.96 to **0.98**, passing all three rejection rules; no county model anchored the same way improves on it materially.
 Full write-up: `RedOrBlue_Capstone_Final_Package.pdf` (LaTeX source in `report/`).
 
 ---
@@ -89,7 +89,7 @@ in the last presidential election), and the model features `log_pres_votes`, `st
 | 0 | `scripts/00_pull_acs.py` | Pulls ACS 5-year county data (needs free Census key; already done, output committed) | `data/raw/acs/` |
 | 0 | `scripts/00_download_data.py` | Verifies (or `--fetch` re-downloads) raw files against SHA-256 | console |
 | 1 | `scripts/01_build_dataset.py` | Builds the leakage-safe county x midterm panel; data audit | `data/processed/panel_2010_2022.csv`, `outputs/tables/audit_*` |
-| 2 | `scripts/02_backtest_2022.py` | Baselines + experiments E1-E3 on 2022; pre-registered selection | `experiments_backtest_2022.csv`, `outputs/models/selected_model.json` |
+| 2 | `scripts/02_backtest_2022.py` | Baselines + experiments E1-E3 on 2022; selection by the rules fixed in advance | `experiments_backtest_2022.csv`, `outputs/models/selected_model.json` |
 | 3 | `scripts/03_test_2026.py` | Sealed 2026 test of the frozen choice; rejection rules; slices | `test_2026_*`, `outputs/predictions/` |
 | 4 | `scripts/04_robustness.py` | Leave-one-state-out, data subsets, training window, seeds, weighting, drift, source check | `robustness_2026.csv`, `diagnostic_*` |
 | 5 | `scripts/05_posthoc.py` | Post-hoc diagnoses (not eligible for selection) | `posthoc_2026.json` |

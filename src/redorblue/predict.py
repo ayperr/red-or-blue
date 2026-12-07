@@ -112,6 +112,9 @@ def main(argv=None):
     if missing:
         raise SystemExit(f"Input is missing columns: {missing}")
     df["county_fips"] = df.county_fips.str.zfill(5)
+    # large-swing cut of the whole test year, so scoring a few states uses the same event as the report
+    swing_cut = (float((df.share - df.pres_prev).abs().quantile(C.LARGE_SWING_QUANTILE))
+                 if "share" in df.columns else None)
     if a.states:
         df = df[df.state_po.isin([s.upper() for s in a.states])]
     if df.empty:
@@ -141,10 +144,11 @@ def main(argv=None):
           "or targeting groups; see MODEL_CARD.md.")
     if "share" in df.columns:
         sc = df.merge(out[["county_fips", "forecast_dem_share", "p_flip_or_large_swing"]], on="county_fips")
-        ev = M.event(sc)
+        ev = M.event(sc, threshold=swing_cut)
         prec, _ = M.precision_at_k(sc.p_flip_or_large_swing.to_numpy(), ev, min(a.top, len(sc)))
         print(f"Scored against actual results: margin MAE {M.margin_mae(sc.share, sc.forecast_dem_share):.1f} pts, "
-              f"precision@{min(a.top, len(sc))} {prec:.2f}")
+              f"precision@{min(a.top, len(sc))} {prec:.2f} "
+              f"({int(ev.sum())} of {len(sc)} counties met the watch event, so a random list would score {ev.mean():.2f})")
     print(f"Files written to {od}/ (forecast CSV, watchlist CSV, interactive map HTML)")
 
 

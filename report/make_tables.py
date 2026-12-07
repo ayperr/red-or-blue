@@ -4,6 +4,7 @@
     cd report && latexmk -pdf main.tex
 """
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -177,7 +178,7 @@ rr.append(["corrected training data", "runoffs and races without both parties fi
            str(aud["rows_by_year"]["2026"]), f2(aud["test_2026"]["selected_mae"]), f2(aud["test_2026"]["B2_mae"]),
            pc(aud["test_2026"]["bootstrap_vs_B2"]["rel_gain"])])
 table("tab_robust", ["Test", "Variant", "n", "Model MAE", "B2 MAE", "Gain vs B2"],
-      [[c.replace("%", r"\%") if isinstance(c, str) else c for c in r] for r in rr], "p{3.2cm} X r r r r")
+      [[re.sub(r"(?<!\\)%", r"\\%", c) if isinstance(c, str) else c for c in r] for r in rr], "p{3.2cm} X r r r r")
 
 # ---- v2 selection
 NM = {"B2": ("B2 swing rule (baseline)",), "V2-R": ("Ridge on the deviation from B2",),

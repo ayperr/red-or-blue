@@ -32,7 +32,7 @@
 | Precision@50 (selected / B2) | 0.48 / 0.34 | 0.84 / 0.96 |
 | 80% interval coverage (selected) | 1.00 (too wide) | 0.74 |
 
-Rejected on 2026 by all three pre-registered rules. Repeating selection and test on audit-corrected data
+Rejected on 2026 by all three rejection rules fixed before the test. Repeating selection and test on audit-corrected data
 (runoffs and non-D-vs-R contests fixed) gives the same model and the same verdict: 11.75 vs 10.32, P@50 0.80 vs 0.96. Robust to removing any one state except Texas
 (+6%, still below the 10% bar), to seeds, training windows, vote weighting, excluding special elections,
 small counties and counties still counting.
@@ -67,7 +67,7 @@ on average, the interval covered 70% of counties instead of 80%; the desk should
 **Coverage equity:** ranking by flip probability steers reporters away from safe, small and
 minority-majority counties; desks should reserve coverage for them on other grounds.
 
-Twelve 2026 test states (those with machine-readable county feeds); unofficial counts; four training
-midterms; no candidate or campaign-finance inputs; polls tested in one cycle only and from the eve of the election
+Twelve 2026 test states (those with machine-readable county feeds); unofficial counts; three training
+midterms in the final fit; no candidate or campaign-finance inputs; polls tested in one cycle only and from the eve of the election
 (six days after the decision moment); Alaska and Hawaii excluded. No 2026 county result was used in any choice
 before the freeze (see `docs/DECISIONS.md`).

@@ -13,12 +13,13 @@ def margin_mae(y, yhat):
     return float(200 * np.mean(np.abs(np.asarray(yhat) - np.asarray(y))))
 
 
-def event(df: pd.DataFrame, share_col="share") -> np.ndarray:
+def event(df: pd.DataFrame, share_col="share", threshold=None) -> np.ndarray:
     """Counties the desk should have covered: the winner differs from the county's last
-    presidential winner (flip), or the swing is in the top 10% of the test year."""
+    presidential winner (flip), or the swing is in the top 10% of the test year. `threshold`
+    (an absolute share swing) fixes the large-swing cut, e.g. when scoring a subset of states."""
     flip = (df[share_col] > 0.5) != (df["pres_prev"] > 0.5)
     sw = (df[share_col] - df["pres_prev"]).abs()
-    large = sw >= sw.quantile(C.LARGE_SWING_QUANTILE)
+    large = sw >= (sw.quantile(C.LARGE_SWING_QUANTILE) if threshold is None else threshold)
     return (flip | large).to_numpy()
 
 
