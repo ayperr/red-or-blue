@@ -34,7 +34,10 @@ for what, got, want in checks:
     ok &= same
     print(f"{'MATCH' if same else 'DIFFERENT':9}  {what}: {got}  (report: {want})")
 
-commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+try:
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+except FileNotFoundError:  # git installed but not on this window's PATH
+    commit = "unknown (run: git rev-parse --short HEAD)"
 print()
 print("All headline numbers match the report." if ok else "Some numbers differ: send this output to the team.")
-print(f"For your sign-off row: commit {commit}, {platform.system()} {platform.release()}, Python {sys.version.split()[0]}")
+print(f"For your sign-off row: commit {commit or 'unknown'}, {platform.system()} {platform.release()}, Python {sys.version.split()[0]}")
