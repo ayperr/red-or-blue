@@ -24,7 +24,7 @@ live-demo flow.
 
 Each member adds below one concrete thing they personally verified or changed, then initials:
 - Ayper: reproduced the full pipeline from a fresh clone on my own Windows laptop (commit `7ce3613`); all 12 tests passed and every headline number matched the report (AS)
-- Emile: ______________________ (  )
+- Emile: reproduced the full pipeline from a fresh clone on my MacBook Air (macOS 26.6.2, Apple silicon, Python 3.12.13, commit `02af951`); all 12 tests passed and every headline number matched. Found that macOS needs `brew install libomp` before LightGBM will run (EM)
 - Randall: ____________________ (  )
 
 *Change from the team contract:* the contract assigned data engineering to Randall and news sentiment and the
