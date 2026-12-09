@@ -3,22 +3,22 @@
 Each member reviews and confirms their own statement before submission. AI assistance is recorded in
 `AI_USE.md`; every member is responsible for understanding and defending the whole system.
 
-**Ayper Seyyedbaily — back end (analysis and modeling), project lead.**
-Led modeling and statistical validation with Emile: defined the evaluation contract and rejection rules,
+**Ayper Seyyedbaily: back end (analysis and modelling), project lead.**
+Led modelling and statistical validation with Emile: defined the evaluation contract and rejection rules,
 chose 2026 as the primary sealed test, selected and obtained the data (MEDSL downloads, Census API pull with
 the release-timing rule), set the design of the pipeline (features, baselines, experiments, bootstrap,
 robustness) and directed and reviewed its implementation with AI assistance, initiated the extended model comparison, reproduced the
 full pipeline on his own laptop, and owns the repository and submission.
 
-**Emile Moyson — back end (analysis and modeling).**
-Worked with Ayper on the analysis and model choice: the candidate models from class in both versions
-(regularized linear, GAM and LightGBM in the main analysis; SVM, clustering and neural networks in the extended
+**Emile Moyson: back end (analysis and modelling).**
+Worked with Ayper on the analysis and model choice: the candidate models
+(regularised linear, GAM and LightGBM in the main analysis; SVM, clustering and neural networks in the extended
 comparison), the feature
 groups and ablation design, and interpreting the 2022 backtest, the 2026 rejection and the extended comparison,
 including the state-shock and education-pattern failure analysis.
 
-**Randall Brown — front end (visualization, writing, presentation).**
-Responsible for how the work is shown and told: the visualization approach (figures, county map, demo
+**Randall Brown: front end (visualisation, writing, presentation).**
+Responsible for how the work is shown and told: the visualisation approach (figures, county map, demo
 output), the written narrative of the report, and the design and structure of the final presentation and
 live-demo flow.
 
