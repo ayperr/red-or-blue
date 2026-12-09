@@ -70,12 +70,16 @@ b2_hat = preds["B2"]
 polls = pd.read_csv(C.RAW / "polls" / "pollcheck_final_2026_senate.csv")
 poll_share = {r.state_po: 0.5 + r.dem_margin_pts / 200 for r in polls.itertuples()}
 real_polls = {s: v for s, v in poll_share.items() if not polls.set_index("state_po").loc[s, "is_estimate"]}
+# benchmark: the exact 2026 statewide result (vote-weighted), which no desk could know in advance
+w = (test.dem_votes + test.rep_votes).to_numpy()
+actual_state = {s: float(np.average(g.share, weights=w[g.index])) for s, g in test.groupby("state_po")}
 anch_rows, anch_preds = [], {}
 systems = [("B2 anchored to polls (= B1 anchored)", b2_hat, fitted["B2"][0])]
 systems += [(f"{c} anchored to polls", preds[c], fitted[c][0]) for c in v2.CANDIDATES if c != "B2"]
 systems += [("v1 LightGBM anchored to polls", preds["v1 LightGBM (frozen)"], None)]
 for name, base, model_for_resid in systems:
-    for label, est in [("all 12 states (VA = estimate)", poll_share), ("11 states with a real poll average", real_polls)]:
+    for label, est in [("all 12 states (VA = estimate)", poll_share), ("11 states with a real poll average", real_polls),
+                       ("exact 2026 statewide result (benchmark)", actual_state)]:
         k = test.state_po.isin(est.keys()).to_numpy()
         ya = M.anchor_to_states(test, base, est)
         # within-state LOYO residuals of the base system (v1 has no v2 refit, so B2's are used)
@@ -101,8 +105,6 @@ for name, base, model_for_resid in systems:
 anch = pd.DataFrame(anch_rows)
 
 # poll error by state (statewide two-party D share, vote-weighted actual)
-w = (test.dem_votes + test.rep_votes).to_numpy()
-actual_state = {s: float(np.average(g.share, weights=w[g.index])) for s, g in test.groupby("state_po")}
 poll_err = pd.DataFrame({"state": list(poll_share), "poll_dem_margin": [200 * poll_share[s] - 100 for s in poll_share],
                          "actual_dem_margin": [200 * actual_state[s] - 100 for s in poll_share]})
 poll_err["poll_error_pts"] = poll_err.poll_dem_margin - poll_err.actual_dem_margin

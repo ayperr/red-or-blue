@@ -57,7 +57,7 @@ for any choice.
    county error (6.0) is worse than a uniform shift (4.8). With a realistic statewide estimate (simulated
    polling error SD 4 margin pts, counties weighted by 2024 votes), B2 anchored scores MAE 6.3 and precision@50
    0.96; the model anchored 7.3 and 0.74 (post-hoc P3).
-4. **Interval calibration varies by year.** 80% intervals covered 97-100% in 2022 (too wide) and 74% in 2026.
+4. **Interval calibration varies by year.** 80% intervals covered 100% in 2022 (too wide) and 74% in 2026.
 
 ## Limitations
 **Anchored mode:** the 80% interval and event probability use within-state leave-one-year-out errors (statewide level

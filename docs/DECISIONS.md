@@ -103,7 +103,7 @@ CO and AR misses were county-level).
 * **Why.** The selection analysis (step 9) showed a structural problem: one training year with a Republican
   president. The team extended the comparison to a president-aligned representation and further model families
   (support vector machines, clustering, neural networks), and shortened the limitations list.
-* **Rules** (`docs/PREREGISTRATION_v2.md`, pushed `62e8c1e` before any fit): president-aligned representation, six
+* **Rules** (`docs/PREREGISTRATION_v2.md`, pushed `62e8c1e` before the selection was committed): president-aligned representation, six
   candidates, leave-one-midterm-out selection with a 5% bar and a 2-of-3-years rule.
 * **Selection** (step 10, pushed `e985473` before the 2026 script): SVR best at 9.32 vs B2 9.60 (+2.9%, better in
   2014 and 2022, worse in 2018). Below the bar, so the simple rule stands. Feature-group ablation is not run when no

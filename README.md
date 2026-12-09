@@ -14,18 +14,19 @@ swing baseline there, 29% lower) was **rejected by the rules we fixed before the
 county-margin error 11.7 pts vs 10.6 for the uniform midterm-swing rule (B2), precision@50 0.84 vs 0.96.
 The state-level part of the error (the size of the wave in each state) accounts for 76% of its squared error.
 An **extended model comparison** (support vector machines, k-means county types, neural networks) on a
-president's-party representation, with its selection rule pushed before any fit and its selection pushed before 2026
-was loaded, found no candidate that beat B2 by the 5% bar (best: SVR, 2.9%), so the simple rule stands.
+president's-party representation, with its selection rule pushed before its selection was committed, and the selection pushed before the
+2026 scoring script was committed, found no candidate that beat B2 by the 5% bar (best: SVR, 2.9%), so the simple rule stands.
 
 **Recommendation, now tested on real data.** Shift each county's last presidential result so that every state
 matches its **final pre-election polling average** (`--state-estimates`). On 2026 with real poll averages this
 cuts county error from 10.6 to **5.2 pts** (gain 51%, state-clustered 95% CI 43-58%) and raises precision@50 from
 0.96 to **0.98**, passing all three rejection rules; no county model anchored the same way improves on it materially.
-Full write-up: `RedOrBlue_Capstone_Final_Package.pdf` (LaTeX source in `report/`).
+Full write-up: the submitted PDF `RedOrBlue_Capstone_Final_Package.pdf` (not stored here; rebuild it from `report/` with
+`python report/make_tables.py`, then `latexmk -pdf main.tex` inside `report/`).
 
 ---
 
-## Quick start (fresh clone, about 18 minutes)
+## Quick start (fresh clone, about 20 minutes)
 
 ```bash
 git clone https://github.com/ayperr/red-or-blue.git
@@ -33,7 +34,7 @@ cd red-or-blue
 git checkout v1.0-final            # the immutable release named in the submission
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements.txt   # macOS: run `brew install libomp` first (LightGBM needs OpenMP)
 python run_all.py                  # steps 1-12, the demo and the tests
 python scripts/check_headline.py   # compares the headline numbers with the report
 ```
@@ -139,12 +140,12 @@ selects the same model and rejects it again: 2026 MAE 11.75 vs 10.32 for B2 (gai
 
 ## Extended model comparison
 
-Rules: `docs/PREREGISTRATION_v2.md` (commit `62e8c1e`, pushed before any of these models was fitted; the extension
+Rules: `docs/PREREGISTRATION_v2.md` (commit `62e8c1e`, pushed before the selection was committed; the extension
 was run after the main test). The selection analysis showed the models see a Republican president in only one training
 year, so they cannot learn the swing against the president's party. The extension describes every county from the
 president's party's point of view and
 adds the previous race for the same Senate seat. Six candidates, selected by leave-one-midterm-out (2014, 2018, 2022;
-selection committed in `e985473` before 2026 was loaded):
+selection committed in `e985473` before the 2026 scoring script was committed; the selection script never reads 2026):
 
 | Candidate | Mean held-out MAE | vs B2 | Years better than B2 | 2026 MAE (exploratory) | 2026 P@50 |
 |---|---|---|---|---|---|
@@ -156,7 +157,7 @@ selection committed in `e985473` before 2026 was loaded):
 | LightGBM | 10.28 | −7.1% | 1 | 13.81 | 0.82 |
 
 The best candidate missed the 5% bar, so **the simple rule stands** and no model is promoted. The 2026 column is reported for
-transparency and was not used for any choice. Ridge happened to score best on 2026, but it ranked fourth in selection,
+transparency and was not used for any choice. Ridge happened to score best on 2026, but it ranked third of the five models in selection,
 so promoting it now would be tuning on the test.
 
 **Real-poll anchored test.** Each system was anchored to PollCheck's final pre-election averages (eve of the election,

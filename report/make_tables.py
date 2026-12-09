@@ -31,6 +31,7 @@ lomo, bsel = stab["leave_one_midterm_out"], stab["bootstrap_2022_lightgbm_vs_rid
 anch = {(r["system"], r["states"][:3]): r for r in v2t["anchored_real_polls_2026"]}
 A = anch[("B2 anchored to polls (= B1 anchored)", "all")]
 A11 = anch[("B2 anchored to polls (= B1 anchored)", "11 ")]
+AX = anch[("B2 anchored to polls (= B1 anchored)", "exa")]
 cand26 = {r["system"]: r for r in v2t["exploratory_candidates_2026"]}
 lomo_tab = pd.read_csv(T / "v2_selection_lomo.csv").set_index("candidate")
 commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=R, capture_output=True, text=True).stdout.strip() or "unknown"
@@ -93,6 +94,8 @@ M = {  # \newcommand names: letters only
     "AnchElevenMAE": f2(A11["margin_mae_pp"]), "AnchElevenBtwo": f2(A11["B2_unanchored_mae_pp"]),
     "AnchElevenGain": pc(A11["rel_gain_vs_B2"]), "AnchElevenP": f2(A11["precision_at_50"]),
     "AnchElevenBtwoP": f2(A11["B2_unanchored_precision_at_50"]),
+    "AnchExactMAE": f2(AX["margin_mae_pp"]), "AnchExactP": f2(AX["precision_at_50"]),
+    "RidgeHalf": f1(S["Ridge (all features)"]["interval_halfwidth_margin_pp"]),
     "PollBias": f1(v2t["mean_poll_error_pts"]).replace("-", "−"), "PollMAE": f1(v2t["mean_abs_poll_error_pts"]),
 }
 fp = v2s["fold_params"]
@@ -132,8 +135,8 @@ ids = ["B1", "B2", "E1a", "E1b", "E2a", "E2b", "E3a", "E3b", "E3c"]
 names = ["B1 persistence: last presidential share", "B2 uniform midterm swing vs president's party",
          "Ridge, all features + sign interactions", "Lasso, all features", "GAM (splines), all features",
          "LightGBM, all features", "LightGBM without ACS", "LightGBM without electoral history", "LightGBM, presidential results only"]
-outc = ["baseline", "baseline to beat", "best linear", "not kept", "not kept", r"selected (+8.9\% vs Ridge)",
-        "ACS kept (worse without)", "history dropped", "reference"]
+outc = ["baseline", "baseline to beat", "best linear", "not kept", "not kept", r"best nonlinear (+8.9\% vs Ridge)",
+        "ACS kept (worse without)", "selected: history dropped", "reference"]
 table("tab_backtest", ["ID", "System", "2022 MAE", "Bias", "P@50", "Outcome"],
       [[ids[i], names[i], f2(r.margin_mae_pp), sg(r.bias_margin_pp), f2(r.precision_at_50), outc[i]] for i, r in bt.iterrows()],
       "l X r r r l", hl=(7,))

@@ -101,6 +101,27 @@
       "passes_v1_rules": true
     },
     {
+      "system": "B2 anchored to polls (= B1 anchored)",
+      "states": "exact 2026 statewide result (benchmark)",
+      "n": 1236,
+      "margin_mae_pp": 5.354794271005973,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.49465393747826014,
+      "rel_gain_ci": [
+        0.3682067156225977,
+        0.6498756373942456
+      ],
+      "mae_diff_ci": [
+        3.6753830612038736,
+        7.100813238625425
+      ],
+      "precision_at_50": 0.98,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.6901294498381877,
+      "interval_halfwidth_margin_pp": 6.359601161784576,
+      "passes_v1_rules": true
+    },
+    {
       "system": "V2-R anchored to polls",
       "states": "all 12 states (VA = estimate)",
       "n": 1236,
@@ -139,6 +160,27 @@
       "precision_at_50": 0.64,
       "B2_unanchored_precision_at_50": 0.92,
       "coverage_80_within_state_interval": 0.6609247506799637,
+      "interval_halfwidth_margin_pp": 6.5738735953754635,
+      "passes_v1_rules": false
+    },
+    {
+      "system": "V2-R anchored to polls",
+      "states": "exact 2026 statewide result (benchmark)",
+      "n": 1236,
+      "margin_mae_pp": 7.763442271096434,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.2673434711477004,
+      "rel_gain_ci": [
+        0.0769070027498336,
+        0.4969919748825229
+      ],
+      "mae_diff_ci": [
+        0.7820153781674055,
+        5.426140441376691
+      ],
+      "precision_at_50": 0.68,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.5105177993527508,
       "interval_halfwidth_margin_pp": 6.5738735953754635,
       "passes_v1_rules": false
     },
@@ -185,6 +227,27 @@
       "passes_v1_rules": true
     },
     {
+      "system": "V2-K anchored to polls",
+      "states": "exact 2026 statewide result (benchmark)",
+      "n": 1236,
+      "margin_mae_pp": 5.415263714885092,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.48894727652722214,
+      "rel_gain_ci": [
+        0.358570822600196,
+        0.646473604848241
+      ],
+      "mae_diff_ci": [
+        3.618318377791681,
+        7.054540423461632
+      ],
+      "precision_at_50": 0.98,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.7241100323624595,
+      "interval_halfwidth_margin_pp": 7.080639600483152,
+      "passes_v1_rules": true
+    },
+    {
       "system": "V2-S anchored to polls",
       "states": "all 12 states (VA = estimate)",
       "n": 1236,
@@ -223,6 +286,27 @@
       "precision_at_50": 0.58,
       "B2_unanchored_precision_at_50": 0.92,
       "coverage_80_within_state_interval": 0.6627379873073436,
+      "interval_halfwidth_margin_pp": 6.734913978147255,
+      "passes_v1_rules": false
+    },
+    {
+      "system": "V2-S anchored to polls",
+      "states": "exact 2026 statewide result (benchmark)",
+      "n": 1236,
+      "margin_mae_pp": 6.365063249155953,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.39931218869058127,
+      "rel_gain_ci": [
+        0.25771397960511383,
+        0.5149126457012686
+      ],
+      "mae_diff_ci": [
+        2.1702781897032533,
+        5.91378858144874
+      ],
+      "precision_at_50": 0.78,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.593042071197411,
       "interval_halfwidth_margin_pp": 6.734913978147255,
       "passes_v1_rules": false
     },
@@ -269,6 +353,27 @@
       "passes_v1_rules": false
     },
     {
+      "system": "V2-G anchored to polls",
+      "states": "exact 2026 statewide result (benchmark)",
+      "n": 1236,
+      "margin_mae_pp": 5.951542559472964,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.4383372271377286,
+      "rel_gain_ci": [
+        0.29704706663948155,
+        0.5960269108612741
+      ],
+      "mae_diff_ci": [
+        2.691626498604319,
+        6.566828842772309
+      ],
+      "precision_at_50": 0.98,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.6254045307443366,
+      "interval_halfwidth_margin_pp": 6.591979168166702,
+      "passes_v1_rules": true
+    },
+    {
       "system": "V2-N anchored to polls",
       "states": "all 12 states (VA = estimate)",
       "n": 1236,
@@ -311,6 +416,27 @@
       "passes_v1_rules": false
     },
     {
+      "system": "V2-N anchored to polls",
+      "states": "exact 2026 statewide result (benchmark)",
+      "n": 1236,
+      "margin_mae_pp": 8.031605420375927,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.2420362072747294,
+      "rel_gain_ci": [
+        0.0677295133811422,
+        0.3897565737092219
+      ],
+      "mae_diff_ci": [
+        0.5857791988294747,
+        4.476150468881289
+      ],
+      "precision_at_50": 0.62,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.5097087378640777,
+      "interval_halfwidth_margin_pp": 7.007577086311198,
+      "passes_v1_rules": false
+    },
+    {
       "system": "v1 LightGBM anchored to polls",
       "states": "all 12 states (VA = estimate)",
       "n": 1236,
@@ -349,6 +475,27 @@
       "precision_at_50": 0.64,
       "B2_unanchored_precision_at_50": 0.92,
       "coverage_80_within_state_interval": 0.6436990027198549,
+      "interval_halfwidth_margin_pp": 6.359601161784576,
+      "passes_v1_rules": false
+    },
+    {
+      "system": "v1 LightGBM anchored to polls",
+      "states": "exact 2026 statewide result (benchmark)",
+      "n": 1236,
+      "margin_mae_pp": 6.600032047754039,
+      "B2_unanchored_mae_pp": 10.596291666516372,
+      "rel_gain_vs_B2": 0.37713756326567227,
+      "rel_gain_ci": [
+        0.2356938496579348,
+        0.5372244012989136
+      ],
+      "mae_diff_ci": [
+        2.299791774607281,
+        6.006891030037458
+      ],
+      "precision_at_50": 0.86,
+      "B2_unanchored_precision_at_50": 0.96,
+      "coverage_80_within_state_interval": 0.5703883495145631,
       "interval_halfwidth_margin_pp": 6.359601161784576,
       "passes_v1_rules": false
     }
