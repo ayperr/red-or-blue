@@ -121,7 +121,7 @@ All decisions that shaped the project were made by the team:
 |---|---|---|---|---|---|
 | Ayper Seyyedbaily | 2026-12-06 | Own Windows laptop, PowerShell, Python 3.13.17 | Fresh clone of commit `7ce3613` on my laptop; ran `python run_all.py` (steps 1-12, demo and tests) and `python scripts/check_headline.py` to compare the headline numbers with the PDF | 12 tests passed; all 7 headline numbers match (v1 11.70 vs B2 10.60, precision 0.84 vs 0.96, extended comparison selects B2, anchored 5.23 and 0.98) | AS |
 | Emile Moyson | 2026-12-09 | Own MacBook Air (Apple silicon, arm64), macOS 26.6.2, Python 3.12.13 | Fresh clone of commit `02af951`; ran `python run_all.py` (steps 1-12, demo and tests) and `python scripts/check_headline.py`. The first run stopped at step 2 because LightGBM needs OpenMP on macOS; fixed with `brew install libomp` (not in the README) | 12 tests passed; all 7 headline numbers match. Not byte-for-byte on Apple silicon: some values differ around the 15th decimal and two tied counties swap places in the 2026 watchlist (same 50 counties) | EM |
-| Randall Brown | | | Figures, demo map and slides vs `outputs/tables/` | | |
+| Randall Brown | 2026-12-09 | Windows 11, Git 2.56.1, and Python 3.12.16. | fresh clone of main at 02af951 because the README’s v1.0-final tag was unavailable. The run used Windows 11, Git 2.56.1, and Python 3.12.16. |All 1,236 county IDs and all 50 watchlist IDs matched. Nicollet County, Minnesota, was ranked #1 with a forecast margin of +5.0 points and an 89% event probability, matching the CSV’s 88.8% after rounding | RB
 
 Each member also confirms they can explain: the data-timing rule, the evaluation contract, why the model was
 rejected, and the main failure case.
